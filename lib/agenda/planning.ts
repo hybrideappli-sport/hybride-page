@@ -55,21 +55,30 @@ export function deadlineHasPassed(iso: string): boolean {
 /**
  * Mois sur lequel ouvrir la page quand le visiteur n'en demande aucun.
  *
- * Le mois courant, sauf s'il ne contient aucune sortie : on avance alors sur le
- * premier mois qui en contient. Sans cela, ouvrir le planning les tout derniers
- * jours d'un mois donne une grille vide alors que le suivant est rempli — cas
- * réel du 30 août 2026, où les 17 sorties sont en septembre. Un mois vide reste
- * possible et n'est pas une erreur (aucune sortie nulle part) : on retombe
- * simplement sur le mois courant.
+ * Le mois de la PROCHAINE SORTIE À VENIR (début ≥ maintenant) : s'il en reste
+ * ce mois-ci on y reste, sinon on passe au mois de la suivante. Aucun mois n'est
+ * écrit en dur.
  *
- * On ne revient jamais en arrière : le planning montre ce qui vient, pas des
- * archives.
+ * Avant le 2026-11-29, le critère était « le mois courant s'il contient une
+ * sortie », passée ou non : fin novembre, le planning s'ouvrait sur un mois
+ * dont toutes les sorties étaient finies, alors que tout se passait en
+ * décembre. Même travers que le 30 août 2026, où les 17 sorties étaient en
+ * septembre.
+ *
+ * Aucune sortie à venir nulle part : on retombe sur le mois courant, ce n'est
+ * pas une erreur. On ne revient jamais en arrière : le planning montre ce qui
+ * vient, pas des archives.
+ *
+ * `now` est un paramètre pour pouvoir simuler une date ; la page passe
+ * l'horloge du serveur (elle est rendue à la requête).
  */
-export function getDefaultMonthKey(events: AgendaEvent[]): string {
-  const currentKey = getCurrentMonthKey();
-  const upcoming = events.map((e) => getMonthKey(e.startsAtIso)).filter((key) => key >= currentKey);
-  if (upcoming.length === 0) return currentKey;
-  return upcoming.reduce((a, b) => (a < b ? a : b));
+export function getDefaultMonthKey(events: AgendaEvent[], now: Date = new Date()): string {
+  const t = now.getTime();
+  const next = events
+    .map((e) => new Date(e.startsAtIso).getTime())
+    .filter((start) => start >= t)
+    .reduce((a, b) => Math.min(a, b), Infinity);
+  return getMonthKey(new Date(Number.isFinite(next) ? next : t).toISOString());
 }
 
 /** Décale une clé de mois de `delta` mois (peut être négatif) — arithmétique de calendrier pure, pas de fuseau à considérer ici. */

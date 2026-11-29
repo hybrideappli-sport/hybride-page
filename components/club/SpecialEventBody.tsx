@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
 import type { SpecialEvent } from "@/lib/agenda/special-events";
@@ -40,6 +41,9 @@ export function SpecialEventBody({
     "--accent": `var(--hy-${event.activity})`,
     "--accent-bg": `var(--hy-${event.activity}-bg)`,
   } as CSSProperties;
+
+  // L'avantage déjà porté par l'encadré crème (« −20 % ») n'est pas répété dans la liste.
+  const perks = (special.perks ?? []).filter((perk) => perk.figure !== special.highlight?.figure);
 
   return (
     <div className={styles.page} style={accent}>
@@ -83,6 +87,46 @@ export function SpecialEventBody({
           ))}
         </ol>
       </section>
+
+      {perks.length ? (
+        <section className={styles.section} aria-labelledby="ce-soir-la">
+          <h2 id="ce-soir-la" className={styles.sectionTitle}>
+            Ce soir-là
+          </h2>
+          <ul className={styles.perks}>
+            {perks.map((perk) => (
+              <li key={perk.text} className={styles.perk}>
+                <span className={styles.perkFigure}>{perk.figure}</span>
+                <span className={styles.perkText}>
+                  {perk.text}
+                  {perk.link ? (
+                    <>
+                      {" "}
+                      <a href={perk.link.href} target="_blank" rel="noopener noreferrer" className={styles.inlineLink}>
+                        {perk.link.label}&nbsp;↗
+                      </a>
+                    </>
+                  ) : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {special.showcase ? (
+        <section className={styles.section} aria-labelledby="a-decouvrir">
+          <h2 id="a-decouvrir" className={styles.sectionTitle}>
+            {special.showcase.title}
+          </h2>
+          <p className={styles.stepText}>{special.showcase.text}</p>
+          <p className={styles.mapLine}>
+            <Link href={special.showcase.href} className={styles.mapLink}>
+              {special.showcase.linkLabel} →
+            </Link>
+          </p>
+        </section>
+      ) : null}
 
       {special.highlight ? (
         <aside className={styles.highlight}>

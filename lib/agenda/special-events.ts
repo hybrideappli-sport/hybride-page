@@ -56,7 +56,28 @@ export interface SpecialEvent {
   program: { time?: string; title: string; text: string }[];
   /** Encadré mis en valeur (un chiffre, un titre, une phrase). */
   highlight?: { figure: string; title: string; text: string };
+  /**
+   * Groupes d'allure, en min/km. Facultatif. Pour un social run, ceux du Run
+   * chill du mercredi (content/rituels/run-chill-du-mercredi.md) : si ces
+   * allures changent là-bas, les changer ici aussi.
+   */
+  paceGroups?: string[];
+  /** Ce que la soirée offre — sur la carte du planning ET sur la fiche. Facultatif. */
+  perks?: SpecialEventPerk[];
+  /** « À découvrir sur place » : un encadré avec un lien interne. Facultatif. */
+  showcase?: { title: string; text: string; href: string; linkLabel: string };
 }
+
+export interface SpecialEventPerk {
+  /** Court : « −20 % », « ×3 », « Offerts ». */
+  figure: string;
+  text: string;
+  /** Lien externe, ouvert dans un nouvel onglet. */
+  link?: { href: string; label: string };
+}
+
+/* Sans le paramètre de suivi (`?bqrl=…`) du lien copié depuis l'application. */
+const CONCOURS_INSTAGRAM_URL = "https://www.instagram.com/p/Dfu9AMPgdyF/";
 
 export const SPECIAL_EVENTS: SpecialEvent[] = [
   {
@@ -68,19 +89,20 @@ export const SPECIAL_EVENTS: SpecialEvent[] = [
     /* Adresse de la fiche Google Maps vérifiée le 2026-10-14 (lib/club/partners.ts).
        Le tableur écrit « terre de runing, 375 avenue saint-just, 83130 La garde ». */
     place: "Terre de Running La Garde, 375 avenue Saint-Just, 83130 La Garde",
-    lead: "On court ensemble depuis la boutique Terre de Running de La Garde, puis on y reste pour l’after : pizza, et toute la boutique à −20 %.",
+    lead: "On court ensemble depuis la boutique Terre de Running de La Garde, puis on y reste pour l’after : pizza et apéro offerts, et toute la boutique à −20 %.",
     /* Sources : tableur (« Tous niveau », after, pizza, −20 %) et client le
-       2026-11-03 (réservée aux adhérents, places illimitées). */
-    badges: ["Réservée aux adhérents", "Places illimitées", "Tous niveaux"],
+       2026-11-03 (réservée aux adhérents). Places : illimitées le 2026-11-03,
+       limitées à 50 par le client le 2026-11-29. */
+    badges: ["Réservée aux adhérents", "50 places", "Tous niveaux"],
     program: [
       {
         time: "19:00",
         title: "Social run",
-        text: "Départ de la boutique de La Garde. Tous niveaux, une heure.",
+        text: "Départ de la boutique de La Garde. Trois groupes d’allure, comme le mercredi : 5'45, 6'20 ou 6'50 au kilomètre. Une heure.",
       },
       {
         title: "After dans la boutique",
-        text: "On reste à la boutique après la course, autour de pizzas.",
+        text: "On reste à la boutique après la course : pizza et apéro offerts.",
       },
     ],
     highlight: {
@@ -88,6 +110,27 @@ export const SPECIAL_EVENTS: SpecialEvent[] = [
       /* Confirmé par le client le 2026-11-03 : toute la soirée après le run. */
       title: "Sur toute la boutique, toute la soirée après le run",
       text: "Chaussures, vêtements, accessoires : le moment parfait pour tes achats de Noël — pour toi, ou pour gâter un coureur.",
+    },
+    /* Client, 2026-11-29 : « 3 groupes d'allure, reprend les références du
+       social run », puis la liste des avantages ci-dessous. */
+    paceGroups: ["5'45", "6'20", "6'50"],
+    perks: [
+      { figure: "Offerts", text: "Pizza et apéro à l’arrivée" },
+      { figure: "−20 %", text: "Sur toute la boutique Terre de Running, ce soir-là" },
+      { figure: "−15 %", text: "Sur les t-shirts Hybride" },
+      {
+        figure: "×3",
+        text: "3 fois plus de chances de gagner la paire de On pour les participants du concours Instagram",
+        link: { href: CONCOURS_INSTAGRAM_URL, label: "Voir le concours" },
+      },
+    ],
+    /* Aucun prix ici : il n'apparaît qu'une fois par page, et le planning
+       porte déjà l'encart de précommande (lib/club/sweat-preorder.ts). */
+    showcase: {
+      title: "Le sweat Hybride, en vrai",
+      text: "Exposé sur mannequin dans la boutique : le relief de Toulon au dos, le coton épais, à voir avant de précommander. Édition limitée, aucun réassort.",
+      href: "/club/toulon/shop/sweat-edition-limitee",
+      linkLabel: "Voir le sweat et les photos",
     },
   },
 ];

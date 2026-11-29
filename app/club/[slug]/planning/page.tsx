@@ -50,6 +50,7 @@ export default async function PlanningPage({
   // rechargement ni redéploiement — voir PlanningCountdown.tsx.
   const allEvents = notice ? [] : await getAgendaEvents();
 
+  // Sans `?month=`, le mois de la prochaine sortie à venir (getDefaultMonthKey).
   const monthKey = month && MONTH_KEY_PATTERN.test(month) ? month : notice ? getCurrentMonthKey() : getDefaultMonthKey(allEvents);
   const events = eventsInMonth(allEvents, monthKey);
 
@@ -71,6 +72,12 @@ export default async function PlanningPage({
   const featuredPartner = featuredSpecial?.partnerSlug
     ? (PARTNERS.find((p) => p.slug === featuredSpecial.partnerSlug) ?? null)
     : null;
+
+  // Bouton Luma sur la carte : seulement si le tableur porte le lien ET que
+  // l'inscription est ouverte (pas d'ouverture différée encore à venir). Même
+  // règle que RegistrationCta sur la fiche, à l'heure de la requête.
+  const featuredRegisterUrl =
+    featured?.lumaUrl && (!featured.opensAtIso || deadlineHasPassed(featured.opensAtIso)) ? featured.lumaUrl : null;
 
   const sweatPhase = getSweatPreorderPhase();
 
@@ -103,6 +110,8 @@ export default async function PlanningPage({
           ctaLabel={configured ? "Voir la sortie" : "Voir la soirée"}
           partner={featuredPartner}
           title={featuredSpecial?.title}
+          details={featuredSpecial}
+          registerUrl={featuredRegisterUrl}
         />
       ) : null}
       <div className={styles.hero}>

@@ -159,6 +159,47 @@
   color: var(--hy-text-2);
 }
 
+/* Avantages de la soirée : le chiffre en colonne fixe, le texte à côté. */
+.perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hy-space-3);
+}
+
+.perk {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: var(--hy-space-3);
+  align-items: baseline;
+}
+
+.perkFigure {
+  font-family: var(--hy-font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.perkText {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.inlineLink {
+  color: var(--hy-violet);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.inlineLink:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
 /* L'encadré qui compte : le crème du bandeau de la page du club (CtaBand),
    même encre (#12232b) et même gris secondaire (#4a5c64), littéraux comme
    là-bas. Le seul aplat clair de la page : c'est lui qu'on retient. */
