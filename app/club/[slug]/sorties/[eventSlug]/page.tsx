@@ -75,8 +75,10 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const ritual = special ? null : findRitualForEvent(event);
   const partner = special?.partnerSlug ? (PARTNERS.find((p) => p.slug === special.partnerSlug) ?? null) : null;
   // Fiche Maps du lieu : l'adresse du partenaire dont la ville figure dans le
-  // lieu du tableur (« …, 83130 La garde » → magasin de La Garde). Rien sinon.
-  const place = event.location?.toLowerCase() ?? "";
+  // lieu (« …, 83130 La garde » → magasin de La Garde). Rien sinon. Le lieu de
+  // la fiche spéciale passe avant celui du tableur : c'est lui qui s'affiche,
+  // la carte doit montrer le même magasin.
+  const place = (special?.place ?? event.location)?.toLowerCase() ?? "";
   const mapsUrl = partner?.locations.find((l) => place.includes(l.label.toLowerCase()))?.url ?? null;
   const monthKey = getMonthKey(event.startsAtIso);
 

@@ -141,6 +141,7 @@ export function SpecialEventBody({
           Rendez-vous
         </h2>
         <p className={styles.place}>{special.place ?? event.location ?? LOCATION_PENDING}</p>
+        {special.access ? <p className={styles.access}>{special.access}</p> : null}
         {mapsUrl ? (
           <p className={styles.mapLine}>
             {/* `noreferrer` : ne pas annoncer au site d'arrivée d'où vient le visiteur. */}

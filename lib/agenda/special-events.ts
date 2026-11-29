@@ -48,6 +48,8 @@ export interface SpecialEvent {
    * vérifiée. Facultatif.
    */
   place?: string;
+  /** Une phrase sous le lieu : se garer, trouver l'entrée. Facultative. */
+  access?: string;
   /** Une phrase sous le titre. Reprise en description pour les aperçus de lien. */
   lead: string;
   /** Pastilles d'information, courtes, sous l'en-tête. */
@@ -85,10 +87,13 @@ export const SPECIAL_EVENTS: SpecialEvent[] = [
     eyebrow: "Sortie avec Terre de Running",
     partnerSlug: "terre-de-running",
     featured: true,
-    /* Adresse de la fiche Google Maps vérifiée le 2026-10-14 (lib/club/partners.ts).
-       Le tableur écrit « terre de runing, 375 avenue saint-just, 83130 La garde ». */
-    place: "Terre de Running La Garde, 375 avenue Saint-Just, 83130 La Garde",
-    lead: "On court ensemble depuis la boutique Terre de Running de La Garde, puis on y reste pour l’after : pizza et apéro offerts, et toute la boutique à −20 %.",
+    /* Changement de magasin le 2026-11-29 (client) : Toulon et non plus La
+       Garde. Adresse de la fiche Google Maps vérifiée le 2026-10-14
+       (lib/club/partners.ts) ; pas de code postal, il n'y figure pas. */
+    place: "Terre de Running Toulon, 7 bis rue Berthelot, Toulon",
+    /* Client, 2026-11-29 (« Pereisc » dans le message : le parking Peiresc). */
+    access: "Parking Peiresc juste à côté : c’est le plus proche.",
+    lead: "On court ensemble depuis la boutique Terre de Running de Toulon, puis on y reste pour l’after : pizza et apéro offerts, et toute la boutique à −20 %.",
     /* Sources : tableur (« Tous niveau », after, pizza, −20 %) et client le
        2026-11-03 (réservée aux adhérents). Places : illimitées le 2026-11-03,
        limitées à 50 par le client le 2026-11-29. */
@@ -97,7 +102,7 @@ export const SPECIAL_EVENTS: SpecialEvent[] = [
       {
         time: "19:00",
         title: "Social run",
-        text: "Départ de la boutique de La Garde. Trois groupes d’allure, comme le mercredi : 5'45, 6'20 ou 6'50 au kilomètre. Une heure.",
+        text: "Départ de la boutique de Toulon, rue Berthelot. Trois groupes d’allure, comme le mercredi : 5'45, 6'20 ou 6'50 au kilomètre. Une heure.",
       },
       {
         title: "After dans la boutique",
