@@ -57,12 +57,11 @@ export interface SpecialEvent {
   /** Encadré mis en valeur (un chiffre, un titre, une phrase). */
   highlight?: { figure: string; title: string; text: string };
   /**
-   * Groupes d'allure, en min/km. Facultatif. Pour un social run, ceux du Run
-   * chill du mercredi (content/rituels/run-chill-du-mercredi.md) : si ces
-   * allures changent là-bas, les changer ici aussi.
+   * Mention courte sur la carte du planning, après l'heure (« 50 places »).
+   * La carte reste compacte (client, 2026-11-29) : tout le reste est sur la fiche.
    */
-  paceGroups?: string[];
-  /** Ce que la soirée offre — sur la carte du planning ET sur la fiche. Facultatif. */
+  cardNote?: string;
+  /** Ce que la soirée offre, sur la fiche. Facultatif. */
   perks?: SpecialEventPerk[];
   /** « À découvrir sur place » : un encadré avec un lien interne. Facultatif. */
   showcase?: { title: string; text: string; href: string; linkLabel: string };
@@ -111,9 +110,9 @@ export const SPECIAL_EVENTS: SpecialEvent[] = [
       title: "Sur toute la boutique, toute la soirée après le run",
       text: "Chaussures, vêtements, accessoires : le moment parfait pour tes achats de Noël — pour toi, ou pour gâter un coureur.",
     },
-    /* Client, 2026-11-29 : « 3 groupes d'allure, reprend les références du
-       social run », puis la liste des avantages ci-dessous. */
-    paceGroups: ["5'45", "6'20", "6'50"],
+    cardNote: "50 places",
+    /* Client, 2026-11-29 : la liste des avantages ci-dessous. Les trois
+       groupes d'allure (ceux du Run chill du mercredi) sont dans le déroulé. */
     perks: [
       { figure: "Offerts", text: "Pizza et apéro à l’arrivée" },
       { figure: "−20 %", text: "Sur toute la boutique Terre de Running, ce soir-là" },
@@ -124,8 +123,7 @@ export const SPECIAL_EVENTS: SpecialEvent[] = [
         link: { href: CONCOURS_INSTAGRAM_URL, label: "Voir le concours" },
       },
     ],
-    /* Aucun prix ici : il n'apparaît qu'une fois par page, et le planning
-       porte déjà l'encart de précommande (lib/club/sweat-preorder.ts). */
+    /* Aucun prix ici : il n'apparaît qu'une fois par page (lib/club/sweat-preorder.ts). */
     showcase: {
       title: "Le sweat Hybride, en vrai",
       text: "Exposé sur mannequin dans la boutique : le relief de Toulon au dos, le coton épais, à voir avant de précommander. Édition limitée, aucun réassort.",

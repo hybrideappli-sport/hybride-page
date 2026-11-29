@@ -111,26 +111,12 @@
   color: var(--accent);
 }
 
-/*
- * Version détaillée (2026-11-29) : la carte n'est plus un lien d'un seul tenant,
- * le titre et le bouton du bas mènent à la fiche. Mêmes couleurs, plus d'air.
- */
-.cardDetailed {
-  gap: var(--hy-space-3);
-  padding: var(--hy-space-4) var(--hy-space-3);
-  background:
-    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
-    var(--accent-bg);
-}
-
-.titleHeading {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.15;
-}
-
+/* Avec le lien Luma : la carte n'est plus un lien d'un seul tenant, le
+   titre et « Voir la sortie » mènent à la fiche, le bouton plein à Luma. */
 .titleLink {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--hy-text-1);
   text-decoration: none;
 }
@@ -140,128 +126,11 @@
   text-underline-offset: 3px;
 }
 
-.badges {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.badge {
-  padding: 4px 10px;
-  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
-  border-radius: var(--hy-radius-pill);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  font-family: var(--hy-font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hy-text-1);
-}
-
-.paces {
-  margin: 0;
+.ctaRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px var(--hy-space-2);
-}
-
-.pacesLabel {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--hy-text-1);
-}
-
-.paceList {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pace {
-  padding: 3px 9px;
-  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
-  border-radius: var(--hy-radius-pill);
-  font-family: var(--hy-font-mono);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  color: var(--hy-text-1);
-}
-
-.paceUnit {
-  font-family: var(--hy-font-mono);
-  font-size: 12px;
-  color: var(--hy-text-2);
-}
-
-/* Avantages : le chiffre en colonne fixe, aligné, le texte à côté. */
-.perks {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.perk {
-  display: grid;
-  grid-template-columns: 76px 1fr; /* « Offerts », le plus large, tient à 17px. */
-  gap: var(--hy-space-2);
-  align-items: baseline;
-}
-
-.perkFigure {
-  font-family: var(--hy-font-display);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.perkText {
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--hy-text-1);
-}
-
-.perkLink,
-.showcaseLink {
-  color: var(--accent);
-  text-underline-offset: 3px;
-  white-space: nowrap;
-}
-
-/* Encadré crème, comme celui des fiches spéciales : le sweat à voir sur place. */
-.showcase {
-  width: 100%;
-  padding: var(--hy-space-3);
-  border-radius: 12px;
-  background: var(--hy-cream);
-  color: #12232b; /* Encre de CtaBand et de l'encadré des fiches spéciales. */
-}
-
-.showcaseTitle {
-  margin: 0;
-  font-weight: 700;
-  font-size: 16px;
-}
-
-.showcaseText {
-  margin: 4px 0 6px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.showcase .showcaseLink {
-  color: var(--hy-violet-fill);
-  font-weight: 600;
-  font-size: 14px;
+  gap: var(--hy-space-2) var(--hy-space-4);
 }
 
 .ctaButton {
@@ -277,11 +146,8 @@
   text-decoration: none;
 }
 
-.ctaRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--hy-space-2) var(--hy-space-4);
+.ctaButton:hover {
+  filter: brightness(1.08);
 }
 
 .ctaSecondary {
@@ -289,23 +155,13 @@
   align-items: center;
   min-height: 44px;
   color: var(--accent);
-  font-size: 15px;
+  font-size: 14px;
   text-underline-offset: 3px;
 }
 
-.ctaSecondary:focus-visible {
-  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
-  outline-offset: var(--hy-focus-ring-offset);
-}
-
-.ctaButton:hover {
-  filter: brightness(1.08);
-}
-
 .titleLink:focus-visible,
-.perkLink:focus-visible,
-.showcaseLink:focus-visible,
-.ctaButton:focus-visible {
+.ctaButton:focus-visible,
+.ctaSecondary:focus-visible {
   outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
   outline-offset: var(--hy-focus-ring-offset);
 }

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
-import type { SpecialEvent } from "@/lib/agenda/special-events";
 import type { AgendaEvent } from "@/lib/agenda/source";
 import type { Partner } from "@/lib/club/partners";
 import { formatEventDateLong, formatEventTime } from "@/lib/format";
@@ -31,13 +30,14 @@ import styles from "./FeaturedEventCard.module.css";
  * Une seule entrée animée, au chargement — coupée sous « moins de mouvement »
  * par la règle globale de globals.css.
  *
- * VERSION DÉTAILLÉE (2026-11-29, social run × Terre de Running du 2 décembre) :
- * quand la fiche spéciale porte des allures, des avantages ou un encadré
- * (`details`), la carte les montre sans passer par la fiche. Elle cesse alors
- * d'être un seul grand lien — un lien ne peut pas en contenir d'autres (le
- * concours Instagram, le sweat) : le titre et « Voir la sortie » mènent à la
- * fiche. Elle coûte ~460px à 375px avant la grille, assumé : demande du client,
- * et la carte disparaît d'elle-même au départ de la sortie.
+ * INSCRIPTION DEPUIS LA CARTE (2026-11-29) : quand le tableur porte le lien
+ * Luma (`registerUrl`), la carte garde son gabarit compact mais n'est plus un
+ * seul grand lien — elle porte deux actions : « Je m'inscris » (Luma, bouton
+ * plein, la seule action mise en avant) et la fiche. Une version détaillée
+ * (allures, avantages, sweat) a été essayée le même jour puis retirée à la
+ * demande du client : trop d'informations non demandées, carte deux fois plus
+ * haute que d'habitude, et le bouton d'inscription s'y perdait. Ces détails
+ * vivent sur la fiche de la sortie.
  */
 export function FeaturedEventCard({
   event,
@@ -47,7 +47,7 @@ export function FeaturedEventCard({
   ctaLabel,
   partner,
   title,
-  details,
+  note,
   registerUrl,
 }: {
   event: AgendaEvent;
@@ -64,8 +64,8 @@ export function FeaturedEventCard({
   partner?: Partner | null;
   /** Titre à la place de celui du tableur (fiche spéciale). */
   title?: string;
-  /** Pastilles, allures, avantages et encadré de la fiche spéciale : passe la carte en version détaillée. */
-  details?: Pick<SpecialEvent, "badges" | "paceGroups" | "perks" | "showcase"> | null;
+  /** Une mention courte après l'heure (« 50 places »). Facultative. */
+  note?: string | null;
   /**
    * Inscription ouverte (lien Luma du tableur, ouverture passée) : le bouton
    * principal de la carte va droit à Luma. Calculé par la page, à la requête.
@@ -76,8 +76,6 @@ export function FeaturedEventCard({
     "--accent": `var(--hy-${event.activity})`,
     "--accent-bg": `var(--hy-${event.activity}-bg)`,
   } as CSSProperties;
-
-  const detailed = Boolean(details && (details.paceGroups?.length || details.perks?.length || details.showcase));
 
   // Décoratif pour un lecteur d'écran : le surtitre (« Sortie avec Terre de
   // Running ») et le titre disent déjà qui organise.
@@ -94,94 +92,29 @@ export function FeaturedEventCard({
       {formatEventDateLong(event.startsAtIso)}{" "}
       {/* Insécable : à 375px l'heure passait seule à la ligne. */}
       <span className={styles.nowrap}>· {formatEventTime(event.startsAtIso)}</span>
+      {note ? <span className={styles.nowrap}> · {note}</span> : null}
     </span>
   );
 
-  if (detailed && details) {
+  if (registerUrl) {
     return (
-      <article className={`${styles.card} ${styles.cardLockup} ${styles.cardDetailed}`} style={accent}>
+      <article className={`${styles.card} ${styles.cardLockup}`} style={accent}>
         {lockup}
         <span className={styles.body}>
           <span className={styles.eyebrow}>{eyebrow}</span>
-          <h2 className={styles.titleHeading}>
-            <Link href={href} className={styles.titleLink}>
-              {title ?? event.title ?? event.activityLabelText}
-            </Link>
-          </h2>
+          <Link href={href} className={styles.titleLink}>
+            {title ?? event.title ?? event.activityLabelText}
+          </Link>
           {when}
         </span>
-
-        {details.badges?.length ? (
-          <ul className={styles.badges}>
-            {details.badges.map((badge) => (
-              <li key={badge} className={styles.badge}>
-                {badge}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {details.paceGroups?.length ? (
-          <p className={styles.paces}>
-            <span className={styles.pacesLabel}>{details.paceGroups.length} groupes d’allure</span>
-            <span className={styles.paceList}>
-              {details.paceGroups.map((pace) => (
-                <span key={pace} className={styles.pace}>
-                  {pace}
-                </span>
-              ))}
-              <span className={styles.paceUnit}>/km</span>
-            </span>
-          </p>
-        ) : null}
-
-        {details.perks?.length ? (
-          <ul className={styles.perks}>
-            {details.perks.map((perk) => (
-              <li key={perk.text} className={styles.perk}>
-                <span className={styles.perkFigure}>{perk.figure}</span>
-                <span className={styles.perkText}>
-                  {perk.text}
-                  {perk.link ? (
-                    <>
-                      {" "}
-                      <a href={perk.link.href} target="_blank" rel="noopener noreferrer" className={styles.perkLink}>
-                        {perk.link.label}&nbsp;↗
-                      </a>
-                    </>
-                  ) : null}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {details.showcase ? (
-          <div className={styles.showcase}>
-            <p className={styles.showcaseTitle}>{details.showcase.title}</p>
-            <p className={styles.showcaseText}>{details.showcase.text}</p>
-            <Link href={details.showcase.href} className={styles.showcaseLink}>
-              {details.showcase.linkLabel} →
-            </Link>
-          </div>
-        ) : null}
-
-        {/* Lien Luma dans le tableur : on s'inscrit depuis la carte, sans
-            passer par la fiche — les places sont comptées. Sans lui, la fiche. */}
-        {registerUrl ? (
-          <span className={styles.ctaRow}>
-            <a href={registerUrl} target="_blank" rel="noopener noreferrer" className={styles.ctaButton}>
-              Je m’inscris ↗
-            </a>
-            <Link href={href} className={styles.ctaSecondary}>
-              {ctaLabel} →
-            </Link>
-          </span>
-        ) : (
-          <Link href={href} className={styles.ctaButton}>
+        <span className={styles.ctaRow}>
+          <a href={registerUrl} target="_blank" rel="noopener noreferrer" className={styles.ctaButton}>
+            Je m’inscris ↗
+          </a>
+          <Link href={href} className={styles.ctaSecondary}>
             {ctaLabel} →
           </Link>
-        )}
+        </span>
       </article>
     );
   }

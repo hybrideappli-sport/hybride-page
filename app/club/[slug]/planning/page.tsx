@@ -110,7 +110,7 @@ export default async function PlanningPage({
           ctaLabel={configured ? "Voir la sortie" : "Voir la soirée"}
           partner={featuredPartner}
           title={featuredSpecial?.title}
-          details={featuredSpecial}
+          note={featuredSpecial?.cardNote}
           registerUrl={featuredRegisterUrl}
         />
       ) : null}
