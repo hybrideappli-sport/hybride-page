@@ -55,9 +55,12 @@ export function ClubFooter({
       {/*
        * Lien vers les partenaires ici plutôt que dans la nav (2026-10-14) :
        * voir app/club/[slug]/partenaires/page.tsx. En tête de la ligne des
-       * liens du site, avant les pages légales.
+       * liens du site, avant les pages légales. « Le club » (2026-12-09) aussi,
+       * depuis qu'« Actus » l'a remplacé dans la nav : c'est son seul accès
+       * depuis les pages autres que l'accueil.
        */}
       <p>
+        <Link href={`/club/${clubSlug}/le-club`}>Le club</Link> ·{" "}
         <Link href={`/club/${clubSlug}/partenaires`}>Nos partenaires</Link> ·{" "}
         <Link href={`/club/${clubSlug}/mentions-legales`}>Mentions légales</Link> ·{" "}
         {/* Aucune mention du JOAFE : le récépissé préfectoral précise que l'insertion

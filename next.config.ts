@@ -1,7 +1,35 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+
 import type { NextConfig } from "next";
+
+/**
+ * Photos disponibles pour les actus (colonne « Photo » de l'onglet Actus,
+ * lib/actus/source.ts) : chemins relatifs à public/photos/, listés AU BUILD.
+ *
+ * Pourquoi ici. Les actus sont rendues à la requête, et sur Vercel `public/`
+ * n'existe pas dans la fonction serverless (servi par le CDN) : un `readdir`
+ * au rendu ne trouverait rien. Embarquer le dossier via
+ * outputFileTracingIncludes ajouterait ~24 Mo de photos à la fonction pour lire
+ * leurs noms. La liste est donc figée au build et inlinée par `env` — une photo
+ * ajoutée au dépôt est reconnue au déploiement suivant, celui-là même qui la
+ * met en ligne. En local, `next dev` la lit au démarrage.
+ */
+function listPhotos(dir: string, prefix = ""): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory()
+      ? listPhotos(join(dir, entry.name), `${prefix}${entry.name}/`)
+      : /\.(jpe?g|png|webp|avif)$/i.test(entry.name)
+        ? [`${prefix}${entry.name}`]
+        : [],
+  );
+}
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: {
+    ACTUS_PHOTOS: JSON.stringify(listPhotos(join(process.cwd(), "public/photos"))),
+  },
   /**
    * lib/rituals/content.ts lit content/rituels/*.md via un chemin construit
    * dynamiquement (le slug) — le traçage de fichiers de Next ne peut pas le
