@@ -18,8 +18,10 @@
      sur UNE ligne en rétrécissant ensemble quand la place manque
      (flex-shrink proportionnel à leur largeur, donc à échelle égale).
      Plafonnés à 64px de haut par l'image — voir
-     `.strip .logo` plus bas. À 375px, les quatre logos tiennent à ~49px
-     de haut (291px disponibles), ~52px à 390px, ~58px à 430px. */
+     `.strip .logo` plus bas. À 375px, les quatre logos tenaient à ~49px
+     de haut ; cinq depuis le ROQ FESTIVAL (2026-12-10) : ~40px à 375px,
+     relevé sur capture, toujours sur une ligne et lisibles. Au sixième,
+     repasser sur deux lignes (`flex-wrap`) plutôt que de rétrécir encore. */
   flex: 0 1 auto;
   min-width: 0;
   border-radius: 8px;

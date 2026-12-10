@@ -32,7 +32,7 @@ export function PartnerList({ partners }: { partners: Partner[] }) {
             <h3 className={styles.name}>{partner.name}</h3>
             {partner.description ? <p className={styles.description}>{partner.description}</p> : null}
             {partner.benefit ? <p className={styles.benefit}>{partner.benefit}</p> : null}
-            {partner.locations.length > 0 ? (
+            {partner.locations.length > 0 || partner.website ? (
               <p className={styles.linkLine}>
                 {/*
                  * `noreferrer` n'est pas seulement l'habitude qui accompagne
@@ -54,6 +54,16 @@ export function PartnerList({ partners }: { partners: Partner[] }) {
                     </a>
                   </Fragment>
                 ))}
+                {/* Site du partenaire (`website`), après les fiches. Mêmes
+                    `rel` que ci-dessus, pour la même raison. */}
+                {partner.website ? (
+                  <>
+                    {partner.locations.length > 0 ? <span aria-hidden="true" className={styles.separator}>·</span> : null}
+                    <a href={partner.website} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                      Voir le site ↗
+                    </a>
+                  </>
+                ) : null}
               </p>
             ) : null}
           </div>

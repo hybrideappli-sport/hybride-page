@@ -91,6 +91,14 @@ export interface Partner {
    * recherche Google chargée de paramètres de suivi.
    */
   locations: PartnerLocation[];
+  /**
+   * Site du partenaire, `null` s'il n'y en a pas à montrer. Ajouté le
+   * 2026-12-10 pour le ROQ FESTIVAL : un festival n'a pas d'adresse qu'on
+   * visite, donc pas de fiche Maps — son lien utile est son site. Rendu « Voir
+   * le site ↗ » après les fiches. Même règle que `locations` : jamais une URL
+   * devinée, seulement celle fournie par le client et vérifiée.
+   */
+  website: string | null;
 }
 
 export interface PartnerLocation {
@@ -132,6 +140,7 @@ export const PARTNERS: Partner[] = [
     /* 84 rue Muiron, Toulon — /g/11x6l7jsx4. Remplace le raccourci
        share.google/59f39qXDEB7lAnN6F fourni le 2026-09-10. */
     locations: [{ label: "Mourillon", url: mapsUrl("Little Bistrok Mourillon", "ChIJAxcyQ_4byRIRbPO7syBywFo") }],
+    website: null,
   },
   {
     slug: "la-lagune",
@@ -160,6 +169,7 @@ export const PARTNERS: Partner[] = [
          s'affiche « Voir la fiche », le libellé ne sert qu'à partir de deux. */
       { label: "Six-Fours", url: mapsUrl("La Lagune Restaurant - Bar", "ChIJl9DwKnUByRIRL1CDXnFhDC8") },
     ],
+    website: null,
   },
   {
     slug: "terre-de-running",
@@ -185,6 +195,38 @@ export const PARTNERS: Partner[] = [
       /* 375 avenue Saint-Just, La Garde — /g/11hf27m4fs (share.google/mF0PQf7DJtYUjJYvS). */
       { label: "La Garde", url: mapsUrl("Terre de Running La Garde", "ChIJtUzm47cZyRIRYJVAxAPj1FI") },
     ],
+    website: null,
+  },
+  {
+    slug: "roq-festival",
+    /* « ROQ FESTIVAL » : graphie du site (texte alternatif de son logo) et du
+       tableur. Ajouté le 2026-12-10, catégorie Sport (choix du client). */
+    name: "ROQ FESTIVAL",
+    category: "sport",
+    /* Tirée du texte fourni par le client (onglet Actus, 2026-12-10), sans
+       les dates de l'édition 2027, qui seraient périmées après juin. */
+    description: "Le rendez-vous du running, du vin et de la musique au cœur des vignobles provençaux, à La Roquebrussanne.",
+    /* « 15 % sur ton dossard » (client, 2026-12-10). La façon de l'obtenir
+       n'est pas connue : inscription en ligne, la carte HelloAsso ne se
+       présente pas — ne pas recopier la formule des autres partenaires.
+       Espace INSÉCABLE entre « 15 » et « % » (U+00A0). */
+    benefit: "15\u00A0% sur le dossard pour les adhérents.",
+    logo: {
+      /*
+       * Logo du site roqfestival.fr, téléchargé le 2026-12-10 avec l'accord du
+       * client : SVG vectoriel (potrace), un seul tracé, aucun script ni lien.
+       * Bordeaux #5F0236 sur transparent : 1,55:1 sur le noir du site, il
+       * disparaît — fond `light` (11,9:1 sur la crème). Dimensions : celles du
+       * viewBox (6000 × 4255) divisées par 10.
+       */
+      src: "/partenaires/roq-festival.svg",
+      width: 600,
+      height: 426,
+      background: "light",
+    },
+    /* Un festival, pas un lieu qu'on visite : pas de fiche Maps. */
+    locations: [],
+    website: "https://www.roqfestival.fr/",
   },
   {
     slug: "g-apero",
@@ -212,5 +254,6 @@ export const PARTNERS: Partner[] = [
       /* 279 Littoral Frédéric Mistral, Toulon — /g/11z309v2kq (share.google/TkfO5DHK17210XO9l). */
       { label: "Toulon", url: mapsUrl("G.APERO Toulon", "ChIJOa0TIewbyRIRrIWURwto__I") },
     ],
+    website: null,
   },
 ];
