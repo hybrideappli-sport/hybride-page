@@ -36,6 +36,31 @@
   max-width: 480px;
 }
 
+/* Actus : une colonne à 375px, trois au plus — HOME_ACTUS_MAX. */
+.actusGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--hy-space-4);
+}
+
+.actusAll {
+  margin: var(--hy-space-3) 0 0;
+}
+
+.actusAll a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--hy-violet);
+  text-decoration: none;
+}
+
+.actusAll a:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
 /* Hero */
 
 .hero {

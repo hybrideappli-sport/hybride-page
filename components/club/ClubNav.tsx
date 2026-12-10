@@ -13,6 +13,7 @@ import styles from "./ClubNav.module.css";
 /**
  * Menu burger retiré (2026-08-28), après test auprès de proches : beaucoup de
  * gens ne le voient pas et manquent le planning, la boutique et la page club.
+ * Entrées depuis le 2026-12-09 : Actus · Planning · Shop.
  * C'est une convention de métier, pas une convention grand public. Les entrées
  * sont donc visibles sans clic.
  *
@@ -90,8 +91,11 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
         </Link>
 
         <div className={styles.links}>
-          <Link className={styles.link} href={`/club/${clubSlug}/le-club`}>
-            Le club
+          {/* « Actus » à la place de « Le club » (2026-12-09, demande du client).
+              « Le club » reste atteignable par le bouton du hero de /club/[slug]
+              et par le pied de page, sur toutes les pages — ClubFooter.tsx. */}
+          <Link className={styles.link} href={`/club/${clubSlug}/actus`}>
+            Actus
           </Link>
           <Link className={styles.link} href={`/club/${clubSlug}/planning`}>
             Planning

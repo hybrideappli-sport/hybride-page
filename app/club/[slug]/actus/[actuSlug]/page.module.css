@@ -1,0 +1,74 @@
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--hy-space-4);
+}
+
+/* Même traitement que le retour au planning d'une sortie. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hy-text-2);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back:hover {
+  color: var(--hy-violet);
+}
+
+.back:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+  border-radius: 4px;
+}
+
+/* Une colonne de lecture : texte et photo à la même largeur. */
+.article {
+  max-width: 62ch;
+  padding-bottom: var(--hy-space-6);
+}
+
+.date {
+  font-family: var(--hy-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hy-text-3);
+  margin: 0 0 var(--hy-space-2);
+}
+
+.title {
+  margin: 0;
+}
+
+/* Un fait, pas une alerte : pas de rouge, une pastille neutre. */
+.ended {
+  display: inline-block;
+  margin: var(--hy-space-3) 0 0;
+  padding: 4px 12px;
+  border: 1px solid var(--hy-line-2);
+  border-radius: var(--hy-radius-pill);
+  font-size: 14px;
+  color: var(--hy-text-2);
+}
+
+.photo {
+  margin-top: var(--hy-space-4);
+}
+
+.text {
+  margin-top: var(--hy-space-4);
+}
+
+.text p {
+  margin: 0 0 var(--hy-space-3);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--hy-text-2);
+}
+
+.cta {
+  margin-top: var(--hy-space-4);
+}

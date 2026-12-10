@@ -43,3 +43,14 @@ export function formatOpeningLabel(iso: string): string {
   const jourInsecable = jour.replace(/ /g, "\u00A0");
   return `${jourInsecable} à\u00A0${Number(heure)}h${minute === "00" ? "" : minute}`;
 }
+
+/**
+ * Jour seul, sans jour de la semaine — « 9 décembre 2026 ». Pour les actus
+ * (lib/actus/source.ts), datées au jour. Espace insécable entre le quantième
+ * et le mois, même règle que formatOpeningLabel.
+ */
+export function formatDayLabel(iso: string): string {
+  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: TIMEZONE })
+    .format(new Date(iso))
+    .replace(/^(\d+) /, "$1 ");
+}
