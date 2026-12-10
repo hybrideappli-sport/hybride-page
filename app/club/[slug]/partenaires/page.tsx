@@ -11,7 +11,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Nos partenaires — Hybride Club Toulon",
-  description: "Les lieux partenaires du club Hybride à Toulon et alentour, et ce à quoi les adhérents ont droit sur présentation de leur carte.",
+  description: "Les partenaires du club Hybride à Toulon et alentour, et ce à quoi les adhérents ont droit chez chacun.",
   path: "/club/toulon/partenaires",
 });
 
@@ -26,6 +26,11 @@ export const metadata = clubMetadata({
  * fait des avantages une raison d'adhérer. L'argument de l'adhésion est
  * l'assurance, et lui seul. Le chapeau dit à QUI s'adressent les avantages,
  * pas pourquoi adhérer.
+ *
+ * EN-TÊTE GÉNÉRAL (2026-12-10). « Partenaires » et non plus « lieux », et le
+ * chapeau ne dit plus « sur présentation de la carte » : depuis le ROQ
+ * FESTIVAL (inscription en ligne), ce n'est plus vrai pour tous. Chaque
+ * `benefit` porte sa propre modalité — ne pas la remettre ici.
  *
  * Une section par catégorie, dans l'ordre de PARTNER_CATEGORIES ; une
  * catégorie sans partenaire n'est pas rendue.
@@ -47,9 +52,9 @@ export default async function ClubPartnersPage({ params }: { params: Promise<{ s
 
       <div className={styles.hero}>
         <p className={styles.eyebrow}>Nos partenaires</p>
-        <h1 className={styles.title}>Des lieux qui font un geste</h1>
+        <h1 className={styles.title}>Des partenaires qui font un geste</h1>
         <p className={styles.lead}>
-          Les avantages ci-dessous sont réservés aux adhérents, sur présentation de la carte d’adhérent HelloAsso.
+          Les avantages ci-dessous sont réservés aux adhérents du club.
         </p>
       </div>
 
@@ -63,7 +68,7 @@ export default async function ClubPartnersPage({ params }: { params: Promise<{ s
       ))}
 
       {PARTNERS.some((partner) => partner.locations.length > 0) ? (
-        <p className={styles.outboundNote}>↗ Les fiches partenaires ouvrent un autre site, dans un nouvel onglet.</p>
+        <p className={styles.outboundNote}>↗ Ces liens ouvrent un autre site, dans un nouvel onglet.</p>
       ) : null}
 
       <ClubFooter
