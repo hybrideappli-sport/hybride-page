@@ -227,3 +227,18 @@ export const isEnded = (actu: Actu, now: Date) => actu.endsAtIso !== null && now
 
 /** En cours : affichée sur l'accueil et dans la liste. */
 export const isLive = (actu: Actu, now: Date) => isVisible(actu, now) && !isEnded(actu, now);
+
+/**
+ * Date de publication (colonne « Date ») de l'actu publiée la plus récente,
+ * programmées comprises, « Date de fin » ignorée — `null` s'il n'y en a aucune
+ * ou si le tableur est injoignable. Sert à la pastille de la nav : la date
+ * SEULE, aucune comparaison à l'horloge ici (voir lib/use-recent.ts).
+ */
+export async function getLatestActuIso(): Promise<string | null> {
+  try {
+    // getAllActus trie déjà de la plus récente à la plus ancienne.
+    return (await getAllActus())[0]?.publishedAtIso ?? null;
+  } catch {
+    return null;
+  }
+}

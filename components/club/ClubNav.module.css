@@ -213,3 +213,34 @@
     font-size: 16px;
   }
 }
+
+/*
+ * Pastille « nouveautés » d'Actus (2026-12-15). Point plein de 8px, posé en
+ * haut à droite du mot. Corail, littéral et non token : la seule teinte de ce
+ * genre dans l'en-tête, qui n'en porte pas d'autre ; le violet plein
+ * (#6D28D9) serait invisible sur le fond. Aucune animation ni transition :
+ * elle apparaît au montage et ne bouge plus (même raison que .newBadge).
+ */
+.newDot {
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  align-self: flex-start;
+  margin-top: 12px;
+  border-radius: 50%;
+  background: #ff6b4a;
+  flex: 0 0 auto;
+}
+
+/* Texte lu par les lecteurs d'écran, invisible à l'écran. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

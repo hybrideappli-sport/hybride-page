@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/Button";
 import { SWEAT_PREORDER_UNTIL } from "@/lib/club/sweat-preorder";
 import { SHOP_NAV_HIGHLIGHT_UNTIL } from "@/lib/config";
 import { deadlinePassed } from "@/lib/countdown";
+import { useRecent } from "@/lib/use-recent";
+import { useLatestActuIso } from "./LatestActuContext";
 import styles from "./ClubNav.module.css";
 
 /**
@@ -30,6 +32,9 @@ import styles from "./ClubNav.module.css";
  * Le bouton d'adhésion reste un bouton plein, distinct des entrées : c'est une
  * action, pas une rubrique.
  */
+/** Fenêtre de la pastille « nouveautés » d'Actus, en jours. */
+const ACTUS_RECENT_DAYS = 7;
+
 export function ClubNav({ clubSlug }: { clubSlug: string }) {
   // Masqué sur la page d'adhésion elle-même : le bouton y pointerait vers la page
   // courante, et il s'ajouterait au bouton de la page plus à la barre fixe mobile
@@ -69,6 +74,14 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
    * minuit le 16. Plafonnée : au-delà de ~24,8 jours, setTimeout se déclenche
    * immédiatement (délai stocké sur 32 bits).
    */
+  /*
+   * Pastille « nouveautés » sur « Actus » (2026-12-15) : une actu publiée
+   * dans les 7 derniers jours (ou programmée). `false` au rendu serveur et au
+   * premier rendu client — la pastille n'apparaît qu'après le montage, comme
+   * le badge « Nouveau » du Shop. Voir lib/use-recent.ts.
+   */
+  const actusRecent = useRecent(useLatestActuIso(), ACTUS_RECENT_DAYS);
+
   const [preorderOpen, setPreorderOpen] = useState(true);
   useEffect(() => {
     const check = () => setPreorderOpen(!deadlinePassed(SWEAT_PREORDER_UNTIL));
@@ -96,6 +109,15 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
               et par le pied de page, sur toutes les pages — ClubFooter.tsx. */}
           <Link className={styles.link} href={`/club/${clubSlug}/actus`}>
             Actus
+            {actusRecent ? (
+              <>
+                {/* Le point ne doit pas être la seule information : le lien
+                    s'annonce « Actus, nouveautés ». La virgule n'est lue que
+                    par les lecteurs d'écran, le texte étant masqué. */}
+                <span className={styles.srOnly}>, nouveautés</span>
+                <span className={styles.newDot} aria-hidden="true" />
+              </>
+            ) : null}
           </Link>
           <Link className={styles.link} href={`/club/${clubSlug}/planning`}>
             Planning

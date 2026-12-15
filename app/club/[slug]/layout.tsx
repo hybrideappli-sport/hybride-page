@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 
+import { LatestActuProvider } from "@/components/club/LatestActuContext";
 import { PwaInstallBanner } from "@/components/club/PwaInstallBanner";
 import { SweatPreorderBanner } from "@/components/club/SweatPreorderBanner";
+import { getLatestActuIso } from "@/lib/actus/source";
 import { getSweatPreorderPhase, SWEAT_BANNER_EARLY_HIDE_SCRIPT } from "@/lib/club/sweat-preorder";
 import { CLUB } from "@/lib/config";
 
@@ -44,9 +46,18 @@ import { CLUB } from "@/lib/config";
  */
 const INSTALL_PROMPT_CATCHER = `window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hybrideInstallPrompt=e;});`;
 
-export default function ClubLayout({ children }: { children: ReactNode }) {
+export default async function ClubLayout({ children }: { children: ReactNode }) {
+  /*
+   * Pastille « nouveautés » de la nav (2026-12-15) : la date de la dernière
+   * actu, lue ici une fois pour toutes les pages. Lecture via `fetch` avec
+   * revalidate (lib/sheet/published.ts), sans `connection()` : les pages
+   * statiques le restent, régénérées au rythme du tableur. Aucune comparaison
+   * de date ici — c'est le client qui décide (lib/use-recent.ts).
+   */
+  const latestActuIso = await getLatestActuIso();
+
   return (
-    <>
+    <LatestActuProvider iso={latestActuIso}>
       {/* Précommande du sweat (2026-11-24) : le script AVANT le bandeau, pour
           que la règle qui le masque existe déjà quand il est parcouru. */}
       <script dangerouslySetInnerHTML={{ __html: SWEAT_BANNER_EARLY_HIDE_SCRIPT }} />
@@ -54,6 +65,6 @@ export default function ClubLayout({ children }: { children: ReactNode }) {
       {children}
       <script dangerouslySetInnerHTML={{ __html: INSTALL_PROMPT_CATCHER }} />
       <PwaInstallBanner />
-    </>
+    </LatestActuProvider>
   );
 }

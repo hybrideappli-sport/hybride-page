@@ -70,3 +70,17 @@ export function unitsRemaining(msRemaining: number, { withSeconds = true }: { wi
   if (days > 0) units.unshift({ value: String(days), label: days === 1 ? "jour" : "jours", short: "J" });
   return units;
 }
+
+/**
+ * L'instant `iso` tombe-t-il dans les `days` derniers jours avant `nowMs` ?
+ * Une date À VENIR compte comme récente (demande du client, 2026-12-15).
+ * Une date vide ou illisible ne l'est pas : mieux vaut une pastille absente
+ * qu'une pastille fausse. Pure, sans horloge : c'est l'appelant qui fournit
+ * `nowMs` — côté client uniquement (voir lib/use-recent.ts).
+ */
+export function isRecent(iso: string | null, days: number, nowMs: number): boolean {
+  if (!iso) return false;
+  const t = new Date(iso).getTime();
+  if (Number.isNaN(t)) return false;
+  return nowMs - t < days * 86_400_000;
+}
