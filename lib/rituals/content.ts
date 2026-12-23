@@ -50,6 +50,12 @@ export interface RitualFrontmatter {
   /** Public, affiché dès la carte de la liste, ex. « Réservé aux femmes ». */
   audience: string | null;
   /**
+   * Tarif, pour une séance PAYANTE (2026-12-23, pilates : « 15 €, remontant
+   * compris »). Affiché dès la carte de la liste : les autres sorties sont
+   * gratuites, une séance payante ne doit pas se découvrir en cliquant.
+   */
+  price: string | null;
+  /**
    * Rattachement aux sorties datées PAR LEUR TITRE, ex. « pink rox | danse
    * fit | ac events » : une sortie du tableur dont le titre contient l'un de
    * ces mots est une occurrence de la fiche. Remplace le rattachement par jour
@@ -82,7 +88,7 @@ export interface RitualFrontmatter {
 
   /* --- Fiche de sortie (2026-12-23). Tous facultatifs : un champ absent
          n'affiche rien, jamais un « à venir ». --- */
-  /** Allures proposées, ex. « 5'45 · 6'20 · 6'50 ». Remplace « Niveau » à l'affichage quand il est là. */
+  /** Allures proposées, ex. « 5'45 · 6'20 au kilomètre ». Remplace « Niveau » à l'affichage quand il est là. */
   paces: string | null;
   /** Ouverture des inscriptions, ex. « Le dimanche à 18h, pour la semaine suivante ». */
   registration: string | null;
@@ -236,6 +242,7 @@ function loadRitual(slug: string): RitualContent {
     order: Number.isFinite(order) ? order : 999,
     listed: yesNo(data.listed) !== false,
     audience: data.audience || null,
+    price: data.price || null,
     matchTitle: list(data.matchTitle).map((t) => t.toLowerCase()),
     title: data.title,
     activity: data.activity as Activity,

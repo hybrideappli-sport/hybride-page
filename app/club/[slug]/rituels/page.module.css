@@ -129,3 +129,10 @@
   font-weight: 700;
   color: var(--hy-text-1);
 }
+
+/* Tarif d'une séance payante (pilates) : en clair, dès la carte. */
+.price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hy-text-1);
+}

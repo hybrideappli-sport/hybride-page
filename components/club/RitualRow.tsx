@@ -11,6 +11,7 @@ const ACTIVITY_CLASS: Record<Activity, string> = {
   "social-run": "socialRun",
   trail: "trail",
   velo: "velo",
+  pilates: "pilates",
   nage: "nage",
   bivouac: "bivouac",
   soirees: "soirees",

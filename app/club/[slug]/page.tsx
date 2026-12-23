@@ -28,7 +28,8 @@ const ALL_ACTIVITIES = Object.keys(activityLabel) as Activity[];
 /** Bandeau de chiffres — valeurs données par le club (mise à jour du 1er janvier). */
 const STATS = [
   { figure: "113", label: "adhérents" },
-  { figure: "6", label: "sports" },
+  // 7 depuis l'ajout du pilates (2026-12-23).
+  { figure: "7", label: "sports" },
   { figure: "3", label: "sorties par semaine" },
   { figure: "1 €", label: "l’adhésion" },
 ] as const;
@@ -99,6 +100,8 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
     { name: "Vélo", slot: null },
     { name: "Rando", slot: null },
     { name: "Volley", slot: null },
+    // Pas de jour fixe, mais un rythme connu : on l'écrit plutôt que « Dates dans l'agenda ».
+    { name: "Pilates", slot: "Une fois par mois" },
   ];
 
   return (
@@ -204,7 +207,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       {/* Les pôles et leur créneau. */}
       <Section surface="nuit" labelledBy="poles-titre">
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>Six sports</p>
+          <p className={styles.eyebrow}>Sept sports</p>
           <h2 id="poles-titre">Les pôles du club</h2>
         </div>
         <ul className={styles.poles}>

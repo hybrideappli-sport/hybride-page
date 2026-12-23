@@ -60,8 +60,8 @@ export default async function ClubMembershipPage({ params }: { params: Promise<{
         <div className={styles.prose}>
           <p>
             Ce n&rsquo;est pas un prix, c&rsquo;est une formalité. Ce qu&rsquo;on te demande, ce n&rsquo;est pas de payer la séance :
-            les sorties restent gratuites une fois adhérent, et l&rsquo;adhésion n&rsquo;est pas un droit d&rsquo;entrée qu&rsquo;on
-            repaie à chaque fois.
+            les sorties restent gratuites une fois adhérent (seul le pilates mensuel est payant, 15 €), et l&rsquo;adhésion n&rsquo;est
+            pas un droit d&rsquo;entrée qu&rsquo;on repaie à chaque fois.
           </p>
           <p>
             Ce que l&rsquo;adhésion ouvre, c&rsquo;est le statut de membre, et l&rsquo;assurance du club qui va avec. C&rsquo;est cette
@@ -75,7 +75,7 @@ export default async function ClubMembershipPage({ params }: { params: Promise<{
         <ul className={styles.list}>
           <li>Tu es couvert par l&rsquo;assurance du club sur les sorties.</li>
           <li>Tu es membre pour l&rsquo;année, pas pour une séance.</li>
-          <li>Les sorties restent gratuites, autant que tu veux.</li>
+          <li>Les sorties restent gratuites, autant que tu veux, sauf le pilates mensuel (15 €, remontant compris).</li>
         </ul>
       </section>
 

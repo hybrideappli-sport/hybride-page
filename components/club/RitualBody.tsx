@@ -13,6 +13,7 @@ const ACTIVITY_CLASS: Record<Activity, string> = {
   "social-run": "socialRun",
   trail: "trail",
   velo: "velo",
+  pilates: "pilates",
   nage: "nage",
   bivouac: "bivouac",
   soirees: "soirees",
@@ -86,6 +87,7 @@ export function RitualBody({
   if (frontmatter.audience) facts.push({ label: "Public", value: frontmatter.audience });
   if (frontmatter.paces) facts.push({ label: "Allures", value: frontmatter.paces });
   else if (frontmatter.level !== frontmatter.audience) facts.push({ label: isType ? "Le rythme" : "Niveau", value: frontmatter.level });
+  if (frontmatter.price) facts.push({ label: "Tarif", value: frontmatter.price });
   if (frontmatter.capacity) facts.push({ label: "Jauge", value: frontmatter.capacity });
   if (!isType) facts.push({ label: "Rendez-vous", value: place });
   if (frontmatter.registration) facts.push({ label: "Inscriptions", value: frontmatter.registration });

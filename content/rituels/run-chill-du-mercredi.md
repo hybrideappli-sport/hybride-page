@@ -5,8 +5,8 @@ order: 1
 activity: social-run
 day: Mercredi
 time: 19h ou 19h30 selon les semaines
-level: Trois allures — 5'45, 6'20 ou 6'50
-paces: 5'45 · 6'20 · 6'50 au kilomètre
+level: Trois groupes : 5'45, 6'20, et un groupe qui s'adapte à chacun
+paces: 5'45 · 6'20 au kilomètre · un troisième groupe qui s'adapte à chacun
 capacity: 30 personnes maximum
 registration: Le dimanche à 18h, pour la semaine suivante
 meetingPoint: Parking du Yacht club, plage du Mourillon, Toulon
@@ -28,9 +28,9 @@ afterSystematic: oui
 
 Une sortie course à pied au Mourillon, tous les mercredis à 19h ou 19h30 selon les semaines — [le planning](/club/toulon/planning) porte l'heure exacte de chaque date. Environ 6 km, et un after à chaque fois.
 
-## Trois allures
+## Trois groupes
 
-5'45 au kilomètre, 6'20, ou 6'50. Tu choisis ton groupe en arrivant, tu changes d'une semaine à l'autre si tu veux.
+Deux groupes à allure fixe, 5'45 et 6'20 au kilomètre, et un troisième sans temps défini : il s'adapte à chacun. Tu choisis ton groupe en arrivant, tu changes d'une semaine à l'autre si tu veux.
 
 ## L'after
 
@@ -38,7 +38,7 @@ C'est la moitié de la soirée. Bar, plage, volley — ça dépend de l'envie du
 
 ## Le niveau
 
-Six kilomètres à 6'50, c'est accessible à quelqu'un qui court un peu. Si tu débutes, prends le groupe à 6'50. C'est celui où on parle le plus, et personne n'y court seul.
+Six kilomètres, c'est accessible à quelqu'un qui court un peu. Si tu débutes, prends le troisième groupe : il n'a pas de temps fixe, il avance au rythme de chacun. C'est celui où on parle le plus, et personne n'y court seul.
 
 ## En images
 

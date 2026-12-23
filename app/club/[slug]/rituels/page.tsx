@@ -76,6 +76,7 @@ export default async function RitualsIndexPage({ params }: { params: Promise<{ s
                   {/* Dès la carte, en toutes lettres : on ne doit pas le découvrir en cliquant. */}
                   {f.audience ? <span className={styles.audience}>{f.audience}</span> : null}
                   <span className={styles.when}>{when}</span>
+                  {f.price ? <span className={styles.price}>{f.price}</span> : null}
                   {f.capacity ? <span className={styles.meta}>{f.capacity}</span> : null}
                   <span className={styles.more} aria-hidden="true">
                     Voir la fiche →

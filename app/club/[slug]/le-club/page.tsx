@@ -73,7 +73,7 @@ export default async function ClubAboutPage({ params }: { params: Promise<{ slug
         <p>
           La première fois, tu viens en découverte : rien à payer, rien à signer. Mais sans adhésion, l&rsquo;assurance du club ne te
           couvre pas. Ensuite, l&rsquo;adhésion devient obligatoire : 1 €, ça t&rsquo;assure à l&rsquo;année. Les sorties, elles, restent
-          gratuites.{" "}
+          gratuites, sauf le pilates mensuel (15 €, remontant compris).{" "}
           <Link href={`/club/${CLUB.slug}/adherer`}>Comment adhérer</Link>.
         </p>
       </div>

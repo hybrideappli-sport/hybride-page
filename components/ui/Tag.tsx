@@ -29,7 +29,7 @@ import styles from "./Tag.module.css";
  * Ajouter une activité = une entrée ici et une entrée dans la liste déroulante
  * du tableur. Aucune couleur à ajouter.
  */
-export type Activity = "piste" | "social-run" | "trail" | "velo" | "nage" | "bivouac" | "soirees" | "communautaire";
+export type Activity = "piste" | "social-run" | "trail" | "velo" | "pilates" | "nage" | "bivouac" | "soirees" | "communautaire";
 export type TagVariant = Activity | "format";
 
 export const activityLabel: Record<Activity, string> = {
@@ -37,6 +37,8 @@ export const activityLabel: Record<Activity, string> = {
   "social-run": "Social run",
   trail: "Trail",
   velo: "Vélo",
+  // Pilates (2026-12-23) : une séance par mois, payante (15 €, remontant compris).
+  pilates: "Pilates",
   nage: "Nage en eau libre",
   bivouac: "Rando, bivouac",
   soirees: "Soirée Hybride",
@@ -48,6 +50,7 @@ const variantClass: Record<TagVariant, string> = {
   "social-run": styles.socialRun,
   trail: styles.trail,
   velo: styles.velo,
+  pilates: styles.pilates,
   nage: styles.nage,
   bivouac: styles.bivouac,
   soirees: styles.soirees,

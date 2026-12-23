@@ -8,7 +8,7 @@ Tu viens une première fois pour voir si ça te plaît, sans rien payer.
 
 Attention quand même : tant que tu n'es pas adhérent, l'assurance du club ne te couvre pas. S'il t'arrive un pépin pendant cette première sortie, tu n'es pas assuré par le club.
 
-Si tu reviens, l'adhésion devient obligatoire. C'est 1 € pour toute l'année, et ça t'assure à chaque sortie. Les sorties, elles, restent gratuites.
+Si tu reviens, l'adhésion devient obligatoire. C'est 1 € pour toute l'année, et ça t'assure à chaque sortie. Les sorties, elles, restent gratuites. Seul le pilates, une fois par mois, est payant : 15 €, avec un petit remontant après la séance.
 
 Sur HelloAsso, une contribution pour la plateforme est ajoutée d'office. Tu n'es pas obligé de la payer : clique sur « Modifier » et mets-la à zéro. Le club reçoit 1 € dans tous les cas.
 
@@ -24,7 +24,7 @@ Les inscriptions de la semaine ouvrent le dimanche à 18h. Pour les soirées et 
 
 ## Le niveau
 
-Au social run du mercredi, il y a trois groupes : 5'45, 6'20 et 6'50 au kilomètre. Tu choisis le tien au départ, et tu peux changer d'une semaine à l'autre.
+Au social run du mercredi, il y a trois groupes : un à 5'45 au kilomètre, un à 6'20, et un troisième sans temps fixe, qui s'adapte à chacun. Tu choisis le tien au départ, et tu peux changer d'une semaine à l'autre.
 
 [À COMPLÉTER : est-ce qu'on attend les derniers ?]
 

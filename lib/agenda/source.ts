@@ -118,6 +118,9 @@ const ACTIVITY_BY_SHEET_VALUE: Record<string, Activity> = {
   // en octobre, « Pink rox » depuis décembre — ignoré jusqu'au 2026-12-06.
   "pink rox": "communautaire",
   pinkrox: "communautaire",
+  // Pilates (2026-12-23), une séance par mois.
+  pilates: "pilates",
+  pilate: "pilates",
 };
 
 /** Minuscules, sans accents, espaces normalisés — pour comparer une saisie humaine à une clé. */

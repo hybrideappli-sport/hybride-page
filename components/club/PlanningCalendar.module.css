@@ -335,11 +335,13 @@
 .soirees .eventTime {
   color: color-mix(in srgb, var(--hy-accent) 75%, var(--hy-text-1));
 }
-.communautaire {
+.communautaire,
+.pilates {
   background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
   border-top-color: var(--hy-tag);
 }
-.communautaire .eventTime {
+.communautaire .eventTime,
+.pilates .eventTime {
   color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
 }
 

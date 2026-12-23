@@ -1,7 +1,7 @@
 ---
 title: Danse Fit et Pink Rox
 kind: rendez-vous
-order: 5
+order: 6
 activity: communautaire
 # Rattachée à ses sorties du tableur par leur titre, pas par un jour : son
 # activité (« événement communautaire ») est partagée avec le volley, le Roq
@@ -17,12 +17,12 @@ mapsUrl:
 coach:
 photo:
 photoAlt:
-metaDescription: Une fois par mois, une séance non mixte, réservée aux femmes, avec AC Events : Danse Fit et Pink Rox, en alternance.
+metaDescription: Une fois par mois, un événement inter-communautaire avec AC Events, réservé aux femmes : Danse Fit et Pink Rox, en alternance.
 ---
 
 # Danse Fit et Pink Rox
 
-Une fois par mois, le club organise une séance avec AC Events, club social féminin du Var. Les deux formats alternent d'un mois à l'autre.
+Une fois par mois, un événement inter-communautaire : le club organise une séance avec AC Events, club social féminin du Var. Les deux formats alternent d'un mois à l'autre.
 
 ## Danse Fit
 

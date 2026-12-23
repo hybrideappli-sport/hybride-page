@@ -100,7 +100,8 @@
   background: var(--hy-tag-bg);
   color: var(--hy-accent);
 }
-.communautaire {
+.communautaire,
+.pilates {
   background: var(--hy-tag-bg);
   color: var(--hy-tag);
 }

@@ -136,6 +136,7 @@
 .bivouac { background: var(--hy-tag-bg); color: var(--hy-tag); }
 .soirees { background: var(--hy-tag-bg); color: var(--hy-accent); }
 .communautaire { background: var(--hy-tag-bg); color: var(--hy-tag); }
+.pilates { background: var(--hy-tag-bg); color: var(--hy-tag); }
 
 /* Fiche de sortie (2026-12-23) : informations pratiques en blocs, avant le
    récit. Deux colonnes sur grand écran, une sur téléphone. */
