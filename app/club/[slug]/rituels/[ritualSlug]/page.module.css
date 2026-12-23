@@ -33,7 +33,7 @@
 
 /* Bloc d'inscription de la fiche : prochaine date, adhésion, bouton Luma. */
 .registration {
-  scroll-margin-top: 96px;
+  scroll-margin-top: var(--hy-sticky-offset);
 }
 
 .nextLabel {

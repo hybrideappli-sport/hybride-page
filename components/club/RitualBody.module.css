@@ -189,5 +189,5 @@
 .registration {
   padding: var(--hy-space-5) 0;
   border-top: 1px solid var(--hy-line);
-  scroll-margin-top: 96px;
+  scroll-margin-top: var(--hy-sticky-offset);
 }

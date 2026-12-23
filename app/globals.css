@@ -54,6 +54,17 @@
 
   /* Plafond d'opacité du relief, imposé par la charte. */
   --hy-relief-max-opacity: 0.25;
+
+  /* Hauteur de la nav collante + une marge : décalage des cibles d'ancre
+     (scroll-margin-top), pour qu'un « S'inscrire ↓ » ne s'arrête pas sous la
+     barre. Plus haute sous 1100px, où la nav passe sur plusieurs lignes. */
+  --hy-sticky-offset: 96px;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --hy-sticky-offset: 200px;
+  }
 }
 
 /* =============================================================================

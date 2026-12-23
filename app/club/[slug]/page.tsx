@@ -47,8 +47,24 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   if (slug !== CLUB.slug) notFound();
 
-  // Rendez-vous à jour fixe seulement, dans l'ordre alphabétique de leurs
-  // fichiers comme avant la création de /rituels : l'accueil ne change pas.
+  /*
+   * « Ce qui revient chaque semaine » : les fiches `kind: rendez-vous`
+   * seulement (getWeeklyRituals). Le trail et le vélo en sont exclus PAR LEUR
+   * FICHIER — `kind: type` dans content/rituels/trail.md et velo.md —, pas par
+   * une liste de noms ici : ils n'ont pas de jour fixe à afficher (décision du
+   * 2026-12-23, création de /rituels).
+   *
+   * LE JOUR OÙ LE TRAIL (ou le vélo) AURA UN CRÉNEAU FIXE : dans son fichier,
+   * passer `kind: type` → `kind: rendez-vous`, et remplir `day:` (avec le nom
+   * du jour : « Samedi ») et `time:`. Il apparaîtra alors seul ici, et son
+   * créneau dans « Les pôles » ci-dessous. ATTENTION, effet de bord voulu mais
+   * à connaître : chaque sortie trail datée de ce jour-là affichera alors la
+   * fiche à la place de ses infos du tableur (findRitualForEvent,
+   * lib/rituals/content.ts) — vérifier que la fiche dit bien tout.
+   *
+   * Tri par nom de fichier : l'ordre d'avant /rituels, pour que l'accueil ne
+   * change pas. L'ordre de /rituels, lui, vient du champ `order:`.
+   */
   const rituals = getWeeklyRituals().sort((a, b) => a.frontmatter.slug.localeCompare(b.frontmatter.slug));
   const sweatPhase = getSweatPreorderPhase();
 

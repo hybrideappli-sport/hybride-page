@@ -1,5 +1,8 @@
 import "server-only";
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { activityLabel, type Activity } from "@/components/ui/Tag";
 import {
   ACTUS_TAB_NAME,
@@ -322,7 +325,31 @@ function finalizeEvents(sourced: SourcedEvent[]): AgendaEvent[] {
  * ou équivalent) — hors périmètre "tout reste gratuit" de cette saison.
  */
 let lastKnownGood: AgendaEvent[] = [];
+
+/**
+ * AGENDA DE TEST (2026-12-23) — pour voir les états du bouton d'inscription
+ * sans toucher au tableur de production.
+ *
+ *   AGENDA_FIXTURE=fixtures/agenda/luma-ouvert.csv pnpm dev
+ *
+ * Le fichier (même colonnes qu'un onglet du tableur) est relu à CHAQUE
+ * requête : on peut en changer le contenu sans relancer le serveur.
+ *
+ * JAMAIS EN PRODUCTION : ignoré dès que NODE_ENV vaut « production » — ce qui
+ * couvre `next build`/`next start` ET tous les déploiements Vercel, Preview
+ * comprises. Un avertissement le signale à chaque lecture en développement.
+ */
+function readFixture(): AgendaEvent[] | null {
+  const file = process.env.AGENDA_FIXTURE;
+  if (!file || process.env.NODE_ENV === "production") return null;
+  const full = path.resolve(process.cwd(), file);
+  console.warn(`[agenda] AGENDA DE TEST : ${full} (le tableur n'est pas lu)`);
+  return finalizeEvents(parseSheet(readFileSync(full, "utf-8"), "fixture"));
+}
+
 export async function getAgendaEvents(): Promise<AgendaEvent[]> {
+  const fixture = readFixture();
+  if (fixture) return fixture;
   try {
     // L'onglet des actus n'est pas un mois : ses lignes seraient toutes
     // écartées pour « activité manquante », en noyant les vrais avertissements.

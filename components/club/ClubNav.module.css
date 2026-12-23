@@ -2,11 +2,18 @@
  * Navigation du club (2026-12-23) : six entrées toujours visibles et le bouton
  * « Adhérer · 1 € ». Pas de burger, pas de menu caché — voir ClubNav.tsx.
  *
- * Grand écran : une ligne, collante en haut de page.
- * Téléphone et tablette (≤ 1100px) : le nom et le bouton sur la première
- * ligne, les six entrées en dessous, en deux lignes de trois. La barre n'y
- * est PAS collante : sur trois lignes, elle mangerait un cinquième d'un
- * écran de téléphone à chaque défilement.
+ * Collante à TOUTES les tailles (décision du 2026-12-23). Elle a brièvement
+ * cessé de l'être sous 1100px : on perdait alors tout moyen de changer de
+ * page sans remonter en haut — le pied de page n'a ni Planning, ni Les
+ * sorties, ni Actus, ni Boutique. Le prix est connu : sur téléphone, trois
+ * lignes collantes (≈ 175px sur 812).
+ *
+ * Grand écran : une ligne. Tablette : le nom et le bouton, puis les entrées
+ * sur une ligne. Téléphone : le nom et le bouton, puis les entrées en deux
+ * lignes de trois.
+ *
+ * Toute cible d'ancre de la page doit tenir compte de la hauteur de la barre :
+ * `scroll-margin-top: var(--hy-sticky-offset)` (globals.css).
  *
  * Le fond déborde sur toute la largeur de la fenêtre par une ombre portée
  * pleine, rognée verticalement : la barre vit dans le conteneur de la page
@@ -183,10 +190,6 @@
  * quoi qu'il arrive, jamais de débordement.
  */
 @media (max-width: 1100px) {
-  .nav {
-    position: static;
-  }
-
   .bar {
     flex-wrap: wrap;
     justify-content: space-between;

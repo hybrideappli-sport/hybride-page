@@ -76,6 +76,8 @@ Deux sortes de fiches, choisies par le champ `kind:` :
 - `kind: rendez-vous` — une sortie à jour et heure fixes (le run chill du mercredi, la piste du lundi, les soirées).
 - `kind: type` — une sortie sans horaire fixe (le trail, le vélo). La fiche décrit la sortie en général, et renvoie au planning pour les dates.
 
+Une fiche `type` n'apparaît pas sur l'accueil (« Ce qui revient chaque semaine ») et ne remplace jamais la page d'une sortie datée. **Si le trail ou le vélo trouve un créneau fixe** : passe son fichier en `kind: rendez-vous`, remplis `day:` avec le nom du jour (« Samedi ») et `time:`. Il apparaîtra alors sur l'accueil, et chaque sortie de ce jour-là affichera sa fiche au lieu des infos du tableur — relis la fiche pour qu'elle dise tout.
+
 `order:` donne la place dans la liste de la page « Les sorties » (1 en premier).
 
 Champs facultatifs — un champ vide n'affiche rien, jamais un « à venir » :
