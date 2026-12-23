@@ -1,4 +1,4 @@
-import { Bike, Mountain, SportShoe, Sun, Waves } from "lucide-react";
+import { Bike, Mountain, SportShoe, Sun } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -12,7 +12,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Un club multisport à Toulon — Hybride Club Toulon",
-  description: "Piste, social run, trail, vélo, nage en eau libre, rando et bivouac : on ne s'enferme pas dans une discipline. Comment nous rejoindre à Toulon.",
+  description: "Piste, social run, trail, vélo, rando et bivouac, pilates : on ne s'enferme pas dans une discipline. Comment nous rejoindre à Toulon.",
   path: "/club/toulon/le-club",
 });
 
@@ -24,7 +24,8 @@ export const metadata = clubMetadata({
  *
  * Icônes d'en-tête purement décoratives (aria-hidden) : une par discipline,
  * lucide-react (déjà en dépendance, pas de nouveau paquet — vérifié que
- * SportShoe/Bike/Sun/Waves/Mountain existent avant de les utiliser). Animées
+ * SportShoe/Bike/Sun/Mountain existent avant de les utiliser ; Waves, la vague de
+ * la nage, retirée le 2026-12-23). Animées
  * en CSS pur (page.module.css), désactivées par la règle globale
  * prefers-reduced-motion de globals.css — rien à dupliquer ici.
  */
@@ -43,7 +44,7 @@ export default async function ClubAboutPage({ params }: { params: Promise<{ slug
           <SportShoe className={`${styles.icon} ${styles.iconFloat}`} strokeWidth={1.5} />
           <Bike className={`${styles.icon} ${styles.iconRock}`} strokeWidth={1.5} />
           <Sun className={`${styles.icon} ${styles.iconSpin}`} strokeWidth={1.5} />
-          <Waves className={`${styles.icon} ${styles.iconSway}`} strokeWidth={1.5} />
+          {/* Vague retirée le 2026-12-23 : la nage ne fait plus partie des activités du club. */}
           <Mountain className={`${styles.icon} ${styles.iconFloatSlow}`} strokeWidth={1.5} />
         </div>
         <p className={styles.eyebrow}>Le club</p>

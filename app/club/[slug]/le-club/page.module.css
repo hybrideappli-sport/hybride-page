@@ -48,11 +48,6 @@
   .iconSpin {
     animation: hy-icon-spin 22s linear infinite;
   }
-
-  .iconSway {
-    animation: hy-icon-sway 4.5s ease-in-out infinite;
-    animation-delay: 0.9s;
-  }
 }
 
 @keyframes hy-icon-float {
@@ -81,16 +76,6 @@
   }
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes hy-icon-sway {
-  0%,
-  100% {
-    transform: translateX(-3px);
-  }
-  50% {
-    transform: translateX(3px);
   }
 }
 

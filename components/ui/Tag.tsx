@@ -94,6 +94,15 @@ export const ACTIVITIES_SORTED: Activity[] = (Object.keys(activityLabel) as Acti
 );
 
 /**
+ * LES DISCIPLINES : les activités qui sont des SPORTS — toutes, sauf
+ * Communauté, qui regroupe des événements (volley, tournois, Roq Festival…),
+ * pas une discipline. Source unique des « pôles du club » de l'accueil et du
+ * nombre de sports affiché : ajouter ou retirer une activité met les deux à
+ * jour, rien n'est saisi à la main (2026-12-23).
+ */
+export const DISCIPLINES: Activity[] = ACTIVITIES_SORTED.filter((a) => a !== "communaute");
+
+/**
  * Pastille. Même taille, même traitement pour toutes les activités : seule la
  * couleur change. `format` : étiquette descriptive neutre, sans couleur.
  */

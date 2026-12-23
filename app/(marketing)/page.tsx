@@ -83,11 +83,9 @@ export default function MarketingHomePage() {
           <Tag variant="trail">Trail</Tag>
           <Tag variant="velo">Vélo</Tag>
           <Tag variant="format">route</Tag>
-          <Tag variant="format">Nage en eau libre</Tag>
           <Tag variant="bivouac">Rando, bivouac</Tag>
           <Tag variant="format">Soirée Hybride</Tag>
           <Tag variant="communaute">Événement communautaire</Tag>
-          <Tag variant="format">volley</Tag>
           <Tag variant="format">danse fit</Tag>
         </div>
       </section>

@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { Button } from "@/components/ui/Button";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { Section } from "@/components/ui/Section";
-import { ACTIVITIES_SORTED, activityLabel, Tag, tagVariant } from "@/components/ui/Tag";
+import { ACTIVITIES_SORTED, activityLabel, DISCIPLINES, Tag, tagVariant, type Activity } from "@/components/ui/Tag";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
 import { ActuCard } from "@/components/club/ActuCard";
@@ -19,7 +19,7 @@ import { PARTNERS } from "@/lib/club/partners";
 import { getSweatPreorderPhase } from "@/lib/club/sweat-preorder";
 import { CLUB } from "@/lib/config";
 import { formatEventDateLong, formatEventTime } from "@/lib/format";
-import { getWeeklyRituals } from "@/lib/rituals/content";
+import { getListedRituals, getWeeklyRituals } from "@/lib/rituals/content";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -29,8 +29,8 @@ const ALL_ACTIVITIES = ACTIVITIES_SORTED;
 /** Bandeau de chiffres — valeurs données par le club (mise à jour du 1er janvier). */
 const STATS = [
   { figure: "113", label: "adhérents" },
-  // 7 depuis l'ajout du pilates (2026-12-23).
-  { figure: "7", label: "sports" },
+  // Calculé, jamais saisi : le nombre de disciplines (DISCIPLINES, Tag.tsx).
+  { figure: String(DISCIPLINES.length), label: "sports" },
   { figure: "3", label: "sorties par semaine" },
   { figure: "1 €", label: "l’adhésion" },
 ] as const;
@@ -39,12 +39,18 @@ const STATS = [
 /** Actus sur l'accueil ; la suite est sur /club/[slug]/actus. */
 const HOME_ACTUS_MAX = 3;
 
+/** Nombre en toutes lettres pour le surtitre (« Huit sports »), en chiffres au-delà de douze. */
+function sportsWord(n: number): string {
+  const words = ["Zéro", "Un", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit", "Neuf", "Dix", "Onze", "Douze"];
+  return words[n] ?? String(n);
+}
+
 /** Prochaines sorties sur l'accueil ; la suite est sur /club/[slug]/planning. */
 const HOME_UPCOMING_MAX = 3;
 
 export const metadata = clubMetadata({
   title: "Hybride Club Toulon — club de running et multisport",
-  description: "Club de sport à Toulon : piste le lundi, social run le mercredi, trail, vélo, nage en eau libre. Toutes les allures. Première séance découverte, puis 1 € pour l'année.",
+  description: "Club de sport à Toulon : piste le lundi, social run le mercredi, trail, vélo, pilates. Toutes les allures. Première séance découverte, puis 1 € pour l'année.",
   path: "/club/toulon",
 });
 
@@ -87,23 +93,22 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
     .sort((a, b) => a.startsAtIso.localeCompare(b.startsAtIso))
     .slice(0, HOME_UPCOMING_MAX);
 
-  // Créneaux des pôles : lus dans les rituels quand il y en a un (piste,
-  // running), jamais réécrits ici. Les autres pôles n'ont pas de créneau fixe
-  // publié : ils renvoient à l'agenda plutôt que d'en inventer un.
-  const slotOf = (activity: string) => {
-    const r = rituals.find((x) => x.frontmatter.activity === activity);
-    return r ? `${r.frontmatter.day} · ${r.frontmatter.time}` : null;
+  /*
+   * Les pôles du club (2026-12-23) : exactement les DISCIPLINES (Tag.tsx), dans
+   * leur ordre alphabétique et sous leur nom d'activité — plus de liste tenue à
+   * la main ici. Créneau lu dans la fiche de l'activité quand elle en a une :
+   * jour et heure pour un rendez-vous de la semaine (piste, social run), le
+   * rythme seul sinon (« Une fois par mois » : pilates). Sans fiche à rythme
+   * connu (trail, vélo, rando, Danse Fit, Pink Rox) : renvoi à l'agenda, jamais
+   * un créneau inventé.
+   */
+  const slotOf = (activity: Activity): string | null => {
+    const weekly = rituals.find((x) => x.frontmatter.activity === activity);
+    if (weekly) return `${weekly.frontmatter.day} · ${weekly.frontmatter.time}`;
+    const listed = getListedRituals().find((x) => x.frontmatter.kind === "rendez-vous" && x.frontmatter.activity === activity);
+    return listed ? listed.frontmatter.day : null;
   };
-  const poles = [
-    { name: "Running", slot: slotOf("social-run") },
-    { name: "Piste", slot: slotOf("piste") },
-    { name: "Trail", slot: null },
-    { name: "Vélo", slot: null },
-    { name: "Rando", slot: null },
-    { name: "Volley", slot: null },
-    // Pas de jour fixe, mais un rythme connu : on l'écrit plutôt que « Dates dans l'agenda ».
-    { name: "Pilates", slot: "Une fois par mois" },
-  ];
+  const poles = DISCIPLINES.map((activity) => ({ name: activityLabel[activity], slot: slotOf(activity) }));
 
   return (
     <div className={styles.page}>
@@ -208,7 +213,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       {/* Les pôles et leur créneau. */}
       <Section surface="nuit" labelledBy="poles-titre">
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>Sept sports</p>
+          <p className={styles.eyebrow}>{sportsWord(DISCIPLINES.length)} sports</p>
           <h2 id="poles-titre">Les pôles du club</h2>
         </div>
         <ul className={styles.poles}>
