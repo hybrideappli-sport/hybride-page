@@ -1,27 +1,44 @@
 @import "tailwindcss";
 
 /* =============================================================================
- * Charte Hybride Club Toulon 2027 — « charte hybride 2027.pdf » (Canva)
+ * Charte Hybride Club Toulon — refonte du 2026-12 (mise à jour du 1er janvier)
  *
- * UNE CHARTE CLAIRE. Le fond est le blanc cassé, le texte est le nuit. Le
- * violet est la couleur du club, mais en APLAT ou en TRAIT (ruban, boutons,
- * relief, tracés), jamais en texte sur le blanc cassé (2,01:1). Le doré, le
- * cacao et la framboise sont des couleurs de DESSIN (éléments déco de la page 2
- * de la charte : lignes de niveau, roses des vents, vagues), pas de texte.
+ * SOURCE UNIQUE DES COULEURS. Les six valeurs hexadécimales ci-dessous sont les
+ * seules du site (hors app/manifest.ts et app/layout.tsx, qui ne lisent pas le
+ * CSS — voir lib/brand-colors.ts). Aucun composant ne code de couleur en dur :
+ * il lit un token SÉMANTIQUE (--hy-text-1, --hy-violet…), dont la valeur
+ * dépend de la SURFACE sur laquelle il est posé (voir plus bas).
  *
- * SOURCE UNIQUE DES COULEURS. Les six valeurs ci-dessous sont les seules du
- * site (avec lib/brand-colors.ts pour le manifeste, qui ne lit pas le CSS).
- * Les composants lisent des tokens SÉMANTIQUES, redéfinis par surface.
+ * N'AJOUTER AUCUNE SEPTIÈME COULEUR. Les bordures et voiles sont des mélanges
+ * d'un token avec la transparence (color-mix), jamais une nouvelle teinte.
  *
- * Contrastes (WCAG 2.x) :
- *   sur BLANC CASSÉ : nuit 16,18 · cacao 12,06       — tout le texte courant
- *   sur VIOLET      : nuit 8,05  · cacao 6,00        — boutons, ruban
- *   sur DORÉ        : nuit 8,28                      — bords du dégradé d'en-tête
- *   sur NUIT        : blanc 16,18 · doré 8,28 · violet 8,05 · framboise 5,71
- * INTERDITS en texte : violet / blanc 2,01 · framboise / blanc 2,83 ·
- *   doré / blanc 1,95 · framboise / violet 1,41 · doré / violet 1,03.
- *   La charte pose « CLUB · TOULON » en blanc cassé sur le dégradé violet-doré :
- *   illisible (≈ 2:1), repris ici en nuit.
+ * Contrastes mesurés (WCAG 2.x) — la table complète des 15 paires :
+ *   sur NUIT      : blanc 16,18 · doré 8,28 · violet 8,05 · framboise 5,71
+ *   sur CACAO     : blanc 12,06 · doré 6,17 · violet 6,00 · framboise 4,26 (*)
+ *   sur VIOLET    : nuit 8,05 · cacao 6,00
+ *   sur FRAMBOISE : nuit 5,71
+ * (*) 4,26 < 4,5 : framboise sur cacao UNIQUEMENT en grand texte (≥ 24px, ou
+ *     ≥ 18,66px gras). Jamais pour un texte courant ni un lien.
+ *
+ * INTERDITS (ne jamais poser l'un sur l'autre) :
+ *   framboise / violet 1,41 · blanc / violet 2,01 · blanc / framboise 2,83 ·
+ *   doré / blanc 1,95 · doré / violet 1,03 · doré / framboise 1,45 ·
+ *   nuit / cacao 1,34 (deux fonds, jamais texte l'un sur l'autre)
+ *   Les trois derniers ne figuraient pas dans la charte : ils découlent du
+ *   calcul. En particulier, AUCUN texte doré sur l'aplat violet.
+ *
+ * Règles de composition :
+ * - sur fond clair (violet, framboise, dégradé), on écrit TOUJOURS en nuit ;
+ * - violet et framboise ne se superposent jamais ;
+ * - framboise : UN élément par écran (--hy-accent), jamais un remplissage.
+ *   Depuis le 2026-12-23 (« pas trop de couleur »), elle ne sert plus qu'à la
+ *   pastille « nouveautés » de la nav et aux messages d'erreur ;
+ * - le fond de page est TOUJOURS nuit, section après section (décision du
+ *   2026-12-23 : l'alternance de bandes cacao pleine largeur ne plaisait pas).
+ *   Les cartes prennent --hy-card (voile violet). Le cacao est RARE (retour
+ *   du même jour : « beaucoup moins ») — aujourd'hui le seul bandeau des
+ *   partenaires. L'aplat violet : le panneau du shop ;
+ * - le relief est partout en filigrane, ≤ 25 % d'opacité (components/ui/Relief).
  * ========================================================================== */
 
 :root {
@@ -32,55 +49,57 @@
   --c-blanc: #f0ede6;
   --c-dore: #c4a68e;
 
-  /* L'en-tête de la charte : violet au centre, fondu vers le doré aux bords. */
-  --c-aube: radial-gradient(ellipse 70% 120% at 50% 45%, var(--c-violet) 0%, color-mix(in srgb, var(--c-violet) 55%, var(--c-dore)) 55%, var(--c-dore) 100%);
+  /* Réservé aux grands moments (hero, adhésion). Texte nuit dessus, uniquement. */
+  --c-degrade: linear-gradient(145deg, var(--c-violet), var(--c-framboise));
 
+  /* Plafond d'opacité du relief, imposé par la charte. */
   --hy-relief-max-opacity: 0.25;
 }
 
 /* =============================================================================
- * Surfaces. :root vaut .surface-blanc.
+ * Surfaces — chaque classe redéfinit les tokens sémantiques pour son fond.
+ * Un composant posé dans une section cacao ou violette s'adapte donc seul,
+ * sans variante. :root vaut .surface-nuit.
  * ========================================================================== */
 
 :root,
-.surface-blanc {
-  --hy-bg: var(--c-blanc);
-  --hy-text-1: var(--c-nuit); /* 16,18 */
-  --hy-text-2: color-mix(in srgb, var(--c-nuit) 74%, var(--c-blanc)); /* ≈ 8:1 */
-  --hy-eyebrow: var(--c-cacao); /* 12,06 */
-  /* « violet » sémantique = la couleur d'emphase d'un TEXTE. Sur le blanc
-     cassé, le violet ne se lit pas : l'emphase est en nuit, et le violet
-     passe dans le trait (--hy-mark : soulignés, filets, puces). */
-  --hy-violet: var(--c-nuit);
-  --hy-mark: var(--c-violet);
-  --hy-accent: var(--c-nuit);
-  --hy-on-accent: var(--c-blanc);
+.surface-nuit {
+  --hy-bg: var(--c-nuit);
+  --hy-text-1: var(--c-blanc); /* 16,18 */
+  /* Texte secondaire : le blanc cassé, adouci vers le nuit (≈ 9:1). Le doré
+     est réservé aux sur-titres et aux dates (--hy-eyebrow) : moins de couleur
+     dans les paragraphes (2026-12-23). */
+  --hy-text-2: color-mix(in srgb, var(--c-blanc) 70%, var(--c-nuit));
+  --hy-eyebrow: var(--c-dore); /* 8,28 */
+  --hy-violet: var(--c-violet); /* 8,05 — titres, liens, emphase */
+  --hy-accent: var(--c-framboise); /* 5,71 — un élément par écran */
+  --hy-on-accent: var(--c-nuit);
   --hy-btn-bg: var(--c-violet);
   --hy-btn-fg: var(--c-nuit); /* 8,05 */
   --hy-relief: var(--c-violet);
 }
 
-.surface-nuit {
-  --hy-bg: var(--c-nuit);
-  --hy-text-1: var(--c-blanc); /* 16,18 */
-  --hy-text-2: color-mix(in srgb, var(--c-blanc) 74%, var(--c-nuit));
-  --hy-eyebrow: var(--c-dore); /* 8,28 */
-  --hy-violet: var(--c-violet); /* 8,05 */
-  --hy-mark: var(--c-violet);
-  --hy-accent: var(--c-framboise); /* 5,71 */
+.surface-cacao {
+  --hy-bg: var(--c-cacao);
+  --hy-text-1: var(--c-blanc); /* 12,06 */
+  --hy-text-2: var(--c-dore); /* 6,17 */
+  --hy-eyebrow: var(--c-dore);
+  --hy-violet: var(--c-violet); /* 6,00 */
+  --hy-accent: var(--c-framboise); /* 4,26 — grand texte ou aplat seulement */
   --hy-on-accent: var(--c-nuit);
   --hy-btn-bg: var(--c-violet);
   --hy-btn-fg: var(--c-nuit);
-  --hy-relief: var(--c-violet);
+  --hy-relief: var(--c-dore);
 }
 
+/* Aplat violet : tout s'écrit en nuit (8,05) ou cacao (6,00). Pas de doré
+   (1,03), pas de blanc (2,01), pas de framboise (1,41). L'accent devient nuit. */
 .surface-violet {
   --hy-bg: var(--c-violet);
-  --hy-text-1: var(--c-nuit); /* 8,05 */
-  --hy-text-2: var(--c-cacao); /* 6,00 */
+  --hy-text-1: var(--c-nuit);
+  --hy-text-2: var(--c-cacao);
   --hy-eyebrow: var(--c-cacao);
   --hy-violet: var(--c-nuit);
-  --hy-mark: var(--c-nuit);
   --hy-accent: var(--c-nuit);
   --hy-on-accent: var(--c-blanc);
   --hy-btn-bg: var(--c-nuit);
@@ -88,14 +107,15 @@
   --hy-relief: var(--c-nuit);
 }
 
-/* L'en-tête « aube » de la charte : violet → doré. Texte nuit (8,05 / 8,28). */
-.surface-aube {
+/* Dégradé : traverse violet puis framboise. Le seul texte valide sur les deux
+   extrémités est le nuit (8,05 et 5,71). Secondaire = nuit aussi : le cacao
+   tomberait à 4,26 sur l'extrémité framboise. */
+.surface-degrade {
   --hy-bg: var(--c-violet);
   --hy-text-1: var(--c-nuit);
   --hy-text-2: var(--c-nuit);
   --hy-eyebrow: var(--c-nuit);
   --hy-violet: var(--c-nuit);
-  --hy-mark: var(--c-nuit);
   --hy-accent: var(--c-nuit);
   --hy-on-accent: var(--c-blanc);
   --hy-btn-bg: var(--c-nuit);
@@ -103,46 +123,52 @@
   --hy-relief: var(--c-nuit);
 }
 
-/* Tokens dérivés — redéclarés sur chaque surface (une variable qui en lit une
-   autre est résolue là où elle est déclarée, puis héritée telle quelle). */
+/* Tokens DÉRIVÉS — redéclarés sur chaque surface, sinon ils garderaient la
+   valeur calculée sur :root (une variable qui en référence une autre est
+   résolue là où elle est déclarée, puis héritée telle quelle). */
 :root,
-.surface-blanc,
 .surface-nuit,
+.surface-cacao,
 .surface-violet,
-.surface-aube {
+.surface-degrade {
   --hy-text-3: var(--hy-text-2);
-  --hy-surface-1: color-mix(in srgb, var(--hy-text-1) 4%, transparent);
-  --hy-surface-2: color-mix(in srgb, var(--hy-text-1) 8%, transparent);
-  --hy-line: color-mix(in srgb, var(--hy-text-1) 16%, transparent);
-  --hy-line-2: color-mix(in srgb, var(--hy-text-1) 32%, transparent);
-  --hy-rule: color-mix(in srgb, var(--hy-text-1) 55%, transparent); /* filets de section, comme la charte */
-  --hy-btn-bg-hover: color-mix(in srgb, var(--hy-btn-bg) 85%, var(--hy-text-1));
+  --hy-surface-1: color-mix(in srgb, var(--hy-text-1) 6%, transparent);
+  --hy-surface-2: color-mix(in srgb, var(--hy-text-1) 10%, transparent);
+  --hy-line: color-mix(in srgb, var(--hy-text-1) 18%, transparent);
+  --hy-line-2: color-mix(in srgb, var(--hy-text-1) 34%, transparent);
+  --hy-btn-bg-hover: color-mix(in srgb, var(--hy-btn-bg) 86%, var(--hy-text-1));
 
-  --hy-card: transparent;
-  --hy-card-border: var(--hy-line);
+  /* Carte par défaut (2026-12-23) : un voile de violet sur le fond, liseré
+     violet. Le cacao est devenu l'exception, pas la règle des cartes. */
+  --hy-card: color-mix(in srgb, var(--hy-violet) 7%, transparent);
+  --hy-card-border: color-mix(in srgb, var(--hy-violet) 22%, transparent);
 
-  /* Pastilles d'activité : toutes identiques, l'activité est écrite. */
-  --hy-tag: var(--hy-text-1);
-  --hy-tag-bg: color-mix(in srgb, var(--hy-mark) 22%, transparent);
+  /* Pastilles d'activité : toutes identiques — l'activité est écrite en
+     toutes lettres, la couleur ne porte plus d'information. Fond neutre,
+     texte violet (version sobre du 2026-12-23). */
+  --hy-tag: var(--hy-violet);
+  --hy-tag-bg: var(--hy-surface-2);
 
-  --hy-field-bg: color-mix(in srgb, var(--hy-text-1) 3%, transparent);
+  /* Formulaires */
+  --hy-field-bg: var(--hy-surface-2);
   --hy-field-bg-disabled: var(--hy-surface-1);
   --hy-field-border: var(--hy-line-2);
   --hy-field-border-hover: var(--hy-text-2);
-  --hy-field-border-focus: var(--hy-text-1);
+  --hy-field-border-focus: var(--hy-violet);
   --hy-field-border-disabled: var(--hy-line);
   --hy-field-text: var(--hy-text-1);
   --hy-field-placeholder: var(--hy-text-2);
   --hy-field-text-disabled: var(--hy-text-2);
   --hy-help-text: var(--hy-text-2);
 
-  /* Erreur : texte nuit sur fond framboise léger, toujours doublé d'un mot. */
-  --hy-danger: var(--hy-text-1);
-  --hy-danger-bg: color-mix(in srgb, var(--c-framboise) 14%, transparent);
+  /* Erreur : la framboise, sans nouvelle teinte. Toujours doublée d'un texte. */
+  --hy-danger: var(--hy-accent);
+  --hy-danger-bg: color-mix(in srgb, var(--hy-accent) 12%, transparent);
 
-  --hy-focus-ring-color: var(--hy-text-1);
+  --hy-focus-ring-color: var(--hy-violet);
 
-  --hy-status-confirmed: var(--hy-text-1);
+  /* États d'inscription — le signifiant non-couleur reste porté par le composant */
+  --hy-status-confirmed: var(--hy-violet);
   --hy-status-confirmed-bg: var(--hy-tag-bg);
   --hy-status-waitlist: var(--hy-text-1);
   --hy-status-waitlist-bg: var(--hy-surface-2);
@@ -152,24 +178,28 @@
   color: var(--hy-text-1);
 }
 
-.surface-blanc,
 .surface-nuit,
+.surface-cacao,
 .surface-violet {
   background-color: var(--hy-bg);
 }
 
-.surface-aube {
+.surface-degrade {
   background-color: var(--c-violet);
-  background-image: var(--c-aube);
+  background-image: var(--c-degrade);
 }
 
 /* =============================================================================
- * Échelle
+ * Échelle — inchangée par la refonte
  * ========================================================================== */
 
 @theme {
-  /* Titres : Bright (Fraunces en attendant sa licence web, app/fonts.ts).
-     Texte : Glacial Indifference. */
+  /* Polices — app/fonts.ts. Titres : Bright Retro (Archivo Black en attendant
+     les fichiers), JAMAIS sous 24px. Tout le reste : Glacial Indifference
+     (Jost en attendant). Deux familles, pas une de plus. */
+  /* Polices de la charte 2027 (app/fonts.ts) : Bright pour les titres —
+     Fraunces en attendant sa licence web —, Glacial Indifference pour le
+     texte. */
   --hy-font-display: var(--font-titre), Georgia, serif;
   --hy-font-sans: var(--font-texte), system-ui, -apple-system, sans-serif;
 
@@ -181,19 +211,19 @@
   --hy-space-6: 64px;
   --hy-space-7: 96px;
 
-  --hy-radius: 10px;
-  --hy-radius-card: 14px;
+  --hy-radius: 12px;
+  --hy-radius-card: 18px;
   --hy-radius-pill: 999px;
 
-  --hy-dur: 200ms;
+  --hy-dur: 180ms;
   --hy-ease: cubic-bezier(0.2, 0, 0, 1);
 
-  --hy-focus-ring-width: 2px;
+  --hy-focus-ring-width: 3px;
   --hy-focus-ring-offset: 3px;
 }
 
 /* =============================================================================
- * Base
+ * Base — reset global, pas de style de composant ici (voir components/ui/)
  * ========================================================================= */
 
 @layer base {
@@ -202,12 +232,12 @@
   }
 
   html {
-    background-color: var(--c-blanc);
+    background-color: var(--c-nuit);
     overflow-x: clip;
   }
 
-  /* Pas de fond sur <body> : celui de <html> suffit, et un fond ici masquerait
-     le relief de page, posé en z-index négatif (PageRelief). */
+  /* Pas de fond sur <body> : celui de <html> (nuit) suffit, et un fond ici
+     masquerait le relief de page, posé en z-index négatif (PageRelief). */
   body {
     position: relative;
     margin: 0;
@@ -215,43 +245,47 @@
     font-size: 17px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    /* Pas de faux gras synthétisé quand un composant demande une graisse que
+       la police n'a pas (800) : elle prend la plus proche disponible. */
     font-synthesis-weight: none;
+    /* Repli de Bright (Fraunces) : empattements arrondis partout. Sans effet
+       sur Glacial Indifference, qui n'a pas cet axe. */
+    font-variation-settings: "SOFT" 100;
+    /* Garde-fou 375px : aucun relief ni aplat pleine largeur ne doit créer de
+       défilement horizontal. */
     overflow-x: clip;
   }
 
-  ::selection {
-    background: color-mix(in srgb, var(--c-violet) 55%, transparent);
-    color: var(--c-nuit);
-  }
-
+  /* Titres fins et élégants, en blanc cassé, comme la capture de référence
+     de l'accueil. Le violet est réservé à l'emphase (une ligne, un mot). */
   h1,
   h2 {
     font-family: var(--hy-font-display);
-    font-weight: 800;
-    font-variation-settings: "SOFT" 100, "opsz" 144;
+    font-weight: 400;
     margin: 0;
     letter-spacing: -0.01em;
     color: var(--hy-text-1);
   }
 
-  /* Bright ne descend pas sous 24px : les h3 passent dans la police de texte. */
+  /* Bright Retro ne descend pas sous 24px : les h3 (21px) passent dans la
+     police de texte, en gras. */
   h3 {
     font-family: var(--hy-font-sans);
     margin: 0;
   }
 
   h1 {
-    font-size: clamp(40px, 6vw, 76px);
-    line-height: 1;
+    font-size: clamp(38px, 5.6vw, 68px);
+    line-height: 1.02;
   }
   h2 {
-    font-size: clamp(30px, 3.8vw, 46px);
-    line-height: 1.05;
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.1;
   }
   h3 {
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.25;
   }
 
   @media (prefers-reduced-motion: reduce) {

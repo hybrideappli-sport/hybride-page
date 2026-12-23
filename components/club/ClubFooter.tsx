@@ -33,12 +33,12 @@ export function ClubFooter({
      * recouvrir les liens légaux. Le renommer casse cet escamotage sans rien
      * casser d'autre — donc en silence.
      */
-    <footer id="club-footer" className={`surface-nuit ${styles.footer}`}>
+    <footer id="club-footer" className={styles.footer}>
       {/* Calque pleine largeur qui rogne le relief : le footer lui-même ne peut
           pas rogner (son fond déborde exprès), et le relief élargissait la page
           à 449px sur un écran de 375. */}
       <div className={styles.reliefBleed} aria-hidden="true">
-        <Relief position="60% 85%" opacity={0.14} />
+        <Relief position="60% 85%" opacity={0.08} />
       </div>
       <p>
         <strong>{clubName}</strong> — association loi 1901, {legalCity}.

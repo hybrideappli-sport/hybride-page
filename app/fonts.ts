@@ -43,6 +43,7 @@ export const texte = localFont({
 export const titre = Fraunces({
   subsets: ["latin"],
   weight: "variable",
+  style: ["normal", "italic"],
   axes: ["SOFT", "opsz"],
   variable: "--font-titre",
   display: "swap",

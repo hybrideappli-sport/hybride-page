@@ -3,12 +3,12 @@ import type { ReactNode } from "react";
 import { Relief } from "./Relief";
 import styles from "./Section.module.css";
 
-export type Surface = "blanc" | "nuit" | "violet" | "aube";
+export type Surface = "nuit" | "cacao" | "violet" | "degrade";
 
 /**
- * Section pleine largeur sur l'une des surfaces de la charte (globals.css) :
- * blanc cassé par défaut, « aube » (dégradé violet → doré) pour l'en-tête,
- * nuit pour le pied de page, violet pour un aplat ponctuel.
+ * Section pleine largeur sur l'une des surfaces de la charte (globals.css).
+ * Les sections d'une page alternent nuit / cacao / aplat violet pour rythmer
+ * le défilement ; le dégradé est réservé aux grands moments (hero, adhésion).
  *
  * La surface redéfinit les tokens de couleur : tout ce qui est posé dedans
  * (titres, boutons, pastilles, relief) prend seul les bonnes couleurs.

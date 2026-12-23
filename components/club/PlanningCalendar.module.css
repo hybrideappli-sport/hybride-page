@@ -287,60 +287,60 @@
  * distinguer la case.
  */
 .piste {
-  background: color-mix(in srgb, var(--hy-mark) 30%, var(--hy-bg));
-  border-top-color: var(--hy-mark);
+  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
+  border-top-color: var(--hy-tag);
 }
 .piste .eventTime {
-  color: var(--hy-text-1);
+  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
 }
 .socialRun {
-  background: color-mix(in srgb, var(--hy-mark) 30%, var(--hy-bg));
-  border-top-color: var(--hy-mark);
+  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
+  border-top-color: var(--hy-tag);
 }
 .socialRun .eventTime {
-  color: var(--hy-text-1);
+  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
 }
 .trail {
-  background: color-mix(in srgb, var(--hy-mark) 30%, var(--hy-bg));
-  border-top-color: var(--hy-mark);
+  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
+  border-top-color: var(--hy-tag);
 }
 .trail .eventTime {
-  color: var(--hy-text-1);
+  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
 }
 .velo {
-  background: color-mix(in srgb, var(--hy-mark) 30%, var(--hy-bg));
-  border-top-color: var(--hy-mark);
+  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
+  border-top-color: var(--hy-tag);
 }
 .velo .eventTime {
-  color: var(--hy-text-1);
+  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
 }
 .nage {
-  background: color-mix(in srgb, var(--hy-mark) 30%, var(--hy-bg));
-  border-top-color: var(--hy-mark);
+  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
+  border-top-color: var(--hy-tag);
 }
 .nage .eventTime {
-  color: var(--hy-text-1);
+  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
 }
 .bivouac {
-  background: color-mix(in srgb, var(--hy-mark) 30%, var(--hy-bg));
-  border-top-color: var(--hy-mark);
+  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
+  border-top-color: var(--hy-tag);
 }
 .bivouac .eventTime {
-  color: var(--hy-text-1);
+  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
 }
 .soirees {
-  background: color-mix(in srgb, var(--c-framboise) 22%, var(--hy-bg));
-  border-top-color: var(--c-framboise);
+  background: color-mix(in srgb, var(--hy-accent) 18%, var(--hy-surface-1));
+  border-top-color: var(--hy-accent);
 }
 .soirees .eventTime {
-  color: var(--hy-text-1);
+  color: color-mix(in srgb, var(--hy-accent) 75%, var(--hy-text-1));
 }
 .communautaire {
-  background: color-mix(in srgb, var(--hy-mark) 30%, var(--hy-bg));
-  border-top-color: var(--hy-mark);
+  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
+  border-top-color: var(--hy-tag);
 }
 .communautaire .eventTime {
-  color: var(--hy-text-1);
+  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
 }
 
 /*
@@ -505,8 +505,8 @@
 /*
  * Soirées Hybride (2026-10-25) : une fois par mois, elles doivent se voir dans
  * la grille, y compris quand elles partagent leur case avec une autre sortie.
- * La framboise de la charte (--c-framboise), en trait et en teinte légère, le
- * texte restant en nuit. Seule touche framboise du site (charte 2027).
+ * Le rose est celui de l'activité (--hy-soirees), le même que l'étiquette et
+ * que la carte « Prochaine soirée » en haut du planning.
  *
  * - Anneau intérieur rose de 2px et halo doux autour de la case : comme
  *   `.cellToday`, un box-shadow et non une bordure, pour ne rien déplacer.
@@ -517,25 +517,25 @@
  */
 .cellSoiree {
   box-shadow:
-    inset 0 0 0 2px var(--c-framboise),
-    0 0 14px color-mix(in srgb, var(--c-framboise) 35%, transparent);
+    inset 0 0 0 2px var(--hy-accent),
+    0 0 14px color-mix(in srgb, var(--hy-accent) 35%, transparent);
 }
 
 /* Soirée le jour même : les deux anneaux, violet « aujourd'hui » à l'extérieur. */
 .cellToday.cellSoiree {
   box-shadow:
     inset 0 0 0 2px var(--hy-violet),
-    inset 0 0 0 4px var(--c-framboise),
-    0 0 14px color-mix(in srgb, var(--c-framboise) 35%, transparent);
+    inset 0 0 0 4px var(--hy-accent),
+    0 0 14px color-mix(in srgb, var(--hy-accent) 35%, transparent);
 }
 
 .cellFilled.cellSoiree {
-  background: color-mix(in srgb, var(--c-framboise) 22%, var(--hy-bg));
+  background: color-mix(in srgb, var(--hy-accent) 32%, var(--hy-surface-1));
 }
 
 .eventBandSoiree {
-  background: color-mix(in srgb, var(--c-framboise) 30%, var(--hy-bg));
-  box-shadow: inset 0 0 0 1px var(--c-framboise);
+  background: color-mix(in srgb, var(--hy-accent) 42%, var(--hy-surface-1));
+  box-shadow: inset 0 0 0 1px var(--hy-accent);
 }
 
 .eventBandSoiree .eventName {

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { BLANC } from "@/lib/brand-colors";
+import { NUIT } from "@/lib/brand-colors";
 import { CLUB } from "@/lib/config";
 
 /**
@@ -31,10 +31,10 @@ import { CLUB } from "@/lib/config";
  * barre de navigation (qui pointe vers la racine) sortirait du périmètre de
  * l'application installée et rouvrirait un navigateur.
  *
- * Les couleurs reprennent `--c-blanc` de globals.css (lib/brand-colors.ts), pour les deux champs.
+ * Les couleurs reprennent `--c-nuit` de globals.css (lib/brand-colors.ts), pour les deux champs.
  * `theme_color` ne colore pas que l'écran de démarrage : sur Android il teinte
  * aussi la barre système de l'application installée. Y mettre le violet de
- * l'icône poserait un bandeau violet au-dessus d'un site clair — la
+ * l'icône poserait un bandeau violet au-dessus d'un site nuit — la
  * couleur de thème suit le fond du site, pas le logo.
  */
 export default function manifest(): MetadataRoute.Manifest {
@@ -47,8 +47,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: BLANC,
-    theme_color: BLANC,
+    background_color: NUIT,
+    theme_color: NUIT,
     icons: [
       { src: "/pwa/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/pwa/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

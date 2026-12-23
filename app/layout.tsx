@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import { SITE_URL } from "@/lib/seo";
-import { BLANC } from "@/lib/brand-colors";
+import { NUIT } from "@/lib/brand-colors";
 import { texte, titre } from "./fonts";
 import "./globals.css";
 
@@ -26,10 +26,10 @@ export const metadata: Metadata = {
    * couvre les versions antérieures, sans quoi le raccourci rouvrirait simplement
    * un onglet Safari avec sa barre d'adresse.
    *
-   * `statusBarStyle` vaut `default` et NON `black-translucent` : le translucide fait
+   * `statusBarStyle` vaut `black` et NON `black-translucent` : le translucide fait
    * passer la page sous l'encoche, exactement ce que le site refuse en n'activant
    * pas `viewport-fit=cover` (voir StickyJoinCta.module.css, où la même décision est
-   * expliquée). Avec `default`, la barre d'état est claire — comme le site depuis la charte 2027 — et le
+   * expliquée). Avec `black`, la barre d'état est noire — la couleur du site — et le
    * contenu commence sous elle.
    *
    * `title` est le nom SOUS l'icône : « Hybride » seul, parce que c'est tout ce
@@ -39,17 +39,17 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Hybride",
-    statusBarStyle: "default",
+    statusBarStyle: "black",
   },
 };
 
 /**
  * Couleur de la barre du navigateur sur mobile. Même valeur que `theme_color` du
- * manifeste, et pour la même raison : elle doit suivre le fond du site (blanc cassé),
+ * manifeste, et pour la même raison : elle doit suivre le fond du site (nuit),
  * pas le violet du logo.
  */
 export const viewport: Viewport = {
-  themeColor: BLANC,
+  themeColor: NUIT,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

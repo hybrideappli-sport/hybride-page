@@ -1,6 +1,6 @@
 # Fichiers de référence visuelle — ce qu'ils font foi, ce qu'ils ne font pas foi
 
-> **Ces maquettes ne font plus foi pour le visuel.** La référence est la charte 2027 (« charte hybride 2027.pdf », faite sur Canva) : fond blanc cassé, texte nuit, violet en aplat et en trait, Bright pour les titres, Glacial Indifference pour le texte, éléments déco de sa page 2. Elle est transcrite dans `app/globals.css` (couleurs, contrastes, surfaces), `app/fonts.ts` (polices) et `components/ui/deco/` (éléments déco). Les `.html` de ce dossier restent pour l'historique.
+> **Ces maquettes ne font plus foi pour le visuel.** La référence est la charte 2027 (« charte hybride 2027.pdf », Canva) pour les polices et les couleurs — Bright (titres), Glacial Indifference (texte), les six couleurs — et pour le relief de Toulon, seul élément déco repris de sa page 2 (les autres éléments sont réservés à Instagram). Le fond reste nuit, comme la version du site validée le 2026-12-23. Transcription : `app/globals.css`, `app/fonts.ts`, `components/ui/Relief.tsx`. Les `.html` de ce dossier restent pour l'historique.
 
 Ce dossier contient des fichiers `.html` statiques (`direction-visuelle-sombre.html`, `direction-visuelle-accueil.html`) produits comme aperçus visuels, à ouvrir dans un navigateur pour juger d'un rendu — jamais exécutés, jamais servis par l'application.
 
