@@ -12,8 +12,9 @@
   background: var(--hy-btn-bg);
   color: var(--hy-btn-fg);
   font-family: var(--hy-font-sans);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -40,7 +41,7 @@
 .line {
   background: transparent;
   color: var(--hy-text-1);
-  border: 1px solid var(--hy-line-2);
+  border: 1px solid var(--hy-text-1);
 }
 
 .accent {
@@ -53,7 +54,7 @@
 }
 
 .line:hover {
-  background: var(--hy-surface-1);
+  background: var(--hy-surface-2);
 }
 
 .mini {

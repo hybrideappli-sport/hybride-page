@@ -42,10 +42,12 @@
   display: none;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--hy-line-2);
+  /* Posée sur la photo : couleurs fixes, pas celles de la page. Blanc cassé
+     sur voile nuit (≥ 7:1 quel que soit le pixel dessous). */
+  border: 1px solid color-mix(in srgb, var(--c-blanc) 40%, transparent);
   border-radius: var(--hy-radius-pill);
-  background: color-mix(in srgb, var(--c-nuit) 60%, transparent);
-  color: var(--hy-text-1);
+  background: color-mix(in srgb, var(--c-nuit) 70%, transparent);
+  color: var(--c-blanc);
   font-size: 18px;
   cursor: pointer;
 }

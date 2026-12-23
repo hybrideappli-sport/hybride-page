@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Button } from "@/components/ui/Button";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { Section } from "@/components/ui/Section";
+import { Chevrons, CompassRose, DashedTrail, ElevationProfile, Ribbon, TopoRings, WavyLines } from "@/components/ui/deco/Deco";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
 import { ActuCard } from "@/components/club/ActuCard";
@@ -75,14 +76,26 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
     <div className={styles.page}>
       <ClubNav clubSlug={CLUB.slug} />
 
-      {/* Hero sur nuit, le relief en filigrane. Sobre par choix (2026-12-23) :
-          nuit, blanc cassé, une ligne de violet. */}
-      <Section surface="nuit" relief={{ position: "35% 40%" }} className={styles.heroSection}>
+      {/* En-tête de la charte 2027 : le dégradé « aube » (violet au centre,
+          doré aux bords), le nom en Bright, « club · Toulon » en Glacial. */}
+      <Section surface="aube" className={styles.aube} relief={{ position: "50% 45%", zoom: 1, opacity: 0.07 }}>
+        <div className={styles.lockup}>
+          <p className={styles.lockupName}>Hybride</p>
+          <p className={styles.lockupSub}>
+            <span>Club</span>
+            <span>Toulon</span>
+          </p>
+        </div>
+      </Section>
+
+      {/* Accroche : le titre, la promesse, la photo dans le cadre de la charte. */}
+      <Section surface="blanc" className={styles.intro}>
         <div className={styles.hero}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>{CLUB.city} · depuis 2026</p>
+            <p className={styles.eyebrow}>Club multisport · depuis 2026</p>
             <h1 className={styles.heroTitle}>
-              <span>On vient pour le sport.</span>
+              On vient pour le sport.
+              <br />
               <span className={styles.heroEmphasis}>On reste pour l&rsquo;ambiance.</span>
             </h1>
             <p className={`${styles.lead} ${styles.heroLead}`}>
@@ -90,25 +103,32 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
             </p>
             <div className={styles.heroCta}>
               <Button href={`/club/${CLUB.slug}/planning`}>Voir le planning</Button>
-              {/* « Le club » a quitté la nav le 2026-12-09 (remplacé par « Actus ») :
-                  ce bouton est son accès principal. Contour, en second. */}
+              {/* « Le club » a quitté la nav le 2026-12-09 : ce bouton est son
+                  accès principal. Contour, en second. */}
               <Button href={`/club/${CLUB.slug}/le-club`} variant="line">
                 Découvrir le club
               </Button>
             </div>
+            <DashedTrail className={styles.heroTrail} />
           </div>
-          <PhotoSlot
-            ratio="4/5"
-            radius="card"
-            caption="photo — groupe au départ, format portrait 4:5"
-            src="/photos/hero-club.jpg"
-            alt="Le groupe du club Hybride Toulon au départ d'une sortie"
-          />
+          <div className={styles.heroPhoto}>
+            <span className={styles.photoOffset} aria-hidden="true" />
+            <div className={styles.photoClip}>
+              <PhotoSlot
+                ratio="4/5"
+                radius="none"
+                caption="photo — groupe au départ, format portrait 4:5"
+                src="/photos/hero-club.jpg"
+                alt="Le groupe du club Hybride Toulon au départ d'une sortie"
+              />
+            </div>
+            <CompassRose className={styles.heroCompass} color="nuit" size={96} />
+          </div>
         </div>
       </Section>
 
-      {/* Bandeau de chiffres. */}
-      <Section surface="nuit" tight>
+      {/* Chiffres. */}
+      <Section surface="blanc" tight className={styles.ruled}>
         <ul className={styles.stats} aria-label="Le club en chiffres">
           {STATS.map((stat) => (
             <li key={stat.label} className={styles.stat}>
@@ -119,19 +139,19 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         </ul>
       </Section>
 
-      {/* Précommande du sweat (2026-11-24), juste sous le hero. Disparaît seule
-          à la clôture, sur l'horloge du visiteur. */}
+      {/* Précommande du sweat (2026-11-24) : disparaît seule à la clôture. */}
       <SweatPreorderOnly initialPhase={sweatPhase}>
-        <Section surface="nuit">
+        <Section surface="blanc" className={styles.ruled}>
           <SweatPromo clubSlug={CLUB.slug} initialPhase={sweatPhase} variant="section" />
         </Section>
       </SweatPreorderOnly>
 
-      {/* Les nouveautés de la mise à jour du 1er janvier. */}
-      <Section surface="nuit" labelledBy="nouveautes-titre">
+      {/* Les quatre nouveautés du 1er janvier. */}
+      <Section surface="blanc" labelledBy="nouveautes-titre" className={styles.ruled}>
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>1er janvier</p>
+          <p className={styles.kicker}>Mise à jour du 1er janvier</p>
           <h2 id="nouveautes-titre">Ce qui change cette saison</h2>
+          <Chevrons className={styles.headChevrons} />
         </div>
         <ol className={styles.news}>
           {NEWS.map((item, i) => (
@@ -146,9 +166,10 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       </Section>
 
       {/* Les pôles et leur créneau. */}
-      <Section surface="nuit" labelledBy="poles-titre">
+      <Section surface="blanc" labelledBy="poles-titre" className={`${styles.ruled} ${styles.polesSection}`}>
+        <TopoRings className={styles.polesRings} />
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>Six sports</p>
+          <p className={styles.kicker}>Six sports</p>
           <h2 id="poles-titre">Les pôles du club</h2>
         </div>
         <ul className={styles.poles}>
@@ -167,12 +188,11 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         </ul>
       </Section>
 
-      {/* Actus (2026-12-09), onglet « Actus » du tableur. Aucune en cours : la
-          section n'existe pas — jamais de bloc vide ni de « rien pour l'instant ». */}
+      {/* Actus (2026-12-09). Aucune en cours : la section n'existe pas. */}
       {actus.length > 0 ? (
-        <Section surface="nuit" labelledBy="actus-titre">
+        <Section surface="blanc" labelledBy="actus-titre" className={styles.ruled}>
           <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>Actus</p>
+            <p className={styles.kicker}>Actus</p>
             <h2 id="actus-titre">Les nouvelles du club</h2>
           </div>
           <div className={styles.actusGrid}>
@@ -181,90 +201,89 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
             ))}
           </div>
           <p className={styles.actusAll}>
-            <Link href={`/club/${CLUB.slug}/actus`}>Toutes les actus →</Link>
+            <Link href={`/club/${CLUB.slug}/actus`}>Toutes les actus</Link>
           </p>
         </Section>
       ) : null}
 
       {/* Agenda : les rendez-vous de la semaine, puis le planning complet. */}
-      <Section
-        surface="nuit"
-        id="le-club"
-        labelledBy="agenda-titre"
-       
-      >
-        <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>Agenda</p>
-          <h2 id="agenda-titre">Ce qui revient chaque semaine</h2>
-        </div>
-        <div className={styles.ritualsList}>
-          {rituals.map((ritual) => (
-            <RitualRow
-              key={ritual.frontmatter.slug}
-              href={`/club/${CLUB.slug}/rituels/${ritual.frontmatter.slug}`}
-              title={ritual.frontmatter.title}
-              day={ritual.frontmatter.day}
-              activity={ritual.frontmatter.activity}
-              photoSrc={ritual.frontmatter.photo ? `/photos/${ritual.frontmatter.photo}` : null}
-              photoAlt={ritual.frontmatter.photoAlt}
-            />
-          ))}
-        </div>
-        <div className={styles.sectionCta}>
-          <Button href={`/club/${CLUB.slug}/planning`}>Tout l&rsquo;agenda</Button>
+      <Section surface="blanc" id="le-club" labelledBy="agenda-titre" className={styles.ruled}>
+        <div className={styles.agenda}>
+          <div>
+            <div className={styles.sectionHead}>
+              <p className={styles.kicker}>Agenda</p>
+              <h2 id="agenda-titre">Ce qui revient chaque semaine</h2>
+            </div>
+            <div className={styles.ritualsList}>
+              {rituals.map((ritual) => (
+                <RitualRow
+                  key={ritual.frontmatter.slug}
+                  href={`/club/${CLUB.slug}/rituels/${ritual.frontmatter.slug}`}
+                  title={ritual.frontmatter.title}
+                  day={ritual.frontmatter.day}
+                  activity={ritual.frontmatter.activity}
+                  photoSrc={ritual.frontmatter.photo ? `/photos/${ritual.frontmatter.photo}` : null}
+                  photoAlt={ritual.frontmatter.photoAlt}
+                />
+              ))}
+            </div>
+            <div className={styles.sectionCta}>
+              <Button href={`/club/${CLUB.slug}/planning`}>Tout l&rsquo;agenda</Button>
+            </div>
+          </div>
+          <ElevationProfile className={styles.agendaProfile} />
         </div>
       </Section>
 
-      {/* Shop : texte et photo, sans aplat (2026-12-23 : moins de couleur). */}
-      <Section surface="nuit" labelledBy="shop-titre">
+      {/* Shop. */}
+      <Section surface="blanc" labelledBy="shop-titre" className={styles.ruled}>
         <div className={styles.shop}>
-          <div>
-            <p className={styles.eyebrow}>Shop</p>
-            <h2 id="shop-titre" className={styles.shopTitle}>
-              Le merch du club
-            </h2>
+          <div className={styles.shopText}>
+            <p className={styles.kicker}>Shop</p>
+            <h2 id="shop-titre">Le merch du club</h2>
             <p className={styles.lead}>
               Commande et paiement sur la boutique HelloAsso de l&rsquo;association — rien n&rsquo;est encaissé sur ce site.
             </p>
             <div className={styles.sectionCta}>
               <Button href={`/club/${CLUB.slug}/shop`}>Voir le shop</Button>
             </div>
+            <WavyLines className={styles.shopWaves} color="cacao" count={8} />
           </div>
-          <PhotoSlot
-            ratio="4/5"
-            radius="card"
-            caption="photo — merch du club"
-            src="/photos/shop/heroshop.jpg"
-            alt="Des pièces du merch Hybride Club Toulon portées en bord de mer"
-          />
+          <div className={styles.shopPhoto}>
+            <PhotoSlot
+              ratio="4/5"
+              radius="card"
+              caption="photo — merch du club"
+              src="/photos/shop/heroshop.jpg"
+              alt="Des pièces du merch Hybride Club Toulon portées en bord de mer"
+            />
+          </div>
         </div>
       </Section>
 
-      {/* Partenaires, groupés par catégorie — voir PartnerBand pour ce qui la
-          garde d'être lue comme un argument d'adhésion. Dans un encadré cacao. */}
-      <Section surface="nuit">
+      {/* Partenaires, groupés par catégorie sur leur page. */}
+      <Section surface="blanc" tight className={styles.ruled}>
         <PartnerBand partners={PARTNERS} href={`/club/${CLUB.slug}/partenaires`} />
       </Section>
 
-      {/* Adhésion : 1 € + soutien libre. */}
-      <Section surface="nuit" labelledBy="adhesion-titre" relief={{ position: "80% 60%" }}>
+      {/* Adhésion : le ruban de la charte porte le prix. */}
+      <Section surface="blanc" labelledBy="adhesion-titre" className={styles.ruled}>
         <div className={styles.join}>
+          <p className={styles.kicker}>Adhérer</p>
           <h2 id="adhesion-titre">
             La première fois, tu ne connais personne.
             <br />
             La deuxième, si.
           </h2>
-          <p className={styles.lead}>
-            La première séance est une découverte : tu viens, tu suis le groupe à ton rythme, et tu restes boire un coup si tu veux.
-            Ensuite, l&rsquo;adhésion est de 1 € pour l&rsquo;année.
-          </p>
+          <Ribbon className={styles.joinRibbon}>
+            <p className={styles.ribbonFigure}>1 € l&rsquo;année</p>
+            <p className={styles.ribbonText}>Première séance en découverte, sans rien payer ni signer.</p>
+          </Ribbon>
           <p className={styles.joinSupport}>
             L&rsquo;euro suffit. Si tu veux soutenir le club au-delà, tu peux ajouter un don libre au moment de l&rsquo;adhésion.
           </p>
-          <div className={styles.heroCta}>
-            <Button href={`/club/${CLUB.slug}/adherer`}>
-              Adhérer pour 1 €
-            </Button>
+          <div className={styles.joinCta}>
+            <Button href={`/club/${CLUB.slug}/adherer`}>Adhérer pour 1 €</Button>
             <Button href={`/club/${CLUB.slug}/planning`} variant="line">
               Voir les prochaines sorties
             </Button>

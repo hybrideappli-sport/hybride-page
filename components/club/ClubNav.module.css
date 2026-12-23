@@ -8,10 +8,10 @@
   top: 0;
   z-index: 50;
   padding: var(--hy-space-2) 0;
-  background: var(--c-nuit);
-  box-shadow: 0 0 0 100vmax var(--c-nuit);
+  background: var(--hy-bg);
+  box-shadow: 0 0 0 100vmax var(--hy-bg);
   clip-path: inset(0 -100vmax);
-  border-bottom: 1px solid var(--hy-line);
+  border-bottom: 1px solid var(--hy-rule);
 }
 
 .bar {
@@ -26,9 +26,11 @@
   align-items: center;
   min-height: 44px;
   font-family: var(--hy-font-display);
-  font-weight: 600;
-  font-size: 22px;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   margin-right: auto;
   color: var(--hy-text-1);
   text-decoration: none;
@@ -264,7 +266,7 @@
   align-self: flex-start;
   margin-top: 12px;
   border-radius: 50%;
-  background: var(--hy-accent);
+  background: var(--c-framboise);
   flex: 0 0 auto;
 }
 

@@ -1,6 +1,6 @@
-/* Footer sur nuit, comme tout le site (2026-12-23 : plus de bandes marron
-   pleine largeur, le cacao ne vit que dans des encadrés). Séparé du contenu
-   par un filet pleine largeur. */
+/* Pied de page sur nuit (charte 2027) : la seule bande sombre du site, qui
+   ferme la page. Le fond déborde sur toute la largeur par une ombre pleine,
+   rognée verticalement, sans défilement horizontal. */
 
 .footer {
   position: relative;
@@ -9,6 +9,8 @@
   padding: var(--hy-space-6) 0 var(--hy-space-7);
   font-size: 15px;
   color: var(--hy-text-2);
+  box-shadow: 0 0 0 100vmax var(--hy-bg);
+  clip-path: inset(0 -100vmax);
 }
 
 .footer strong {
@@ -22,16 +24,6 @@
 .footer a:focus-visible {
   outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
   outline-offset: var(--hy-focus-ring-offset);
-}
-
-.footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  border-top: 1px solid var(--hy-line);
 }
 
 .reliefBleed {

@@ -9,9 +9,10 @@
   padding: var(--hy-space-5) 0;
 }
 
-/* Toutes les sections sont sur nuit (2026-12-23) : un filet les sépare. */
+/* Comme la charte : un filet nuit fin, sur toute la largeur, entre deux
+   sections. */
 .section + .section {
-  border-top: 1px solid var(--hy-line);
+  border-top: 1px solid var(--hy-rule);
 }
 
 .inner {

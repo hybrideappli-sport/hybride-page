@@ -1,24 +1,49 @@
-import { Jost } from "next/font/google";
+import localFont from "next/font/local";
+import { Fraunces } from "next/font/google";
 
 /**
- * Polices de la charte : Bright Retro (titres) et Glacial Indifference (texte).
- * Aucune des deux n'est sur Google Fonts, et leurs fichiers ne sont pas encore
- * fournis.
+ * Polices de la charte 2027 (docs : « charte hybride 2027.pdf », Canva).
  *
- * EN ATTENDANT, une seule famille porte tout le site : Jost, géométrique et
- * proche de Glacial Indifference. Archivo Black, le repli prévu pour les
- * titres, a été retiré le 2026-12-23 : trop épais, il donnait au site un air
- * bon marché. Les titres prennent Jost en demi-gras.
+ * TEXTE — Glacial Indifference, la vraie, servie depuis ce domaine.
+ * Police libre (SIL Open Font License 1.1, Alfredo Marco Pradil / Hanken
+ * Design Co.) : la licence est jointe dans app/fonts/glacial-indifference/.
+ * Fichiers OTF d'origine, NON modifiés (le nom « Glacial Indifference » est
+ * réservé par la licence : on ne convertit ni ne renomme rien).
  *
- * Pour brancher les vraies polices, déposer les fichiers dans app/fonts/ puis
- * remplacer cet export par des `localFont` (next/font/local) qui exposent
- * `--font-texte` (Glacial) et `--font-titre` (Bright Retro), et repointer
- * `--hy-font-display` sur `--font-titre` dans globals.css. Rappel de la
- * charte : Bright Retro jamais sous 24px.
+ * TITRES — « Bright » (Modern Retro), de Dharmas Studio : police commerciale.
+ * Canva la fournit pour les visuels faits dans Canva, pas pour un site. Tant
+ * que la licence web n'est pas achetée, les titres prennent Fraunces (Google
+ * Fonts, libre), réglée au plus près : graisse 800, axe SOFT au maximum pour
+ * les empattements arrondis, grande taille optique.
+ *
+ * Pour brancher Bright une fois la licence web achetée : déposer le fichier
+ * dans app/fonts/bright/ et remplacer `titre` ci-dessous par
+ *
+ *   export const titre = localFont({
+ *     src: "./fonts/bright/Bright-Regular.woff2",
+ *     variable: "--font-titre",
+ *     display: "swap",
+ *   });
+ *
+ * Rien d'autre à toucher : globals.css ne lit que --font-titre et --font-texte.
  */
-export const texte = Jost({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+
+export const texte = localFont({
+  src: [
+    { path: "./fonts/glacial-indifference/GlacialIndifference-Regular.otf", weight: "400", style: "normal" },
+    { path: "./fonts/glacial-indifference/GlacialIndifference-Italic.otf", weight: "400", style: "italic" },
+    { path: "./fonts/glacial-indifference/GlacialIndifference-Bold.otf", weight: "700", style: "normal" },
+  ],
   variable: "--font-texte",
+  display: "swap",
+  fallback: ["Jost", "system-ui", "sans-serif"],
+});
+
+/** Repli de Bright, en attendant sa licence web. */
+export const titre = Fraunces({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["SOFT", "opsz"],
+  variable: "--font-titre",
   display: "swap",
 });

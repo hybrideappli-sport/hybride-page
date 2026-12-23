@@ -39,7 +39,7 @@ export function PageRelief({ homePath }: { homePath: string }) {
   const framing = FRAMINGS[hash(pathname) % FRAMINGS.length];
   return (
     <div className={styles.layer} aria-hidden="true">
-      <Relief position={framing.position} zoom={framing.zoom} opacity={0.07} />
+      <Relief position={framing.position} zoom={framing.zoom} opacity={0.12} />
     </div>
   );
 }
