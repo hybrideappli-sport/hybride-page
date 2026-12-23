@@ -31,7 +31,10 @@
  * - sur fond clair (violet, framboise, dégradé), on écrit TOUJOURS en nuit ;
  * - violet et framboise ne se superposent jamais ;
  * - framboise : UN élément par écran (--hy-accent), jamais un remplissage ;
- * - les sections alternent nuit / cacao / aplat violet (.surface-*) ;
+ * - le fond de page est TOUJOURS nuit, section après section (décision du
+ *   2026-12-23 : l'alternance de bandes cacao pleine largeur ne plaisait pas).
+ *   Le cacao et le violet vivent dans des ENCADRÉS (cartes, panneau du shop),
+ *   via .surface-cacao / .surface-violet posées sur l'encadré ;
  * - le relief est partout en filigrane, ≤ 25 % d'opacité (components/ui/Relief).
  * ========================================================================== */
 

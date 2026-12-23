@@ -9,6 +9,11 @@
   padding: var(--hy-space-5) 0;
 }
 
+/* Toutes les sections sont sur nuit (2026-12-23) : un filet les sépare. */
+.section + .section {
+  border-top: 1px solid var(--hy-line);
+}
+
 .inner {
   position: relative;
   z-index: 1;

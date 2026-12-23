@@ -130,14 +130,14 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       </SweatPreorderOnly>
 
       {/* Les nouveautés de la mise à jour du 1er janvier. */}
-      <Section surface="cacao" labelledBy="nouveautes-titre" relief={{ position: "70% 80%" }}>
+      <Section surface="nuit" labelledBy="nouveautes-titre" relief={{ position: "70% 80%" }}>
         <div className={styles.sectionHead}>
           <p className={styles.eyebrow}>1er janvier</p>
           <h2 id="nouveautes-titre">Ce qui change cette saison</h2>
         </div>
         <ol className={styles.news}>
           {NEWS.map((item, i) => (
-            <li key={item} className={styles.newsItem}>
+            <li key={item} className={`surface-cacao ${styles.newsItem}`}>
               <span className={styles.newsIndex} aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -155,7 +155,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         </div>
         <ul className={styles.poles}>
           {poles.map((pole) => (
-            <li key={pole.name} className={styles.pole}>
+            <li key={pole.name} className={`surface-cacao ${styles.pole}`}>
               <h3 className={styles.poleName}>{pole.name}</h3>
               {pole.slot ? (
                 <p className={styles.poleSlot}>{pole.slot}</p>
@@ -172,7 +172,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       {/* Actus (2026-12-09), onglet « Actus » du tableur. Aucune en cours : la
           section n'existe pas — jamais de bloc vide ni de « rien pour l'instant ». */}
       {actus.length > 0 ? (
-        <Section surface="cacao" labelledBy="actus-titre" relief={{ position: "100% 50%" }}>
+        <Section surface="nuit" labelledBy="actus-titre" relief={{ position: "100% 50%" }}>
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>Actus</p>
             <h2 id="actus-titre">Les nouvelles du club</h2>
@@ -188,11 +188,9 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         </Section>
       ) : null}
 
-      {/* Agenda : les rendez-vous de la semaine, puis le planning complet. Nuit
-          après les actus (cacao) ; cacao si elles sont absentes, pour ne pas
-          enchaîner deux sections nuit. */}
+      {/* Agenda : les rendez-vous de la semaine, puis le planning complet. */}
       <Section
-        surface={actus.length > 0 ? "nuit" : "cacao"}
+        surface="nuit"
         id="le-club"
         labelledBy="agenda-titre"
         relief={{ position: "55% 0%" }}
@@ -248,8 +246,8 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       </Section>
 
       {/* Partenaires, groupés par catégorie — voir PartnerBand pour ce qui la
-          garde d'être lue comme un argument d'adhésion. */}
-      <Section surface="cacao" relief={{ position: "40% 100%" }}>
+          garde d'être lue comme un argument d'adhésion. Dans un encadré cacao. */}
+      <Section surface="nuit" relief={{ position: "40% 100%" }}>
         <PartnerBand partners={PARTNERS} href={`/club/${CLUB.slug}/partenaires`} />
       </Section>
 

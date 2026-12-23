@@ -4,8 +4,9 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--hy-surface-1);
-  border: 1px solid var(--hy-line);
+  /* Encadré cacao : le fond vient de .surface-cacao (posée dans le TSX). */
+  background: var(--hy-bg);
+  border: 1px solid transparent;
   border-radius: var(--hy-radius-card);
   color: var(--hy-text-1);
   text-decoration: none;
