@@ -107,6 +107,23 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
   const shopHref = `/club/${clubSlug}/shop`;
   const clubHref = `/club/${clubSlug}/le-club`;
 
+  /*
+   * ESSAI LOCAL (2026-12-23) — menu « trois traits » sous 1100px, à la
+   * demande du client, pour comparer avec la barre à entrées visibles. Le
+   * menu se referme seul quand la page change : il est ouvert POUR une
+   * adresse (`openPath`), sans effet à synchroniser.
+   */
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const menuOpen = openPath === pathname;
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenPath(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   return (
     <nav className={styles.nav} aria-label="Navigation du club">
       <div className={styles.bar}>
@@ -132,7 +149,12 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
          * « Boutique » à /shop — des liens déjà partagés doivent continuer à
          * marcher.
          */}
-        <ul className={styles.links}>
+        <ul
+          id="menu-club"
+          className={`${styles.links} ${menuOpen ? styles.linksOpen : ""}`}
+          // Un clic sur une entrée referme le menu, même si elle mène à la page courante.
+          onClick={() => setOpenPath(null)}
+        >
           <li>
             <Link className={styles.link} href={sortiesHref} aria-current={current(sortiesHref)}>
               Les sorties
@@ -191,6 +213,17 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
             Adhérer · 1 €
           </Button>
         )}
+
+        <button
+          type="button"
+          className={styles.burger}
+          aria-expanded={menuOpen}
+          aria-controls="menu-club"
+          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          onClick={() => setOpenPath(menuOpen ? null : pathname)}
+        >
+          <span className={`${styles.burgerBars} ${menuOpen ? styles.burgerBarsOpen : ""}`} aria-hidden="true" />
+        </button>
       </div>
     </nav>
   );

@@ -184,38 +184,141 @@
   border: 0;
 }
 
+/* Bouton « trois traits » : caché sur grand écran. */
+.burger {
+  display: none;
+}
+
 /*
- * Téléphone et tablette : nom + bouton, puis les six entrées en deux lignes de
- * trois colonnes égales. minmax(0, 1fr) : les colonnes se partagent la largeur
- * quoi qu'il arrive, jamais de débordement.
+ * ESSAI LOCAL (2026-12-23) — téléphone et tablette : le nom, « Adhérer · 1 € »
+ * et le bouton ☰ sur une ligne ; les rubriques dans un panneau qui s'ouvre
+ * sous la barre.
  */
 @media (max-width: 1100px) {
-  .bar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--hy-space-1) var(--hy-space-2);
+  /* Le rognage vertical de la barre (clip-path) masquerait le panneau qui
+     s'ouvre dessous : le fond pleine largeur passe par un pseudo-élément. */
+  .nav {
+    clip-path: none;
+    box-shadow: none;
+    border-bottom: none;
   }
 
+  .nav::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background: var(--hy-bg);
+    border-bottom: 1px solid var(--hy-line);
+  }
+
+  .bar {
+    gap: var(--hy-space-2);
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: none;
+    border-radius: var(--hy-radius);
+    background: transparent;
+    color: var(--hy-text-1);
+    cursor: pointer;
+  }
+
+  .burger:focus-visible {
+    outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  /* Trois traits ; ils se croisent en ✕ quand le menu est ouvert. */
+  .burgerBars,
+  .burgerBars::before,
+  .burgerBars::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform var(--hy-dur) var(--hy-ease), background var(--hy-dur) var(--hy-ease);
+  }
+
+  .burgerBars {
+    position: relative;
+  }
+
+  .burgerBars::before,
+  .burgerBars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .burgerBars::before {
+    top: -7px;
+  }
+
+  .burgerBars::after {
+    top: 7px;
+  }
+
+  .burgerBarsOpen {
+    background: transparent;
+  }
+
+  .burgerBarsOpen::before {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .burgerBarsOpen::after {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Le panneau des rubriques : fermé par défaut, sous la barre quand il est ouvert. */
   .links {
-    order: 3;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 var(--hy-space-2);
+    display: none;
+  }
+
+  .links.linksOpen {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     margin: 0;
-    padding-top: var(--hy-space-1);
+    /* Pleine largeur d'écran, contenu aligné sur celui de la page. */
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    padding: var(--hy-space-2) max(var(--hy-space-4), calc(50vw - 50%)) var(--hy-space-4);
+    background: var(--hy-bg);
+    border-bottom: 1px solid var(--hy-line-2);
+  }
+
+  .linksOpen li + li {
     border-top: 1px solid var(--hy-line);
   }
 
-  .link {
-    font-size: 16px;
+  .linksOpen .link {
+    width: 100%;
+    min-height: 52px;
+    font-size: 19px;
+    color: var(--hy-text-1);
   }
-}
 
-@media (min-width: 700px) and (max-width: 1100px) {
-  /* Tablette : les six entrées tiennent sur une seule ligne sous le nom. */
-  .links {
-    grid-template-columns: repeat(6, auto);
-    justify-content: space-between;
+  .linksOpen .link[aria-current="page"]::after {
+    bottom: 10px;
+    right: auto;
+    width: 24px;
   }
 }
