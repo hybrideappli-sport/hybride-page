@@ -9,8 +9,10 @@ level: Trois groupes : 5'45, 6'20, et un groupe qui s'adapte à chacun
 paces: 5'45 · 6'20 au kilomètre · un troisième groupe qui s'adapte à chacun
 capacity: 30 personnes maximum
 registration: Le dimanche à 18h, pour la semaine suivante
-meetingPoint: Parking du Yacht club, plage du Mourillon, Toulon
-mapsUrl: https://www.google.com/maps?q=43.1070970,5.9525701
+# Depuis le 2026-12-23 : rendez-vous sur le lieu de l'after. Ancien point :
+# parking du Yacht club, plage du Mourillon (lien carte retiré avec lui).
+meetingPoint: Sur le lieu de l'after, sauf exception annoncée sur WhatsApp
+mapsUrl:
 coach:
 photo: mercredi-hero.jpg
 photoAlt: Le groupe du club court avec le drapeau Hybride le long de la promenade du Mourillon, au coucher du soleil
@@ -27,6 +29,10 @@ afterSystematic: oui
 ## Ce que c'est
 
 Une sortie course à pied au Mourillon, tous les mercredis à 19h ou 19h30 selon les semaines — [le planning](/club/toulon/planning) porte l'heure exacte de chaque date. Environ 6 km, et un after à chaque fois.
+
+## Le rendez-vous
+
+On se retrouve directement sur le lieu de l'after. Quand ça change, on le dit sur le groupe WhatsApp du club.
 
 ## Trois groupes
 

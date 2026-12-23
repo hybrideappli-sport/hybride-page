@@ -32,6 +32,8 @@ Au social run du mercredi, il y a trois groupes : un à 5'45 au kilomètre, un �
 
 Chaque sortie a sa fiche, avec le point de rendez-vous et le lien vers la carte.
 
+Pour le social run du mercredi, on se retrouve sur le lieu de l'after. Si ça change, on le dit sur le groupe WhatsApp du club.
+
 [Les sorties du club](/club/toulon/rituels)
 
 ## Ce que tu apportes
