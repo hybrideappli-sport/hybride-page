@@ -1,0 +1,17 @@
+/* Derrière tout le contenu (z-index négatif, au-dessus du fond de <html>),
+   sur le premier écran et demi, puis fondu pour ne pas finir en coupure nette. */
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150vh;
+  /* Jamais plus haut que la page : sur une page courte, le calque rallongeait
+     le document sous le footer. */
+  max-height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}

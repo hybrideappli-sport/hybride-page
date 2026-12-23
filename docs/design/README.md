@@ -1,5 +1,7 @@
 # Fichiers de référence visuelle — ce qu'ils font foi, ce qu'ils ne font pas foi
 
+> **Depuis la refonte de décembre 2026 (charte du 1er janvier), ces maquettes ne font plus foi pour le visuel.** La charte du club — six couleurs (violet, framboise, nuit, cacao, blanc cassé, doré), le dégradé violet → framboise, Bright Retro / Glacial Indifference, le relief de Toulon — est consignée dans `app/globals.css`, qui est la seule source des couleurs, avec la table des contrastes et les combinaisons interdites. Les `.html` de ce dossier restent pour l'historique ; ne pas en reporter les tokens (noir, corail, Bricolage Grotesque, Instrument Sans, Geist Mono).
+
 Ce dossier contient des fichiers `.html` statiques (`direction-visuelle-sombre.html`, `direction-visuelle-accueil.html`) produits comme aperçus visuels, à ouvrir dans un navigateur pour juger d'un rendu — jamais exécutés, jamais servis par l'application.
 
 **Règle, valable pour tous les fichiers de ce dossier, présents et à venir :**

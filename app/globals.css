@@ -1,105 +1,185 @@
 @import "tailwindcss";
 
 /* =============================================================================
- * Design tokens — Hybride Club Toulon, direction visuelle sombre
- * Source unique : docs/design/direction-visuelle-sombre.html (référence validée,
- * NE PAS retoucher ce fichier — c'est une spec, pas du code). Noms de variables
- * conservés à l'identique. Aucune valeur ci-dessous n'a été inventée : toute
- * couleur/taille/espacement absent de la référence est isolé dans la section
- * "Tokens conçus" plus bas, avec sa justification.
+ * Charte Hybride Club Toulon — refonte du 2026-12 (mise à jour du 1er janvier)
+ *
+ * SOURCE UNIQUE DES COULEURS. Les six valeurs hexadécimales ci-dessous sont les
+ * seules du site (hors app/manifest.ts et app/layout.tsx, qui ne lisent pas le
+ * CSS — voir lib/brand-colors.ts). Aucun composant ne code de couleur en dur :
+ * il lit un token SÉMANTIQUE (--hy-text-1, --hy-violet…), dont la valeur
+ * dépend de la SURFACE sur laquelle il est posé (voir plus bas).
+ *
+ * N'AJOUTER AUCUNE SEPTIÈME COULEUR. Les bordures et voiles sont des mélanges
+ * d'un token avec la transparence (color-mix), jamais une nouvelle teinte.
+ *
+ * Contrastes mesurés (WCAG 2.x) — la table complète des 15 paires :
+ *   sur NUIT      : blanc 16,18 · doré 8,28 · violet 8,05 · framboise 5,71
+ *   sur CACAO     : blanc 12,06 · doré 6,17 · violet 6,00 · framboise 4,26 (*)
+ *   sur VIOLET    : nuit 8,05 · cacao 6,00
+ *   sur FRAMBOISE : nuit 5,71
+ * (*) 4,26 < 4,5 : framboise sur cacao UNIQUEMENT en grand texte (≥ 24px, ou
+ *     ≥ 18,66px gras). Jamais pour un texte courant ni un lien.
+ *
+ * INTERDITS (ne jamais poser l'un sur l'autre) :
+ *   framboise / violet 1,41 · blanc / violet 2,01 · blanc / framboise 2,83 ·
+ *   doré / blanc 1,95 · doré / violet 1,03 · doré / framboise 1,45 ·
+ *   nuit / cacao 1,34 (deux fonds, jamais texte l'un sur l'autre)
+ *   Les trois derniers ne figuraient pas dans la charte : ils découlent du
+ *   calcul. En particulier, AUCUN texte doré sur l'aplat violet.
+ *
+ * Règles de composition :
+ * - sur fond clair (violet, framboise, dégradé), on écrit TOUJOURS en nuit ;
+ * - violet et framboise ne se superposent jamais ;
+ * - framboise : UN élément par écran (--hy-accent), jamais un remplissage ;
+ * - les sections alternent nuit / cacao / aplat violet (.surface-*) ;
+ * - le relief est partout en filigrane, ≤ 25 % d'opacité (components/ui/Relief).
+ * ========================================================================== */
+
+:root {
+  --c-violet: #b69af6;
+  --c-framboise: #e3637c;
+  --c-nuit: #140d22;
+  --c-cacao: #3a271f;
+  --c-blanc: #f0ede6;
+  --c-dore: #c4a68e;
+
+  /* Réservé aux grands moments (hero, adhésion). Texte nuit dessus, uniquement. */
+  --c-degrade: linear-gradient(145deg, var(--c-violet), var(--c-framboise));
+
+  /* Plafond d'opacité du relief, imposé par la charte. */
+  --hy-relief-max-opacity: 0.25;
+}
+
+/* =============================================================================
+ * Surfaces — chaque classe redéfinit les tokens sémantiques pour son fond.
+ * Un composant posé dans une section cacao ou violette s'adapte donc seul,
+ * sans variante. :root vaut .surface-nuit.
+ * ========================================================================== */
+
+:root,
+.surface-nuit {
+  --hy-bg: var(--c-nuit);
+  --hy-text-1: var(--c-blanc); /* 16,18 */
+  --hy-text-2: var(--c-dore); /* 8,28 */
+  --hy-violet: var(--c-violet); /* 8,05 — titres, liens, emphase */
+  --hy-accent: var(--c-framboise); /* 5,71 — un élément par écran */
+  --hy-on-accent: var(--c-nuit);
+  --hy-btn-bg: var(--c-violet);
+  --hy-btn-fg: var(--c-nuit); /* 8,05 */
+  --hy-relief: var(--c-violet);
+}
+
+.surface-cacao {
+  --hy-bg: var(--c-cacao);
+  --hy-text-1: var(--c-blanc); /* 12,06 */
+  --hy-text-2: var(--c-dore); /* 6,17 */
+  --hy-violet: var(--c-violet); /* 6,00 */
+  --hy-accent: var(--c-framboise); /* 4,26 — grand texte ou aplat seulement */
+  --hy-on-accent: var(--c-nuit);
+  --hy-btn-bg: var(--c-violet);
+  --hy-btn-fg: var(--c-nuit);
+  --hy-relief: var(--c-dore);
+}
+
+/* Aplat violet : tout s'écrit en nuit (8,05) ou cacao (6,00). Pas de doré
+   (1,03), pas de blanc (2,01), pas de framboise (1,41). L'accent devient nuit. */
+.surface-violet {
+  --hy-bg: var(--c-violet);
+  --hy-text-1: var(--c-nuit);
+  --hy-text-2: var(--c-cacao);
+  --hy-violet: var(--c-nuit);
+  --hy-accent: var(--c-nuit);
+  --hy-on-accent: var(--c-blanc);
+  --hy-btn-bg: var(--c-nuit);
+  --hy-btn-fg: var(--c-blanc); /* 16,18 */
+  --hy-relief: var(--c-nuit);
+}
+
+/* Dégradé : traverse violet puis framboise. Le seul texte valide sur les deux
+   extrémités est le nuit (8,05 et 5,71). Secondaire = nuit aussi : le cacao
+   tomberait à 4,26 sur l'extrémité framboise. */
+.surface-degrade {
+  --hy-bg: var(--c-violet);
+  --hy-text-1: var(--c-nuit);
+  --hy-text-2: var(--c-nuit);
+  --hy-violet: var(--c-nuit);
+  --hy-accent: var(--c-nuit);
+  --hy-on-accent: var(--c-blanc);
+  --hy-btn-bg: var(--c-nuit);
+  --hy-btn-fg: var(--c-blanc);
+  --hy-relief: var(--c-nuit);
+}
+
+/* Tokens DÉRIVÉS — redéclarés sur chaque surface, sinon ils garderaient la
+   valeur calculée sur :root (une variable qui en référence une autre est
+   résolue là où elle est déclarée, puis héritée telle quelle). */
+:root,
+.surface-nuit,
+.surface-cacao,
+.surface-violet,
+.surface-degrade {
+  --hy-text-3: var(--hy-text-2);
+  --hy-surface-1: color-mix(in srgb, var(--hy-text-1) 6%, transparent);
+  --hy-surface-2: color-mix(in srgb, var(--hy-text-1) 10%, transparent);
+  --hy-line: color-mix(in srgb, var(--hy-text-1) 18%, transparent);
+  --hy-line-2: color-mix(in srgb, var(--hy-text-1) 34%, transparent);
+  --hy-btn-bg-hover: color-mix(in srgb, var(--hy-btn-bg) 86%, var(--hy-text-1));
+
+  /* Pastilles d'activité : depuis la refonte, toutes identiques — l'activité
+     est écrite en toutes lettres, la couleur ne porte plus d'information. */
+  --hy-tag: var(--hy-violet);
+  --hy-tag-bg: color-mix(in srgb, var(--hy-violet) 12%, transparent);
+
+  /* Formulaires */
+  --hy-field-bg: var(--hy-surface-2);
+  --hy-field-bg-disabled: var(--hy-surface-1);
+  --hy-field-border: var(--hy-line-2);
+  --hy-field-border-hover: var(--hy-text-2);
+  --hy-field-border-focus: var(--hy-violet);
+  --hy-field-border-disabled: var(--hy-line);
+  --hy-field-text: var(--hy-text-1);
+  --hy-field-placeholder: var(--hy-text-2);
+  --hy-field-text-disabled: var(--hy-text-2);
+  --hy-help-text: var(--hy-text-2);
+
+  /* Erreur : la framboise, sans nouvelle teinte. Toujours doublée d'un texte. */
+  --hy-danger: var(--hy-accent);
+  --hy-danger-bg: color-mix(in srgb, var(--hy-accent) 12%, transparent);
+
+  --hy-focus-ring-color: var(--hy-violet);
+
+  /* États d'inscription — le signifiant non-couleur reste porté par le composant */
+  --hy-status-confirmed: var(--hy-violet);
+  --hy-status-confirmed-bg: var(--hy-tag-bg);
+  --hy-status-waitlist: var(--hy-text-1);
+  --hy-status-waitlist-bg: var(--hy-surface-2);
+  --hy-status-cancelled: var(--hy-text-2);
+  --hy-status-cancelled-bg: var(--hy-surface-1);
+
+  color: var(--hy-text-1);
+}
+
+.surface-nuit,
+.surface-cacao,
+.surface-violet {
+  background-color: var(--hy-bg);
+}
+
+.surface-degrade {
+  background-color: var(--c-violet);
+  background-image: var(--c-degrade);
+}
+
+/* =============================================================================
+ * Échelle — inchangée par la refonte
  * ========================================================================== */
 
 @theme {
-  /* Fond noir, surfaces légèrement chaudes pour éviter le clinique */
-  --hy-bg: #000000;
-  --hy-surface-1: #131416;
-  --hy-surface-2: #1c1e21;
-  --hy-line: #2a2d30;
-  --hy-line-2: #3d4145;
-
-  /* Texte — blanc chaud, jamais #FFF pur : c'est ce qui garde la chaleur */
-  --hy-text-1: #f5f2ed;
-  --hy-text-2: #a2a9ad;
-  --hy-text-3: #6d7478;
-
-  /* Violet conservé — deux valeurs non interchangeables */
-  --hy-violet: #b79cff;
-  --hy-violet-fill: #6d28d9;
-  --hy-violet-bg: #1a1033;
-  --hy-on-violet: #ffffff;
-
-  /* Crème, pour le bandeau inversé */
-  --hy-cream: #f5f0e6;
-
-  /*
-   * ACTIVITÉS — teinte claire + fond teinté profond.
-   *
-   * Refonte du 2026-08-28 : on abandonne les 5 familles (course / vélo / eau /
-   * montagne / collectif) pour un code PAR ACTIVITÉ, repris de l'agenda visuel
-   * du club. Voir components/ui/Tag.tsx pour la liste et les libellés.
-   *
-   * RÈGLE À NE PAS PERDRE EN AJOUTANT UNE ACTIVITÉ — la palette compte
-   * aujourd'hui 8 activités plus le violet d'accent, soit 9 couleurs. C'est
-   * au-delà de ce qu'un œil mémorise (6 à 7), et ce n'est pas grave POUR UNE
-   * SEULE RAISON : le nom de la sortie est toujours affiché à côté de sa
-   * couleur — grille du planning, fiche, filtres. La couleur est un renfort,
-   * jamais le porteur de l'information. Le jour où une couleur devient le seul
-   * indice d'une information, la palette est trop grande : il faut alors
-   * réduire, pas ajouter. C'est aussi ce qui garde le site conforme (une
-   * information ne doit jamais reposer sur la seule couleur).
-   *
-   * Trois arbitrages, chacun contraint par une mesure sur fond #000 :
-   * - `piste` était « noir » dans l'agenda : impossible ici (noir sur noir =
-   *   1:1, gris très foncé = 1,21:1, il en faut 4,5). Traduite en INVERSION —
-   *   la seule couleur claire de la palette, donc la plus reconnaissable.
-   * - `communautaire` était « marron / brique » : le marron n'existe pas sur
-   *   fond noir (c'est de l'orange sombre, 2,96:1), et l'éclaircir le ramène à
-   *   5° de l'orange du vélo. Déplacé en rouge tomate (0°, 17° d'écart). La
-   *   famille rose était alors laissée libre pour la danse fit — elle ne l'est
-   *   plus depuis le 2026-08-29, voir `soirees` ci-dessous.
-   * - `social-run` reste violet clair et chevauche l'accent (7° d'écart), en
-   *   connaissance de cause : un bouton a une forme de bouton, une pastille une
-   *   forme de pastille. Ne pas « corriger » vers un bleu — ce serait entrer en
-   *   collision avec `nage` (14°), soit le même problème déplacé.
-   *
-   * `soirees` est passée du vert canard au rose le 2026-08-29. Le #BD448C
-   * demandé donnait 4,37:1, juste sous le seuil AA de 4,5 — éclairci d'un cran
-   * à teinte constante (324° -> 325°) pour passer : 5,61:1 sur le fond, et
-   * 4,65:1 en texte sur son propre fond teinté, le cas des pastilles Tag.
-   * Conséquence à connaître : la famille rose, que l'utilisateur avait
-   * volontairement laissée libre le 2026-08-28 pour une future « danse fit »,
-   * est désormais occupée.
-   *
-   * Contrastes vérifiés par calcul sur #000, tous AA : piste 17,45 · bivouac
-   * 12,14 · social-run 10,45 · trail 9,76 · nage 9,49 · velo 9,04 ·
-   * communautaire 6,15 · soirees 5,61.
-   */
-  --hy-piste: #e9eaec;
-  --hy-piste-bg: #1e2024;
-  --hy-social-run: #c9a7ff;
-  --hy-social-run-bg: #241a3a;
-  --hy-trail: #a9b2ba;
-  --hy-trail-bg: #1d2226;
-  --hy-velo: #ff8a5b;
-  --hy-velo-bg: #34170c;
-  --hy-nage: #6fb2ff;
-  --hy-nage-bg: #0c2445;
-  --hy-bivouac: #8bd86c;
-  --hy-bivouac-bg: #143010;
-  --hy-soirees: #ce5b9e;
-  --hy-soirees-bg: #2e0f22;
-  --hy-communautaire: #e85d5d;
-  --hy-communautaire-bg: #3a1111;
-
-
-  /* Polices — next/font auto-hébergées (app/fonts.ts), fallbacks identiques à
-     la référence. Les variables --font-* sont posées sur <html> par layout.tsx. */
-  --hy-font-display: var(--font-bricolage-grotesque), system-ui, sans-serif;
-  --hy-font-sans: var(--font-instrument-sans), system-ui, -apple-system, sans-serif;
-  --hy-font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  /* Absente de la référence — ajoutée pour le mélange sans-serif gras / serif italique
-     inspiré de panamerun.com (validé le 2026-08-16), voir app/fonts.ts. */
-  --hy-font-accent: var(--font-instrument-serif), Georgia, serif;
+  /* Polices — app/fonts.ts. Titres : Bright Retro (Archivo Black en attendant
+     les fichiers), JAMAIS sous 24px. Tout le reste : Glacial Indifference
+     (Jost en attendant). Deux familles, pas une de plus. */
+  --hy-font-display: var(--font-titre), "Arial Black", sans-serif;
+  --hy-font-sans: var(--font-texte), system-ui, -apple-system, sans-serif;
 
   --hy-space-1: 8px;
   --hy-space-2: 12px;
@@ -116,48 +196,8 @@
   --hy-dur: 180ms;
   --hy-ease: cubic-bezier(0.2, 0, 0, 1);
 
-  /* ---------------------------------------------------------------------
-   * Tokens conçus — absents de la référence, nécessaires au P0 (formulaires
-   * d'inscription/connexion/mot de passe oublié/validation parentale) et aux
-   * états d'inscription. Aucune nouvelle teinte : chaque valeur ci-dessous
-   * référence une couleur déjà définie plus haut. Contrastes vérifiés AA
-   * (détail dans docs/design/tokens-formulaire-et-statuts.md).
-   * ------------------------------------------------------------------- */
-
-  /* Champs de formulaire */
-  --hy-field-bg: var(--hy-surface-2);
-  --hy-field-bg-disabled: var(--hy-surface-1);
-  --hy-field-border: var(--hy-line);
-  --hy-field-border-hover: var(--hy-line-2);
-  --hy-field-border-focus: var(--hy-violet);
-  --hy-field-border-disabled: var(--hy-line);
-  --hy-field-text: var(--hy-text-1);
-  --hy-field-placeholder: var(--hy-text-3);
-  --hy-field-text-disabled: var(--hy-text-3);
-  --hy-help-text: var(--hy-text-3);
-
-  /* Erreur — alias sémantique de la paire "velo" (l'orange, ex-"course" avant la
-     refonte par activité du 2026-08-28) : aucune nouvelle teinte introduite. */
-  --hy-danger: var(--hy-velo);
-  --hy-danger-bg: var(--hy-velo-bg);
-
-  /* Focus visible — même traitement que .btn:focus-visible dans la référence,
-     factorisé pour être réutilisé par tous les éléments interactifs */
-  --hy-focus-ring-color: var(--hy-violet);
   --hy-focus-ring-width: 3px;
   --hy-focus-ring-offset: 3px;
-
-  /* États d'inscription — 4 états, chacun une paire déjà existante + un
-     signifiant non-couleur porté par le composant (icône ou texte barré) */
-  --hy-status-confirmed: var(--hy-violet);
-  --hy-status-confirmed-bg: var(--hy-violet-bg);
-  --hy-status-waitlist: var(--hy-text-1);
-  --hy-status-waitlist-bg: var(--hy-surface-2);
-  --hy-status-cancelled: var(--hy-text-3);
-  --hy-status-cancelled-bg: var(--hy-surface-1);
-  /* "En attente parentale" reprend le duo encre/crème du bandeau (#12232B sur
-     --hy-cream) — littéral, comme dans la référence elle-même (jamais tokenisé
-     là-bas non plus, une seule reprise ici, dans RegistrationStatusBadge). */
 }
 
 /* =============================================================================
@@ -169,44 +209,55 @@
     box-sizing: border-box;
   }
 
+  html {
+    background-color: var(--c-nuit);
+    overflow-x: clip;
+  }
+
+  /* Pas de fond sur <body> : celui de <html> (nuit) suffit, et un fond ici
+     masquerait le relief de page, posé en z-index négatif (PageRelief). */
   body {
+    position: relative;
     margin: 0;
-    background: var(--hy-bg);
-    color: var(--hy-text-1);
     font-family: var(--hy-font-sans);
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    /* La police de titre n'a qu'une graisse : pas de faux gras synthétisé
+       quand un composant demande 600 ou 800. */
+    font-synthesis-weight: none;
+    /* Garde-fou 375px : aucun relief ni aplat pleine largeur ne doit créer de
+       défilement horizontal. */
+    overflow-x: clip;
   }
 
   h1,
-  h2,
-  h3 {
+  h2 {
     font-family: var(--hy-font-display);
+    font-weight: 400;
     margin: 0;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
+    color: var(--hy-violet);
   }
 
-  /* Tailles portées depuis la référence — absentes jusqu'ici (écart trouvé le
-     2026-08-16, pas dans la référence elle-même) : les h1 des héros rendaient à la
-     taille par défaut du navigateur plutôt qu'à l'échelle "display" prévue.
-     Minimums recalibrés le 2026-08-21 : calés pour desktop, ils écrasaient le
-     coefficient vw à 375-430px (8vw@375 = 30px dominé par un plancher de 48px,
-     soit 60% plus grand que ce que la courbe fluide prévoyait) — vérifié dans
-     un vrai viewport de 375px, pas supposé. */
+  /* Bright Retro ne descend pas sous 24px : les h3 (21px) passent dans la
+     police de texte, en gras. */
+  h3 {
+    font-family: var(--hy-font-sans);
+    margin: 0;
+  }
+
   h1 {
-    font-size: clamp(34px, 9vw, 104px);
-    font-weight: 800;
-    line-height: 0.9;
+    font-size: clamp(36px, 8.5vw, 96px);
+    line-height: 0.95;
   }
   h2 {
-    font-size: clamp(26px, 6vw, 46px);
-    font-weight: 600;
+    font-size: clamp(28px, 5.5vw, 48px);
     line-height: 1.05;
   }
   h3 {
     font-size: 21px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.25;
   }
 

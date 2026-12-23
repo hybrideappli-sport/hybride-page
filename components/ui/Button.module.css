@@ -1,4 +1,6 @@
-/* Porté depuis docs/design/direction-visuelle-sombre.html — .btn, .btn-line, .mini */
+/* Boutons — couleurs lues sur la surface (globals.css) : violet/nuit sur fond
+   sombre, nuit/blanc cassé sur aplat violet ou dégradé. Variante `accent` :
+   la framboise, UN bouton par écran au plus. */
 
 .btn {
   display: inline-flex;
@@ -7,11 +9,11 @@
   padding: 13px 24px;
   border: none;
   border-radius: var(--hy-radius-pill);
-  background: var(--hy-violet-fill);
-  color: var(--hy-on-violet);
+  background: var(--hy-btn-bg);
+  color: var(--hy-btn-fg);
   font-family: var(--hy-font-sans);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -21,8 +23,7 @@
 
 .btn:hover {
   transform: translateY(-2px);
-  /* Littéral dans la référence, jamais promu en token :root — reprise à l'identique. */
-  background: #7c3aed;
+  background: var(--hy-btn-bg-hover);
 }
 
 .btn:focus-visible {
@@ -39,7 +40,16 @@
 .line {
   background: transparent;
   color: var(--hy-text-1);
-  border: 1.5px solid var(--hy-line-2);
+  border: 1.5px solid var(--hy-text-1);
+}
+
+.accent {
+  background: var(--hy-accent);
+  color: var(--hy-on-accent);
+}
+
+.accent:hover {
+  background: color-mix(in srgb, var(--hy-accent) 86%, var(--hy-text-1));
 }
 
 .line:hover {

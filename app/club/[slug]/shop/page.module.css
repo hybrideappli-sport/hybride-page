@@ -16,7 +16,7 @@
 }
 
 .eyebrow {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -68,7 +68,7 @@
 }
 
 .meta {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 13px;
   color: var(--hy-text-2);
   margin: 0 0 var(--hy-space-1);

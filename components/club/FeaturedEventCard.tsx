@@ -73,8 +73,10 @@ export function FeaturedEventCard({
   registerUrl?: string | null;
 }) {
   const accent = {
-    "--accent": `var(--hy-${event.activity})`,
-    "--accent-bg": `var(--hy-${event.activity}-bg)`,
+    // Refonte 2026-12 : plus de couleur par activité, toutes les sorties
+    // portent la même pastille (globals.css, --hy-tag).
+    "--accent": "var(--hy-tag)",
+    "--accent-bg": "var(--hy-tag-bg)",
   } as CSSProperties;
 
   // Décoratif pour un lecteur d'écran : le surtitre (« Sortie avec Terre de

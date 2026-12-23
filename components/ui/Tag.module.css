@@ -5,8 +5,9 @@
 .tag {
   align-self: flex-start;
   display: inline-block;
-  font-family: var(--hy-font-mono);
-  font-size: 11px;
+  font-family: var(--hy-font-sans);
+  font-size: 12px;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 5px 11px;
@@ -14,41 +15,41 @@
 }
 
 .piste {
-  background: var(--hy-piste-bg);
-  color: var(--hy-piste);
+  background: var(--hy-tag-bg);
+  color: var(--hy-tag);
 }
 .socialRun {
-  background: var(--hy-social-run-bg);
-  color: var(--hy-social-run);
+  background: var(--hy-tag-bg);
+  color: var(--hy-tag);
 }
 .trail {
-  background: var(--hy-trail-bg);
-  color: var(--hy-trail);
+  background: var(--hy-tag-bg);
+  color: var(--hy-tag);
 }
 .velo {
-  background: var(--hy-velo-bg);
-  color: var(--hy-velo);
+  background: var(--hy-tag-bg);
+  color: var(--hy-tag);
 }
 .nage {
-  background: var(--hy-nage-bg);
-  color: var(--hy-nage);
+  background: var(--hy-tag-bg);
+  color: var(--hy-tag);
 }
 .bivouac {
-  background: var(--hy-bivouac-bg);
-  color: var(--hy-bivouac);
+  background: var(--hy-tag-bg);
+  color: var(--hy-tag);
 }
 .soirees {
-  background: var(--hy-soirees-bg);
-  color: var(--hy-soirees);
+  background: var(--hy-tag-bg);
+  color: var(--hy-accent);
 }
 .communautaire {
-  background: var(--hy-communautaire-bg);
-  color: var(--hy-communautaire);
+  background: var(--hy-tag-bg);
+  color: var(--hy-tag);
 }
 
 /* Format : étiquette secondaire descriptive (trail, piste, longe-côte, bivouac,
    volley…) — jamais colorée, jamais filtrable. Une seule variante neutre. */
 .format {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--hy-surface-2);
   color: var(--hy-text-2);
 }

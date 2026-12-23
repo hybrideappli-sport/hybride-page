@@ -100,6 +100,9 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
         {/* Vers le club, plus vers « / » : l'accueil y redirige de toute façon
             depuis le retrait de l'application (2026-11-03, next.config.ts). */}
         <Link href={`/club/${clubSlug}`} className={styles.brand}>
+          {/* Le H du logo, en masque recoloré par la surface (violet sur nuit) :
+              le PNG est blanc, il ne pourrait pas suivre la charte tel quel. */}
+          <span className={styles.brandMark} aria-hidden="true" />
           Hybride
         </Link>
 
@@ -122,6 +125,10 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
           <Link className={styles.link} href={`/club/${clubSlug}/planning`}>
             Planning
           </Link>
+          {/* « Shop » détaché du reste (refonte 2026-12) : un trait vertical le
+              sépare des rubriques, et il porte un contour. C'est une boutique,
+              pas une page d'information sur le club. */}
+          <span className={styles.shopSlot}>
           {preorderOpen ? (
             <Link className={styles.shopButton} href={`/club/${clubSlug}/shop`}>
               Shop{" "}
@@ -130,7 +137,7 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
               <span className={styles.preorderBadge}>Précommande</span>
             </Link>
           ) : (
-            <Link className={`${styles.link} ${highlighted ? styles.linkNew : ""}`} href={`/club/${clubSlug}/shop`}>
+            <Link className={`${styles.link} ${styles.shopLink} ${highlighted ? styles.linkNew : ""}`} href={`/club/${clubSlug}/shop`}>
               Shop{highlighted ? " " : null}
               {/* L'espace ci-dessus n'est pas décoratif : sans lui le lien
                   s'annonce « ShopNouveau » d'un seul tenant. La marge CSS ne sépare
@@ -142,6 +149,7 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
               {highlighted ? <span className={styles.newBadge}>Nouveau</span> : null}
             </Link>
           )}
+          </span>
         </div>
 
         {onJoinPage ? null : (

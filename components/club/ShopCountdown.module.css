@@ -53,7 +53,7 @@
  * compteur tressaute — le défaut le plus visible d'un décompte.
  */
 .value {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-variant-numeric: tabular-nums;
   font-size: 46px;
   font-weight: 700;
@@ -64,7 +64,7 @@
 /* Même traitement que les étiquettes de données du site (.fact dt d'une fiche
    sortie, .weekday de la grille) : mono, petit, gris de troisième niveau. */
 .short {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--hy-text-3);

@@ -48,10 +48,11 @@
   padding: 6px;
 }
 
-/* Logos qui disparaîtraient sur le noir (voir `background` dans
+/* Logos qui disparaîtraient sur le nuit (voir `background` dans
    lib/club/partners.ts) — aujourd'hui Terre de Running, noir sur transparent. */
 .light {
-  background: var(--hy-cream);
+  /* Plaque blanc cassé : aucun texte posé dessus, seulement le logo. */
+  background: var(--c-blanc);
   padding: var(--hy-space-1);
 }
 

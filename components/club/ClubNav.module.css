@@ -1,7 +1,17 @@
-/* Porté depuis docs/design/direction-visuelle-sombre.html — nav */
+/* Nav sticky (refonte 2026-12). Le fond déborde sur toute la largeur de la
+   fenêtre par une ombre portée pleine, rognée verticalement : la barre vit
+   dans le conteneur de la page (1120px) mais son fond couvre l'écran, sans
+   défilement horizontal. */
 
 .nav {
-  padding: var(--hy-space-4) 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: var(--hy-space-2) 0;
+  background: var(--c-nuit);
+  box-shadow: 0 0 0 100vmax var(--c-nuit);
+  clip-path: inset(0 -100vmax);
+  border-bottom: 1px solid var(--hy-line);
 }
 
 .bar {
@@ -15,13 +25,50 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  gap: 10px;
   font-family: var(--hy-font-display);
-  font-weight: 800;
-  font-size: 20px;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  /* Bright Retro : 24px minimum. */
+  font-size: 24px;
+  letter-spacing: 0;
   margin-right: auto;
-  color: var(--hy-text-1);
+  color: var(--hy-violet);
   text-decoration: none;
+}
+
+.brandMark {
+  width: 22px;
+  height: 30px;
+  background-color: var(--hy-violet);
+  -webkit-mask: url("/photos/logo-hybride-mark.png") center / contain no-repeat;
+  mask: url("/photos/logo-hybride-mark.png") center / contain no-repeat;
+}
+
+.brand:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
+/* Le Shop à part : trait vertical avant lui, et contour. */
+.shopSlot {
+  display: inline-flex;
+  align-items: center;
+  padding-left: var(--hy-space-4);
+  border-left: 1px solid var(--hy-line-2);
+}
+
+.link.shopLink {
+  min-height: 36px;
+  margin: 4px 0;
+  padding: 0 14px;
+  border: 1.5px solid var(--hy-violet);
+  border-radius: var(--hy-radius-pill);
+  color: var(--hy-violet);
+  font-weight: 700;
+}
+
+.link.shopLink:hover {
+  background: var(--hy-tag-bg);
 }
 
 .links {
@@ -75,8 +122,8 @@
   padding: 2px 6px;
   border-radius: var(--hy-radius-pill);
   border: 1px solid var(--hy-violet);
-  background: var(--hy-violet-bg);
-  font-family: var(--hy-font-mono);
+  background: var(--hy-tag-bg);
+  font-family: var(--hy-font-sans);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -99,7 +146,7 @@
 
 /*
  * « Shop » en bouton pendant la précommande du sweat (2026-11-24) — fond
- * --hy-violet-fill, texte blanc (7,1:1), coins arrondis. Plus petit que le
+ * violet, texte nuit (8,05:1), coins arrondis. Plus petit que le
  * bouton « Adhérer » et suivi d'un badge, pour ne pas se lire comme une
  * deuxième action d'adhésion. Hauteur tactile 44px tenue par la marge
  * verticale, le bouton visible fait 34px.
@@ -112,8 +159,8 @@
   margin: 5px 0;
   padding: 0 12px;
   border-radius: var(--hy-radius-pill);
-  background: var(--hy-violet-fill);
-  color: var(--hy-on-violet);
+  background: var(--hy-btn-bg);
+  color: var(--hy-btn-fg);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
@@ -123,7 +170,7 @@
 
 .shopButton:hover {
   /* Même survol que Button.module.css. */
-  background: #7c3aed;
+  background: var(--hy-btn-bg-hover);
 }
 
 .shopButton:focus-visible {
@@ -131,13 +178,13 @@
   outline-offset: var(--hy-focus-ring-offset);
 }
 
-/* Badge blanc dans le bouton violet : texte violet foncé sur blanc, 7,1:1. */
+/* Badge nuit dans le bouton violet : texte violet sur nuit, 8,05:1. */
 .preorderBadge {
   padding: 2px 6px;
   border-radius: var(--hy-radius-pill);
-  background: #fff;
-  color: var(--hy-violet-fill);
-  font-family: var(--hy-font-mono);
+  background: var(--c-nuit);
+  color: var(--c-violet);
+  font-family: var(--hy-font-sans);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -170,7 +217,7 @@
 }
 
 .joinCta.joinCtaOutline:hover {
-  background: var(--hy-violet-bg);
+  background: var(--hy-tag-bg);
 }
 
 /*
@@ -198,6 +245,10 @@
     margin-left: 0;
   }
 
+  .shopSlot {
+    padding-left: var(--hy-space-2);
+  }
+
   .links {
     order: 3;
     width: 100%;
@@ -216,9 +267,8 @@
 
 /*
  * Pastille « nouveautés » d'Actus (2026-12-15). Point plein de 8px, posé en
- * haut à droite du mot. Corail, littéral et non token : la seule teinte de ce
- * genre dans l'en-tête, qui n'en porte pas d'autre ; le violet plein
- * (#6D28D9) serait invisible sur le fond. Aucune animation ni transition :
+ * haut à droite du mot. Framboise : l'unique accent de la barre. Aucune
+ * animation ni transition :
  * elle apparaît au montage et ne bouge plus (même raison que .newBadge).
  */
 .newDot {
@@ -228,7 +278,7 @@
   align-self: flex-start;
   margin-top: 12px;
   border-radius: 50%;
-  background: #ff6b4a;
+  background: var(--hy-accent);
   flex: 0 0 auto;
 }
 

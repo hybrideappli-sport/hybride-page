@@ -118,7 +118,7 @@
 }
 
 .fact dt {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

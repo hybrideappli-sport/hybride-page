@@ -3,14 +3,14 @@
 }
 
 .countdown {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 13px;
   color: var(--hy-text-2);
   white-space: nowrap;
 }
 
 .pending {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 13px;
   color: var(--hy-text-3);
   white-space: nowrap;

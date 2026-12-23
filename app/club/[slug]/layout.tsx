@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { LatestActuProvider } from "@/components/club/LatestActuContext";
+import { PageRelief } from "@/components/club/PageRelief";
 import { PwaInstallBanner } from "@/components/club/PwaInstallBanner";
 import { SweatPreorderBanner } from "@/components/club/SweatPreorderBanner";
 import { getLatestActuIso } from "@/lib/actus/source";
@@ -62,6 +63,8 @@ export default async function ClubLayout({ children }: { children: ReactNode }) 
           que la règle qui le masque existe déjà quand il est parcouru. */}
       <script dangerouslySetInnerHTML={{ __html: SWEAT_BANNER_EARLY_HIDE_SCRIPT }} />
       <SweatPreorderBanner clubSlug={CLUB.slug} initialPhase={getSweatPreorderPhase()} />
+      {/* Relief en filigrane derrière le haut des pages du club (refonte 2026-12). */}
+      <PageRelief homePath={`/club/${CLUB.slug}`} />
       {children}
       <script dangerouslySetInnerHTML={{ __html: INSTALL_PROMPT_CATCHER }} />
       <PwaInstallBanner />

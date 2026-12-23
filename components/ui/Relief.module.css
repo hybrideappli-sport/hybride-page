@@ -1,0 +1,20 @@
+.relief {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: calc(var(--relief-zoom) * 100%);
+  height: calc(var(--relief-zoom) * 100%);
+  transform: translate(-50%, -50%);
+  background-color: var(--hy-relief);
+  opacity: min(var(--relief-opacity), var(--hy-relief-max-opacity));
+  pointer-events: none;
+  -webkit-mask-image: url("/relief/toulon.png");
+  mask-image: url("/relief/toulon.png");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: var(--relief-position);
+  mask-position: var(--relief-position);
+}

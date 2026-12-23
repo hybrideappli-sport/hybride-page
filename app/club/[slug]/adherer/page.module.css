@@ -17,12 +17,36 @@
    désormais la respiration entre la barre de navigation et le titre. Cumuler
    les deux ajouterait 40px de vide avant le contenu principal. */
 .hero {
-  padding: 0 0 var(--hy-space-5);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: var(--hy-space-5);
+  padding: var(--hy-space-6) var(--hy-space-5);
+  border-radius: 28px;
+}
+
+.hero > :not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 1;
   max-width: 62ch;
 }
 
+.hero .title {
+  color: var(--hy-text-1);
+}
+
+.hero .lead {
+  color: var(--hy-text-1);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding: var(--hy-space-5) var(--hy-space-4);
+  }
+}
+
 .eyebrow {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -49,7 +73,8 @@
 
 .sectionTitle {
   margin: 0 0 var(--hy-space-3);
-  font-size: 21px;
+  /* Police de titre : 24px minimum. */
+  font-size: 24px;
 }
 
 .prose {
@@ -82,7 +107,7 @@
   padding: var(--hy-space-3);
   border-left: 3px solid var(--hy-violet);
   border-radius: 0 var(--hy-radius) var(--hy-radius) 0;
-  background: var(--hy-violet-bg);
+  background: var(--hy-tag-bg);
   color: var(--hy-text-1);
 }
 

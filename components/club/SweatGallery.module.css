@@ -44,7 +44,7 @@
   height: 44px;
   border: 1px solid var(--hy-line-2);
   border-radius: var(--hy-radius-pill);
-  background: rgb(0 0 0 / 0.6);
+  background: color-mix(in srgb, var(--c-nuit) 60%, transparent);
   color: var(--hy-text-1);
   font-size: 18px;
   cursor: pointer;

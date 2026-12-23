@@ -21,7 +21,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 38%, rgba(0, 0, 0, 0.05) 70%);
+  background: linear-gradient(to top, color-mix(in srgb, var(--c-nuit) 92%, transparent) 0%, color-mix(in srgb, var(--c-nuit) 55%, transparent) 38%, color-mix(in srgb, var(--c-nuit) 5%, transparent) 70%);
 }
 
 .body {
@@ -38,13 +38,13 @@
 /* Badge plutôt que simple légende discrète (US-01, 2026-08-20) : fond + pill,
    pour porter l'info (catégorie + lieu) même en lecture rapide. */
 .kicker {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--hy-violet);
-  background: var(--hy-violet-bg);
+  background: var(--hy-tag-bg);
   width: fit-content;
   padding: 5px 12px;
   border-radius: var(--hy-radius-pill);
@@ -60,7 +60,7 @@
 }
 
 .description {
-  color: #d6dadc;
+  color: var(--c-blanc);
   margin: 0;
   font-size: 15px;
   max-width: 34ch;
@@ -74,8 +74,8 @@
   width: fit-content;
   padding: 12px 22px;
   border-radius: var(--hy-radius-pill);
-  background: var(--hy-violet-fill);
-  color: var(--hy-on-violet);
+  background: var(--hy-btn-bg);
+  color: var(--hy-btn-fg);
   font-weight: 600;
   font-size: 15px;
   display: inline-flex;
@@ -87,7 +87,7 @@
 }
 
 .door:hover .go {
-  background: #7c3aed;
+  background: var(--hy-btn-bg-hover);
   transform: translateY(-2px);
 }
 
@@ -109,7 +109,7 @@
   width: fit-content;
   padding: 12px 22px;
   border-radius: var(--hy-radius-pill);
-  background: rgba(10, 11, 13, 0.72);
+  background: color-mix(in srgb, var(--c-nuit) 72%, transparent);
   border: 1.5px solid var(--hy-line-2);
   color: var(--hy-text-2);
   font-weight: 600;

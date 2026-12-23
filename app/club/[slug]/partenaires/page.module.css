@@ -15,7 +15,7 @@
 }
 
 .eyebrow {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -43,7 +43,8 @@
    titre de carte (17px) sans le concurrencer. */
 .categoryTitle {
   margin: 0 0 var(--hy-space-3);
-  font-size: 20px;
+  /* Police de titre : 24px minimum. */
+  font-size: 24px;
 }
 
 /* Mêmes valeurs que .outboundNote de la page « Le club » : la note dit la même

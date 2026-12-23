@@ -95,7 +95,7 @@
 }
 
 .eyebrow {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -163,7 +163,7 @@
 }
 
 .joinLabel {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -199,41 +199,15 @@
   filter: brightness(1.2);
 }
 
-/*
- * Couleurs de marque (US couleur+vie, 2026-08-21) — CONFINÉES à cette page :
- * aucune de ces quatre couleurs n'est réutilisée ailleurs sur le site (les 5
- * couleurs de discipline + le violet d'accent restent le seul système de
- * couleur du reste du site). Teintes (hue) choisies pour rester séparées les
- * unes des autres ET des couleurs de discipline/violet déjà utilisées
- * ailleurs (voir la section ACTIVITÉS de globals.css, refondue le 2026-08-28,
- * et le violet d'accent #b79cff). Contraste
- * vérifié AA (4.5:1 minimum) sur fond noir #000 :
- * - Strava #FC4C02 (orange officiel, hue ~16°)         → 6.2:1
- * - Instagram #F2498C (rose-magenta, hue ~336° — PAS
- *   notre violet, qui se confondrait)                   → 6.1:1
- * - WhatsApp #25D366 (vert officiel, hue ~145°)          → 10.6:1
- * - HelloAsso #CF3CDD (magenta-fuchsia, hue ~295° :
- *   à mi-chemin entre le violet (256°) et le rose
- *   Instagram (336°), équidistant des deux)              → 5.4:1
- */
-/* .outLink.strava (deux classes) plutôt que .strava seul : .joinText a (une
-   classe + un sélecteur d'élément) a une spécificité plus élevée qu'une seule
-   classe et écrasait sinon la couleur de marque — trouvé en vérifiant dans le
-   navigateur, pas supposé. */
-.outLink.strava {
-  color: #fc4c02;
-}
-
-.outLink.instagram {
-  color: #f2498c;
-}
-
-.outLink.helloasso {
-  color: #cf3cdd;
-}
-
+/* Liens sortants (Strava, Instagram, HelloAsso, WhatsApp) : depuis la refonte
+   2026-12, plus de couleurs de marque tierces — la charte n'en admet que six.
+   Ils prennent le violet des liens. .outLink.x (deux classes) : .joinText a a
+   une spécificité plus élevée qu'une seule classe. */
+.outLink.strava,
+.outLink.instagram,
+.outLink.helloasso,
 .whatsappLabel {
-  color: #25d366;
+  color: var(--hy-violet);
 }
 
 .outboundNote {
@@ -261,61 +235,12 @@
   margin: 0;
 }
 
-/*
- * Lien merch en dégradé animé (US couleur+vie, 2026-08-21) — SEUL lien du site
- * à recevoir ce traitement, volontairement, pour se démarquer des quatre
- * couleurs de marque fixes ci-dessus. Reste dans la famille violet du site
- * (--hy-violet + deux teintes voisines, pas de couleur étrangère) : les trois
- * arrêts du dégradé sont individuellement vérifiés AA sur fond noir #000 —
- * #d8b4fe 11.9:1, --hy-violet (#b79cff) 9.2:1, #a78bfa 7.7:1 — le point le
- * plus sombre du cycle (7.7:1) reste largement au-dessus du minimum 4.5:1, le
- * texte ne devient donc jamais illisible. Cycle lent (9s) via
- * background-position plutôt que les couleurs elles-mêmes, pour un mouvement
- * fluide sans à-coup ni clignotement.
- *
- * .joinText a.merchLink(:hover) plutôt que .merchLink seul : mêmes raisons de
- * spécificité que .outLink.strava plus haut — .joinText a et .joinText
- * a:hover doivent être battus explicitement, sinon ils écrasent le texte
- * transparent nécessaire à l'effet de dégradé "clippé".
- */
+/* Lien merch : il se démarquait par un dégradé animé hors charte. Depuis la
+   refonte, un soulignement épais dans la couleur des liens suffit. */
 .joinText a.merchLink {
-  font-weight: 600;
-  background-image: linear-gradient(90deg, var(--hy-violet) 0%, #d8b4fe 25%, #a78bfa 50%, var(--hy-violet) 75%, #d8b4fe 100%);
-  background-size: 300% 100%;
-  background-position: 0% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .joinText a.merchLink {
-    animation: hy-gradient-move 9s ease-in-out infinite;
-  }
-}
-
-/* Coupe court même à un dégradé figé par la coupure globale d'animation
-   (globals.css) : demande explicite d'une couleur UNIQUE et fixe, pas d'un
-   dégradé immobile. */
-@media (prefers-reduced-motion: reduce) {
-  .joinText a.merchLink {
-    background-image: none;
-    color: var(--hy-violet);
-    -webkit-text-fill-color: var(--hy-violet);
-  }
-}
-
-.joinText a.merchLink:hover {
-  filter: brightness(1.15);
-}
-
-@keyframes hy-gradient-move {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  font-weight: 700;
+  color: var(--hy-violet);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }

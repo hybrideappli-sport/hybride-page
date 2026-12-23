@@ -1,43 +1,38 @@
-import { Bricolage_Grotesque, Instrument_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo_Black, Jost } from "next/font/google";
 
 /**
- * Auto-hébergées via next/font (téléchargées au build, servies depuis ce domaine —
- * aucune requête vers Google Fonts au runtime, pas de <link> externe). Poids
- * identiques à docs/design/direction-visuelle-sombre.html.
+ * Polices de la charte (refonte 2026-12) : Bright Retro pour les titres, Glacial
+ * Indifference pour tout le reste. Aucune des deux n'est sur Google Fonts.
+ *
+ * EN ATTENDANT LEURS FICHIERS, ce sont leurs replis de la charte qui portent les
+ * variables : Archivo Black (titres) et Jost (texte). Auto-hébergées par
+ * next/font, comme avant : aucune requête vers Google au runtime.
+ *
+ * Pour brancher les vraies polices, déposer les fichiers dans app/fonts/ puis
+ * remplacer chaque export par un `localFont` qui garde la MÊME `variable` :
+ *
+ *   import localFont from "next/font/local";
+ *   export const titre = localFont({
+ *     src: "./fonts/BrightRetro.woff2",
+ *     variable: "--font-titre",
+ *     display: "swap",
+ *     fallback: ["Archivo Black", "Arial Black", "sans-serif"],
+ *   });
+ *
+ * Rien d'autre à toucher : globals.css ne lit que --font-titre et --font-texte.
+ * Rappel de la charte : Bright Retro jamais sous 24px.
  */
 
-export const bricolageGrotesque = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "600", "800"],
-  variable: "--font-bricolage-grotesque",
-  display: "swap",
-});
-
-export const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-instrument-sans",
-  display: "swap",
-});
-
-export const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
-/**
- * Serif d'accent — absente de docs/design/direction-visuelle-sombre.html, ajoutée sur
- * demande explicite pour le mélange sans-serif gras / serif italique repéré sur
- * panamerun.com (inspiration validée le 2026-08-16). Choix : Instrument Serif,
- * compagne officielle du même dessinateur qu'Instrument Sans déjà en place — pas
- * une police tierce sans lien avec le reste du système.
- */
-export const instrumentSerif = Instrument_Serif({
+export const titre = Archivo_Black({
   subsets: ["latin"],
   weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-titre",
+  display: "swap",
+});
+
+export const texte = Jost({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-texte",
   display: "swap",
 });

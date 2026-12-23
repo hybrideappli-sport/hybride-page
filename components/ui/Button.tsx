@@ -3,7 +3,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "reac
 
 import styles from "./Button.module.css";
 
-type Variant = "fill" | "line";
+type Variant = "fill" | "line" | "accent";
 type Size = "default" | "mini";
 
 interface SharedProps {
@@ -25,6 +25,7 @@ function classes(variant: Variant, size: Size, className?: string) {
   return [
     styles.btn,
     variant === "line" ? styles.line : null,
+    variant === "accent" ? styles.accent : null,
     size === "mini" ? styles.mini : null,
     className,
   ]

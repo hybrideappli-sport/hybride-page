@@ -1,5 +1,5 @@
 .eyebrow {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -34,9 +34,9 @@
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   overflow: hidden;
-  border: 1px solid var(--hy-violet-fill);
+  border: 1px solid var(--hy-btn-bg);
   border-radius: var(--hy-radius-card);
-  background: linear-gradient(160deg, var(--hy-violet-bg), var(--hy-surface-1) 60%);
+  background: linear-gradient(160deg, var(--hy-tag-bg), var(--hy-surface-1) 60%);
 }
 
 .cardPhoto {

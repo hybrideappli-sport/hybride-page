@@ -66,13 +66,14 @@
    * fait reconnaître la marque avant même la lecture, sans employer le violet
    * d'accent, qui reste réservé aux actions.
    */
-  background: linear-gradient(135deg, var(--hy-violet-bg), var(--hy-surface-1) 70%);
+  background: var(--c-nuit);
+  background-image: linear-gradient(135deg, var(--hy-tag-bg), var(--hy-surface-1) 70%);
   border: 1px solid var(--hy-line-2);
   border-radius: var(--hy-radius-card);
-  /* Sur fond noir une ombre ne se voit pas : c'est la bordure claire qui détache
+  /* Sur fond nuit une ombre ne se voit pas : c'est la bordure claire qui détache
      la carte. L'ombre ne sert qu'aux quelques pixels de contenu qui passent
      dessous en défilant. */
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.55);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--c-nuit) 55%, transparent);
   /* Apparition : elle arrive après le premier écran défilé, jamais à l'ouverture.
      Neutralisée par la règle `prefers-reduced-motion` de globals.css. */
   animation: rise 240ms var(--hy-ease) both;
@@ -102,8 +103,9 @@
 
 .title {
   margin: 0;
-  font-family: var(--hy-font-display);
-  font-weight: 800;
+  /* 16px : sous le plancher de la police de titre, donc police de texte. */
+  font-family: var(--hy-font-sans);
+  font-weight: 700;
   font-size: 16px;
   line-height: 1.15;
   letter-spacing: -0.02em;

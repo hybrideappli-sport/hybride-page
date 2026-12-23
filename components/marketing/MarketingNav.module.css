@@ -19,14 +19,14 @@
   min-height: 44px;
   font-family: var(--hy-font-display);
   font-weight: 800;
-  font-size: 21px;
+  font-size: 24px;
   letter-spacing: -0.02em;
   color: var(--hy-text-1);
   text-decoration: none;
 }
 
 .place {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;

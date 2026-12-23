@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 
 import styles from "./PhotoSlot.module.css";
 
-/** 1×1 PNG uni `--hy-surface-1` (#131416) — placeholder de chargement `next/image`, même couleur que le fond du slot vide, pour qu'aucun flash clair n'apparaisse le temps que la vraie photo se charge. */
+/** 1×1 PNG uni nuit (`--c-nuit`) — placeholder de chargement `next/image`, même couleur que le fond du slot vide, pour qu'aucun flash clair n'apparaisse le temps que la vraie photo se charge. */
 const DARK_BLUR_DATA_URL =
-  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mMQFhEDAAB7AD53NhtaAAAAAElFTkSuQmCC";
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAADElEQVQImWMQ4VUCAAB8AEQn//R7AAAAAElFTkSuQmCC";
 
 const ratioClass = {
   "4/5": styles.ratio4x5,

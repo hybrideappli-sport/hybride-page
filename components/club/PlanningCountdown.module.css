@@ -37,7 +37,7 @@
 /* font-variant-numeric: tabular-nums — sans chasse fixe, la largeur du bloc
    change à chaque changement de chiffre et le décompte tressaute. */
 .value {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-variant-numeric: tabular-nums;
   font-size: 30px;
   line-height: 1;
@@ -45,7 +45,7 @@
 }
 
 .label {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

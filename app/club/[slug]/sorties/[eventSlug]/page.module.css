@@ -62,7 +62,7 @@
    de la page est le rituel. Traitées comme une ligne de fait, pas comme du corps
    de texte. */
 .when {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--hy-text-2);
@@ -88,7 +88,7 @@
 }
 
 .fact dt {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

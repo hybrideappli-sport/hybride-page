@@ -48,7 +48,7 @@
 }
 
 .fact dt {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -107,7 +107,7 @@
 }
 
 .typoCardLabel {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -123,16 +123,16 @@
 }
 
 .typoCardDay {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 13px;
   opacity: 0.8;
 }
 
-.piste { background: var(--hy-piste-bg); color: var(--hy-piste); }
-.socialRun { background: var(--hy-social-run-bg); color: var(--hy-social-run); }
-.trail { background: var(--hy-trail-bg); color: var(--hy-trail); }
-.velo { background: var(--hy-velo-bg); color: var(--hy-velo); }
-.nage { background: var(--hy-nage-bg); color: var(--hy-nage); }
-.bivouac { background: var(--hy-bivouac-bg); color: var(--hy-bivouac); }
-.soirees { background: var(--hy-soirees-bg); color: var(--hy-soirees); }
-.communautaire { background: var(--hy-communautaire-bg); color: var(--hy-communautaire); }
+.piste { background: var(--hy-tag-bg); color: var(--hy-tag); }
+.socialRun { background: var(--hy-tag-bg); color: var(--hy-tag); }
+.trail { background: var(--hy-tag-bg); color: var(--hy-tag); }
+.velo { background: var(--hy-tag-bg); color: var(--hy-tag); }
+.nage { background: var(--hy-tag-bg); color: var(--hy-tag); }
+.bivouac { background: var(--hy-tag-bg); color: var(--hy-tag); }
+.soirees { background: var(--hy-tag-bg); color: var(--hy-accent); }
+.communautaire { background: var(--hy-tag-bg); color: var(--hy-tag); }

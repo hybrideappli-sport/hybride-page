@@ -19,11 +19,12 @@
   display: inline-block;
   padding: 9px 16px;
   font-family: var(--hy-font-display);
-  font-size: 22px;
+  /* Police de titre : 24px minimum. */
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: 0.01em;
-  color: var(--hy-on-violet);
-  background: var(--hy-violet-fill);
+  color: var(--hy-btn-fg);
+  background: var(--hy-btn-bg);
   clip-path: polygon(6% 0, 94% 4%, 100% 50%, 95% 96%, 50% 100%, 8% 97%, 0 52%, 4% 6%);
   transform: rotate(-4deg);
 }
@@ -35,6 +36,9 @@
 
 /* Fermée : plus de violet, le prix ne se vend plus. */
 .stampClosed {
+  /* 16px : police de texte (la police de titre ne descend pas sous 24px). */
+  font-family: var(--hy-font-sans);
+  font-weight: 700;
   font-size: 16px;
   color: var(--hy-text-1);
   background: var(--hy-surface-2);
@@ -42,7 +46,7 @@
 }
 
 .offerLabel {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -58,7 +62,7 @@
 
 .countdown {
   margin: 0;
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 13px;
   color: var(--hy-text-2);
 }

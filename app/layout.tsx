@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
 import { SITE_URL } from "@/lib/seo";
-import { bricolageGrotesque, instrumentSans, geistMono, instrumentSerif } from "./fonts";
+import { NUIT } from "@/lib/brand-colors";
+import { texte, titre } from "./fonts";
 import "./globals.css";
 
 /**
@@ -44,18 +45,18 @@ export const metadata: Metadata = {
 
 /**
  * Couleur de la barre du navigateur sur mobile. Même valeur que `theme_color` du
- * manifeste, et pour la même raison : elle doit suivre le fond du site (noir),
+ * manifeste, et pour la même raison : elle doit suivre le fond du site (nuit),
  * pas le violet du logo.
  */
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: NUIT,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="fr"
-      className={`${bricolageGrotesque.variable} ${instrumentSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${titre.variable} ${texte.variable}`}
     >
       <body>{children}</body>
     </html>

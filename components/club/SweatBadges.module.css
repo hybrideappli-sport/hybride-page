@@ -10,7 +10,7 @@
 .badges li {
   padding: 5px 10px;
   border-radius: var(--hy-radius-pill);
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -18,11 +18,11 @@
 
 .limited {
   color: var(--hy-violet);
-  background: var(--hy-violet-bg);
+  background: var(--hy-tag-bg);
   border: 1px solid var(--hy-violet);
 }
 
 .preorder {
-  color: #000;
-  background: var(--hy-cream);
+  color: var(--hy-on-accent);
+  background: var(--hy-accent);
 }

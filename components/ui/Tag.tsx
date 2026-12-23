@@ -3,6 +3,13 @@ import type { ReactNode } from "react";
 import styles from "./Tag.module.css";
 
 /**
+ * REFONTE 2026-12 : les activités n'ont plus de couleur propre. La charte du
+ * club n'admet que six couleurs, et l'activité est toujours écrite en toutes
+ * lettres : toutes les pastilles partagent --hy-tag / --hy-tag-bg
+ * (app/globals.css). Les classes par activité restent, vides de couleur
+ * distincte, pour ne pas toucher à la logique qui les choisit. Ce qui suit
+ * est l'historique de la taxonomie, toujours valable hors couleur.
+ *
  * Code couleur PAR ACTIVITÉ depuis le 2026-08-28, repris de l'agenda visuel du
  * club. Remplace les 5 familles précédentes (course / vélo / eau / montagne /
  * collectif), qui regroupaient des sorties très différentes sous une même
@@ -19,9 +26,8 @@ import styles from "./Tag.module.css";
  * de ce qu'un œil mémorise. Le tableur accepte « Rando » comme saisie et la
  * range ici (lib/agenda/source.ts).
  *
- * Ajouter une activité = une entrée ici, une paire de jetons dans globals.css,
- * une entrée dans la liste déroulante du tableur. Lire d'abord la règle sur la
- * taille de la palette, en tête de la section ACTIVITÉS de globals.css.
+ * Ajouter une activité = une entrée ici et une entrée dans la liste déroulante
+ * du tableur. Aucune couleur à ajouter.
  */
 export type Activity = "piste" | "social-run" | "trail" | "velo" | "nage" | "bivouac" | "soirees" | "communautaire";
 export type TagVariant = Activity | "format";

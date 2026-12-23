@@ -1,13 +1,10 @@
-/* Porté depuis docs/design/direction-visuelle-sombre.html — .band
-   Bandeau volontairement clair (le seul moment clair de la page) : ne pas
-   repasser en sombre par souci de cohérence, c'est un choix délibéré de la
-   référence. Couleurs #12232B / #4A5C64 / #1D3A47 : littérales dans la
-   référence, jamais promues en token :root — reprise à l'identique, pas de
-   nouvelle teinte inventée. */
+/* Bandeau clair : depuis la refonte 2026-12, un aplat violet (.surface-violet,
+   posée par CtaBand.tsx). Les couleurs viennent de la surface : texte nuit,
+   secondaire cacao, bouton nuit. */
 
 .band {
-  background: var(--hy-cream);
-  color: #12232b;
+  position: relative;
+  overflow: hidden;
   /* 28px : littéral dans la référence, distinct de --hy-radius-card (18px). */
   border-radius: 28px;
   padding: var(--hy-space-6) var(--hy-space-5);
@@ -15,12 +12,12 @@
 }
 
 .band h2 {
-  color: #12232b;
+  color: var(--hy-text-1);
 }
 
 .lead {
   font-size: 19px;
-  color: #4a5c64;
+  color: var(--hy-text-2);
   max-width: 54ch;
   margin: var(--hy-space-3) auto 0;
 }
@@ -32,8 +29,8 @@
   padding: 13px 24px;
   border: none;
   border-radius: var(--hy-radius-pill);
-  background: #12232b;
-  color: var(--hy-cream);
+  background: var(--hy-btn-bg);
+  color: var(--hy-btn-fg);
   font-family: var(--hy-font-sans);
   font-size: 15px;
   font-weight: 600;
@@ -44,7 +41,7 @@
 }
 
 .btn:hover {
-  background: #1d3a47;
+  background: var(--hy-btn-bg-hover);
 }
 
 .btn:focus-visible {

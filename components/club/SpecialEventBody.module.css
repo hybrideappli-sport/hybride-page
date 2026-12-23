@@ -46,7 +46,7 @@
 
 .eyebrow {
   margin: 0;
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -63,7 +63,7 @@
 
 .when {
   margin: var(--hy-space-2) 0 0;
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 14px;
   letter-spacing: 0.04em;
   color: var(--hy-text-2);
@@ -94,7 +94,7 @@
   border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
   border-radius: var(--hy-radius-pill);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -143,7 +143,7 @@
 }
 
 .stepTime {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 13px;
   color: var(--accent);
 }
@@ -178,7 +178,8 @@
 
 .perkFigure {
   font-family: var(--hy-font-display);
-  font-size: 20px;
+  /* Police de titre : 24px minimum. */
+  font-size: 24px;
   font-weight: 800;
   color: var(--accent);
   white-space: nowrap;
@@ -200,23 +201,20 @@
   outline-offset: var(--hy-focus-ring-offset);
 }
 
-/* L'encadré qui compte : le crème du bandeau de la page du club (CtaBand),
-   même encre (#12232b) et même gris secondaire (#4a5c64), littéraux comme
-   là-bas. Le seul aplat clair de la page : c'est lui qu'on retient. */
+/* L'encadré qui compte : aplat violet (.surface-violet, posée dans le TSX),
+   comme le bandeau de la page du club. Le seul aplat clair de la page. */
 .highlight {
   padding: var(--hy-space-4) var(--hy-space-3);
   border-radius: var(--hy-radius-card);
-  background: var(--hy-cream);
-  color: #12232b;
 }
 
 .figure {
   margin: 0;
   font-family: var(--hy-font-display);
   font-size: clamp(56px, 18vw, 84px);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 0.95;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 
 .highlightTitle {
@@ -229,7 +227,7 @@
   margin: var(--hy-space-1) 0 0;
   font-size: 16px;
   line-height: 1.55;
-  color: #4a5c64;
+  color: var(--hy-text-2);
 }
 
 .place {

@@ -7,7 +7,7 @@
 }
 
 .eyebrow {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -83,8 +83,8 @@
 }
 
 .soon strong {
-  font-family: var(--hy-font-display);
-  font-weight: 600;
+  font-family: var(--hy-font-sans);
+  font-weight: 700;
   color: var(--hy-text-1);
 }
 
@@ -110,7 +110,8 @@
   color: var(--hy-text-1);
   display: block;
   margin-bottom: 6px;
-  font-family: var(--hy-font-display);
+  font-family: var(--hy-font-sans);
+  font-weight: 700;
 }
 
 .entities a {

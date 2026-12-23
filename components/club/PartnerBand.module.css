@@ -16,14 +16,14 @@
 /* Même gabarit que les sur-titres de section (.eyebrow) — police, taille,
    capitales — mais en violet d'accent et non en gris (2026-10-14, demande du
    client : l'intitulé ne se voyait pas). Le violet est aussi la couleur des
-   liens du site : il dit que la bande est cliquable. Contraste #b79cff sur
-   #000 ≈ 9:1. min-height 44px : c'est désormais un lien à part entière. */
+   liens du site : il dit que la bande est cliquable. Contraste violet sur
+   nuit ≈ 8:1. min-height 44px : c'est désormais un lien à part entière. */
 .label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -70,7 +70,7 @@
 .viewport {
   display: block;
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
 }
 
 .track {

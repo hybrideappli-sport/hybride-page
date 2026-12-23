@@ -1,14 +1,43 @@
-/* Porté depuis docs/design/direction-visuelle-sombre.html — footer */
+/* Footer en cacao (refonte 2026-12), sur toutes les pages du club.
+   Il vit dans le conteneur de la page (1120px) : le fond cacao déborde sur
+   toute la largeur par une ombre pleine rognée verticalement, sans défilement
+   horizontal. Les couleurs viennent de .surface-cacao (posée dans le TSX) :
+   blanc cassé 12,06, doré 6,17, violet 6,00. */
 
 .footer {
-  border-top: 1px solid var(--hy-line);
-  padding: var(--hy-space-5) 0 var(--hy-space-6);
-  font-size: 14px;
+  position: relative;
+  isolation: isolate;
+  margin-top: var(--hy-space-6);
+  padding: var(--hy-space-6) 0 var(--hy-space-7);
+  font-size: 15px;
   color: var(--hy-text-2);
+  box-shadow: 0 0 0 100vmax var(--hy-bg);
+  clip-path: inset(0 -100vmax);
+}
+
+.footer strong {
+  color: var(--hy-text-1);
 }
 
 .footer a {
-  color: var(--hy-text-2);
+  color: var(--hy-violet);
+}
+
+.footer a:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
+.reliefBleed {
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.footer > :not([aria-hidden="true"]) {
+  position: relative;
+  z-index: 1;
 }
 
 /* Sobre par choix : pas de grille de contreparties ni de niveaux de sponsoring,

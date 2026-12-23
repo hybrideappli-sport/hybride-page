@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { SocialLinks } from "@/components/club/SocialLinks";
+import { Relief } from "@/components/ui/Relief";
 import styles from "./ClubFooter.module.css";
 
 /**
@@ -32,7 +33,13 @@ export function ClubFooter({
      * recouvrir les liens légaux. Le renommer casse cet escamotage sans rien
      * casser d'autre — donc en silence.
      */
-    <footer id="club-footer" className={styles.footer}>
+    <footer id="club-footer" className={`surface-cacao ${styles.footer}`}>
+      {/* Calque pleine largeur qui rogne le relief : le footer lui-même ne peut
+          pas rogner (son fond déborde exprès), et le relief élargissait la page
+          à 449px sur un écran de 375. */}
+      <div className={styles.reliefBleed} aria-hidden="true">
+        <Relief position="60% 85%" zoom={1.6} opacity={0.14} />
+      </div>
       <p>
         <strong>{clubName}</strong> — association loi 1901, {legalCity}.
       </p>

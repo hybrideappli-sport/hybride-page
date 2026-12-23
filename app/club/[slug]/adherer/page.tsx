@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { Button } from "@/components/ui/Button";
+import { Relief } from "@/components/ui/Relief";
 import { BackToClub } from "@/components/club/BackToClub";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
@@ -42,7 +43,10 @@ export default async function ClubMembershipPage({ params }: { params: Promise<{
 
       <BackToClub clubSlug={CLUB.slug} />
 
-      <div className={styles.hero}>
+      {/* Dégradé de la charte : la page d'adhésion est l'un de ses deux grands
+          moments, avec le hero de l'accueil. Texte nuit uniquement. */}
+      <div className={`surface-degrade ${styles.hero}`}>
+        <Relief position="75% 25%" zoom={1.7} opacity={0.2} />
         <p className={styles.eyebrow}>Adhérer</p>
         <h1 className={styles.title}>Une séance pour voir, puis 1 € pour l&rsquo;année</h1>
         <p className={styles.lead}>

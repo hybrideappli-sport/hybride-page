@@ -38,8 +38,10 @@ export function SpecialEventBody({
   registration: ReactNode;
 }) {
   const accent = {
-    "--accent": `var(--hy-${event.activity})`,
-    "--accent-bg": `var(--hy-${event.activity}-bg)`,
+    // Refonte 2026-12 : plus de couleur par activité, toutes les sorties
+    // portent la même pastille (globals.css, --hy-tag).
+    "--accent": "var(--hy-tag)",
+    "--accent-bg": "var(--hy-tag-bg)",
   } as CSSProperties;
 
   // L'avantage déjà porté par l'encadré crème (« −20 % ») n'est pas répété dans la liste.
@@ -129,7 +131,7 @@ export function SpecialEventBody({
       ) : null}
 
       {special.highlight ? (
-        <aside className={styles.highlight}>
+        <aside className={`surface-violet ${styles.highlight}`}>
           <p className={styles.figure}>{special.highlight.figure}</p>
           <p className={styles.highlightTitle}>{special.highlight.title}</p>
           <p className={styles.highlightText}>{special.highlight.text}</p>

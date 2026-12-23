@@ -5,7 +5,7 @@
 }
 
 .updatedAt {
-  font-family: var(--hy-font-mono);
+  font-family: var(--hy-font-sans);
   font-size: 12px;
   color: var(--hy-text-3);
   margin: var(--hy-space-1) 0 var(--hy-space-5);
