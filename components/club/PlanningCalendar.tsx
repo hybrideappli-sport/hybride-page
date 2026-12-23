@@ -3,30 +3,19 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { activityLabel, type Activity } from "@/components/ui/Tag";
+import { ACTIVITIES_SORTED, activityLabel, activityStyle, type Activity } from "@/components/ui/Tag";
 import { buildMonthGrid, getTodayParisKey, WEEKDAY_LABELS, type CalendarCell } from "@/lib/agenda/planning";
 import type { AgendaEvent } from "@/lib/agenda/source";
 import { formatEventDateLong, formatEventTime } from "@/lib/format";
 import styles from "./PlanningCalendar.module.css";
 
-const ALL_ACTIVITIES = Object.keys(activityLabel) as Activity[];
+// Ordre alphabétique : jamais un ordre d'importance entre les activités.
+const ALL_ACTIVITIES = ACTIVITIES_SORTED;
 
 /** Cible d'`aria-controls` : les filtres étant rendus APRÈS la grille, c'est le
     seul lien qui rattache encore les pastilles à ce qu'elles modifient. */
 const GRID_ID = "planning-grille";
 
-/** `social-run` porte un tiret, illégal comme nom de classe de module CSS — d'où cette table. */
-const ACTIVITY_CLASS: Record<Activity, string> = {
-  piste: "piste",
-  "social-run": "socialRun",
-  trail: "trail",
-  velo: "velo",
-  pilates: "pilates",
-  nage: "nage",
-  bivouac: "bivouac",
-  soirees: "soirees",
-  communautaire: "communautaire",
-};
 
 /**
  * Grille 7 colonnes à toutes les largeurs : sur grand écran les cases font
@@ -66,7 +55,7 @@ export function PlanningCalendar({ events, monthKey, clubSlug }: { events: Agend
     });
   }
 
-  const filtered = selected.size === 0 ? events : events.filter((e) => selected.has(e.activity));
+  const filtered = selected.size === 0 ? events : events.filter((e) => e.activity !== null && selected.has(e.activity));
   const weeks = buildMonthGrid(monthKey, filtered);
 
   return (
@@ -120,9 +109,11 @@ export function PlanningCalendar({ events, monthKey, clubSlug }: { events: Agend
             key={code}
             type="button"
             className={`${styles.chip} ${selected.has(code) ? styles.chipActive : ""}`}
+            style={activityStyle(code)}
             aria-pressed={selected.has(code)}
             onClick={() => toggle(code)}
           >
+            <span className={styles.chipDot} aria-hidden="true" />
             {activityLabel[code]}
           </button>
         ))}
@@ -145,24 +136,21 @@ function Cell({ cell, isToday, clubSlug }: { cell: CalendarCell; isToday: boolea
   // couleur. L'heure reste dans aria-label et sur la page de la sortie.
   const single = cell.events.length === 1 ? cell.events[0] : null;
   const multi = cell.events.length > 1;
-  // Les soirées ressortent dans la grille (2026-10-25, demande du client) :
-  // elles n'ont lieu qu'une fois par mois, et pesaient autant qu'une séance de
-  // piste — moins encore en partageant leur case (le 31/10, avec un trail).
-  const hasSoiree = cell.events.some((event) => event.activity === "soirees");
 
   const classes = [
     styles.cell,
     cell.inMonth ? "" : styles.cellOut,
     isToday ? styles.cellToday : "",
     multi ? styles.cellMulti : "",
-    hasSoiree ? styles.cellSoiree : "",
-    single ? `${styles.cellFilled} ${styles[ACTIVITY_CLASS[single.activity]]}` : "",
+    single ? styles.cellFilled : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className={classes}>
+    // Une seule sortie : la case prend sa couleur (`--cat`). Plusieurs : chaque
+    // bande prend la sienne.
+    <div className={classes} style={single ? activityStyle(single.activity) : undefined}>
       <span className={styles.dayNumber}>{cell.dayNumber}</span>
 
       {cell.events.length > 0 ? (
@@ -171,7 +159,8 @@ function Cell({ cell, isToday, clubSlug }: { cell: CalendarCell; isToday: boolea
             <Link
               key={event.slug}
               href={`/club/${clubSlug}/sorties/${event.slug}`}
-              className={`${styles.event} ${single ? "" : `${styles.eventBand} ${styles[ACTIVITY_CLASS[event.activity]]} ${event.activity === "soirees" ? styles.eventBandSoiree : ""}`}`}
+              className={`${styles.event} ${single ? "" : styles.eventBand}`}
+              style={single ? undefined : activityStyle(event.activity)}
               /* Le nom affiché est volontairement court et peut être tronqué dans une
                  case de ~48px : l'intitulé complet et la date passent par aria-label,
                  pour qu'un lecteur d'écran annonce le lien en entier. */

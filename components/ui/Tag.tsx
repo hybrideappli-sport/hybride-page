@@ -1,63 +1,107 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import styles from "./Tag.module.css";
 
 /**
- * REFONTE 2026-12 : les activités n'ont plus de couleur propre. La charte du
- * club n'admet que six couleurs, et l'activité est toujours écrite en toutes
- * lettres : toutes les pastilles partagent --hy-tag / --hy-tag-bg
- * (app/globals.css). Les classes par activité restent, vides de couleur
- * distincte, pour ne pas toucher à la logique qui les choisit. Ce qui suit
- * est l'historique de la taxonomie, toujours valable hors couleur.
+ * LES ACTIVITÉS DU CLUB et leur code couleur (2026-12-23).
  *
- * Code couleur PAR ACTIVITÉ depuis le 2026-08-28, repris de l'agenda visuel du
- * club. Remplace les 5 familles précédentes (course / vélo / eau / montagne /
- * collectif), qui regroupaient des sorties très différentes sous une même
- * couleur.
+ * LISTE FERMÉE. Chaque table ci-dessous est un `Record<Activity, …>` : ajouter
+ * une activité au type `Activity` fait échouer la compilation à chaque endroit
+ * qui doit la traiter (nom, couleur, et partout ailleurs où une table indexée
+ * par activité existe). C'est voulu : on ne peut pas oublier une couleur.
  *
- * Une sortie porte UNE activité, plus plusieurs : avec cette taxonomie
- * l'activité est déjà complète en elle-même (« social run » n'est pas
- * « course + collectif »). C'est ce qui permet au tableur de n'avoir qu'une
- * colonne à liste déroulante au lieu d'une case à cocher par valeur — voir
- * lib/agenda/source.ts.
+ * Ajouter une activité = l'ajouter au type, puis suivre les erreurs du
+ * compilateur ; lui donner un token `--cat-…` dans app/globals.css (le seul
+ * endroit où les couleurs existent, avec leurs contrastes) ; l'ajouter à la
+ * liste déroulante du tableur et à ACTIVITY_BY_SHEET_VALUE
+ * (lib/agenda/source.ts).
  *
- * `bivouac` couvre AUSSI la rando (décision du 2026-08-28) : marche en montagne
- * dans les deux cas, et pas de neuvième couleur — la palette est déjà au-delà
- * de ce qu'un œil mémorise. Le tableur accepte « Rando » comme saisie et la
- * range ici (lib/agenda/source.ts).
+ * LA COULEUR N'EST JAMAIS LE SEUL SIGNAL : le nom est toujours écrit dans la
+ * pastille. Et c'est un code de catégorie, pas une couleur de marque : il ne
+ * sert ni aux boutons, ni aux titres, ni aux liens, ni aux fonds de section.
  *
- * Ajouter une activité = une entrée ici et une entrée dans la liste déroulante
- * du tableur. Aucune couleur à ajouter.
+ * HISTOIRE — la refonte de charte (2026-12) avait rendu toutes les pastilles
+ * identiques, faute de couleurs dans la charte. Le club a fourni un code par
+ * activité le 2026-12-23 : il est rétabli, volontairement. Neuf activités,
+ * pas une de plus : « Nage en eau libre » et « Soirée Hybride » en ont été
+ * retirées le même jour.
+ *
+ * ACTIVITÉ INCONNUE : une sortie du tableur dont l'activité n'est pas l'une
+ * des neuf a `activity: null` (lib/agenda/source.ts). Elle s'affiche avec une
+ * pastille NEUTRE (`tagVariant`), son nom tel qu'écrit dans le tableur, et sans
+ * couleur (`activityStyle(null)`).
  */
-export type Activity = "piste" | "social-run" | "trail" | "velo" | "pilates" | "nage" | "bivouac" | "soirees" | "communautaire";
+export type Activity =
+  | "social-run"
+  | "piste"
+  | "trail"
+  | "velo"
+  | "bivouac"
+  | "pilates"
+  | "danse-fit"
+  | "pink-rox"
+  | "communaute";
+
 export type TagVariant = Activity | "format";
 
 export const activityLabel: Record<Activity, string> = {
-  piste: "Piste",
   "social-run": "Social run",
+  piste: "Piste",
   trail: "Trail",
   velo: "Vélo",
-  // Pilates (2026-12-23) : une séance par mois, payante (15 €, remontant compris).
+  bivouac: "Rando et bivouac",
   pilates: "Pilates",
-  nage: "Nage en eau libre",
-  bivouac: "Rando, bivouac",
-  soirees: "Soirée Hybride",
-  communautaire: "Événement communautaire",
+  "danse-fit": "Danse Fit",
+  "pink-rox": "Pink Rox",
+  communaute: "Communauté",
 };
 
-const variantClass: Record<TagVariant, string> = {
-  piste: styles.piste,
-  "social-run": styles.socialRun,
-  trail: styles.trail,
-  velo: styles.velo,
-  pilates: styles.pilates,
-  nage: styles.nage,
-  bivouac: styles.bivouac,
-  soirees: styles.soirees,
-  communautaire: styles.communautaire,
-  format: styles.format,
+/** Activité → token de couleur (app/globals.css). */
+export const activityColor: Record<Activity, string> = {
+  "social-run": "var(--cat-social-run)",
+  piste: "var(--cat-piste)",
+  trail: "var(--cat-trail)",
+  velo: "var(--cat-velo)",
+  bivouac: "var(--cat-bivouac)",
+  pilates: "var(--cat-pilates)",
+  "danse-fit": "var(--cat-danse-fit)",
+  "pink-rox": "var(--cat-pink-rox)",
+  communaute: "var(--cat-communaute)",
 };
 
+/**
+ * Pose `--cat` (la couleur de l'activité) sur un élément : c'est la seule
+ * variable que les styles lisent. Pastille, case du planning, filtre, carte de
+ * fiche — tous passent par ici.
+ */
+export function activityStyle(activity: Activity | null): CSSProperties | undefined {
+  // Activité inconnue : pas de `--cat`, les styles retombent sur un neutre.
+  return activity ? ({ "--cat": activityColor[activity] } as CSSProperties) : undefined;
+}
+
+/** La variante de pastille d'une activité — neutre (`format`) si elle est inconnue. */
+export function tagVariant(activity: Activity | null): TagVariant {
+  return activity ?? "format";
+}
+
+/**
+ * Les activités dans l'ORDRE ALPHABÉTIQUE de leur nom — jamais un ordre
+ * d'importance. Pour toute liste d'activités (filtres du planning, pastilles
+ * de l'accueil, page « Le club »).
+ */
+export const ACTIVITIES_SORTED: Activity[] = (Object.keys(activityLabel) as Activity[]).sort((a, b) =>
+  activityLabel[a].localeCompare(activityLabel[b], "fr"),
+);
+
+/**
+ * Pastille. Même taille, même traitement pour toutes les activités : seule la
+ * couleur change. `format` : étiquette descriptive neutre, sans couleur.
+ */
 export function Tag({ variant, children }: { variant: TagVariant; children: ReactNode }) {
-  return <span className={`${styles.tag} ${variantClass[variant]}`}>{children}</span>;
+  if (variant === "format") return <span className={`${styles.tag} ${styles.format}`}>{children}</span>;
+  return (
+    <span className={`${styles.tag} ${styles.activity}`} style={activityStyle(variant)}>
+      {children}
+    </span>
+  );
 }

@@ -3,22 +3,10 @@ import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
-import { activityLabel, type Activity } from "@/components/ui/Tag";
+import { activityLabel, activityStyle } from "@/components/ui/Tag";
 import type { RitualContent } from "@/lib/rituals/content";
 import styles from "./RitualBody.module.css";
 
-/** `social-run` porte un tiret, illégal comme nom de classe de module CSS. */
-const ACTIVITY_CLASS: Record<Activity, string> = {
-  piste: "piste",
-  "social-run": "socialRun",
-  trail: "trail",
-  velo: "velo",
-  pilates: "pilates",
-  nage: "nage",
-  bivouac: "bivouac",
-  soirees: "soirees",
-  communautaire: "communautaire",
-};
 
 /**
  * Le contenu d'un rituel : photo, informations pratiques, lien carte et texte
@@ -128,8 +116,8 @@ export function RitualBody({
         {photoSrc ? (
           <PhotoSlot ratio="4/5" radius="card" bordered src={photoSrc} alt={frontmatter.photoAlt} />
         ) : (
-          <div className={`${styles.typoCard} ${styles[ACTIVITY_CLASS[frontmatter.activity]]}`} aria-hidden="true">
-            <span className={styles.typoCardLabel}>{activityLabel[frontmatter.activity]}</span>
+          <div className={styles.typoCard} style={activityStyle(frontmatter.activity)} aria-hidden="true">
+            {frontmatter.activity ? <span className={styles.typoCardLabel}>{activityLabel[frontmatter.activity]}</span> : null}
             <span className={styles.typoCardTitle}>{frontmatter.title}</span>
             <span className={styles.typoCardDay}>{frontmatter.day}</span>
           </div>

@@ -2,7 +2,7 @@ import { Bike, Mountain, SportShoe, Sun, Waves } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Tag } from "@/components/ui/Tag";
+import { ACTIVITIES_SORTED, activityLabel, Tag } from "@/components/ui/Tag";
 import { BackToClub } from "@/components/club/BackToClub";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
@@ -52,14 +52,13 @@ export default async function ClubAboutPage({ params }: { params: Promise<{ slug
 
       <div className={styles.about}>
         <div className={styles.activities}>
-          <Tag variant="piste">Piste</Tag>
-          <Tag variant="social-run">Social run</Tag>
-          <Tag variant="trail">Trail</Tag>
-          <Tag variant="velo">Sorties vélo</Tag>
-          <Tag variant="nage">Nage en eau libre</Tag>
-          <Tag variant="bivouac">Rando, bivouac</Tag>
-          <Tag variant="soirees">Soirée Hybride</Tag>
-          <Tag variant="communautaire">Tournois, danse fit</Tag>
+          {/* Toutes les activités, dans l'ordre alphabétique, avec leur code
+              couleur (2026-12-23) : même liste et mêmes noms que le planning. */}
+          {ACTIVITIES_SORTED.map((code) => (
+            <Tag key={code} variant={code}>
+              {activityLabel[code]}
+            </Tag>
+          ))}
         </div>
         <p>On ne s&rsquo;enferme pas dans une discipline : on fait ce dont on a envie, quand on en a envie.</p>
         <p>

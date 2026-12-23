@@ -70,38 +70,8 @@
   font-weight: 600;
   font-size: 24px;
   line-height: 1;
+  /* Couleur de l'activité (`--cat`, posée par RitualRow.tsx). */
+  color: var(--cat, var(--hy-text-2));
+  background: color-mix(in srgb, var(--cat, var(--hy-text-2)) 14%, transparent);
 }
 
-.piste {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.socialRun {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.trail {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.velo {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.nage {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.bivouac {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.soirees {
-  background: var(--hy-tag-bg);
-  color: var(--hy-accent);
-}
-.communautaire,
-.pilates {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}

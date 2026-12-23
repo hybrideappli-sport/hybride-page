@@ -13,7 +13,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Les sorties du club — Hybride Club Toulon",
-  description: "Les sorties récurrentes du club à Toulon : le social run du mercredi, la piste du lundi, le trail, le vélo et les soirées. Horaires, lieux, inscriptions.",
+  description: "Les sorties récurrentes du club à Toulon : le social run du mercredi, la piste du lundi, le trail, le vélo, le pilates, Danse Fit et Pink Rox. Horaires, lieux, inscriptions.",
   path: "/club/toulon/rituels",
 });
 
@@ -66,12 +66,12 @@ export default async function RitualsIndexPage({ params }: { params: Promise<{ s
                     // cadre « photo à venir ».
                     <span className={styles.typo} aria-hidden="true">
                       {/* Le nom de l'activité, pas le titre : il est déjà juste en dessous. */}
-                      {activityLabel[f.activity]}
+                      {f.activity ? activityLabel[f.activity] : f.title}
                     </span>
                   )}
                 </span>
                 <span className={styles.body}>
-                  <Tag variant={f.activity}>{activityLabel[f.activity]}</Tag>
+                  {f.activity ? <Tag variant={f.activity}>{activityLabel[f.activity]}</Tag> : null}
                   <span className={styles.cardTitle}>{f.title}</span>
                   {/* Dès la carte, en toutes lettres : on ne doit pas le découvrir en cliquant. */}
                   {f.audience ? <span className={styles.audience}>{f.audience}</span> : null}

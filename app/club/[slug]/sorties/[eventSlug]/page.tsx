@@ -8,7 +8,7 @@ import { RitualBody } from "@/components/club/RitualBody";
 import { SpecialEventBody } from "@/components/club/SpecialEventBody";
 import { StickyRegisterCta } from "@/components/club/StickyRegisterCta";
 import { RegistrationCta } from "@/components/ui/RegistrationCta";
-import { Tag } from "@/components/ui/Tag";
+import { Tag, tagVariant } from "@/components/ui/Tag";
 import { getAgendaEvents, LOCATION_PENDING } from "@/lib/agenda/source";
 import { getMonthKey } from "@/lib/agenda/planning";
 import { findSpecialEvent } from "@/lib/agenda/special-events";
@@ -90,7 +90,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
 
   const heading = (
     <>
-      <Tag variant={event.activity}>{event.activityLabelText}</Tag>
+      <Tag variant={tagVariant(event.activity)}>{event.activityLabelText}</Tag>
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.when}>
         {formatEventDateLong(event.startsAtIso)} · {formatEventTime(event.startsAtIso)}
@@ -114,7 +114,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
 
   // Sortie trail ou vélo : pas de fiche à afficher à la place du tableur, mais
   // un lien vers la fiche générale de l'activité.
-  const typeRitual = special || ritual ? null : findTypeRitual(event.activity);
+  const typeRitual = special || ritual || !event.activity ? null : findTypeRitual(event.activity);
 
   return (
     <div className={styles.wrap}>

@@ -97,6 +97,11 @@
 /* Carte typographique en remplacement de la photo d'en-tête quand il n'y en a
    pas encore. Même ratio que PhotoSlot pour que la mise en page ne bouge pas. */
 .typoCard {
+  /* Couleur de l'activité (`--cat`) : teinte et liseré seulement. Le titre
+     reste en blanc chaud — un code de catégorie ne colore jamais un titre. */
+  background: color-mix(in srgb, var(--cat, var(--hy-text-2)) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat, var(--hy-text-2)) 45%, transparent);
+  color: var(--hy-text-1);
   aspect-ratio: 4 / 5;
   border-radius: var(--hy-radius-card);
   padding: var(--hy-space-5);
@@ -111,7 +116,7 @@
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.8;
+  color: var(--cat, var(--hy-text-2));
 }
 
 .typoCardTitle {
@@ -125,18 +130,9 @@
 .typoCardDay {
   font-family: var(--hy-font-sans);
   font-size: 13px;
-  opacity: 0.8;
+  color: var(--hy-text-2);
 }
 
-.piste { background: var(--hy-tag-bg); color: var(--hy-tag); }
-.socialRun { background: var(--hy-tag-bg); color: var(--hy-tag); }
-.trail { background: var(--hy-tag-bg); color: var(--hy-tag); }
-.velo { background: var(--hy-tag-bg); color: var(--hy-tag); }
-.nage { background: var(--hy-tag-bg); color: var(--hy-tag); }
-.bivouac { background: var(--hy-tag-bg); color: var(--hy-tag); }
-.soirees { background: var(--hy-tag-bg); color: var(--hy-accent); }
-.communautaire { background: var(--hy-tag-bg); color: var(--hy-tag); }
-.pilates { background: var(--hy-tag-bg); color: var(--hy-tag); }
 
 /* Fiche de sortie (2026-12-23) : informations pratiques en blocs, avant le
    récit. Deux colonnes sur grand écran, une sur téléphone. */

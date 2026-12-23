@@ -4,8 +4,9 @@
  * Charte Hybride Club Toulon — refonte du 2026-12 (mise à jour du 1er janvier)
  *
  * SOURCE UNIQUE DES COULEURS. Les six valeurs hexadécimales ci-dessous sont les
- * seules du site (hors app/manifest.ts et app/layout.tsx, qui ne lisent pas le
- * CSS — voir lib/brand-colors.ts). Aucun composant ne code de couleur en dur :
+ * seules couleurs de la charte, hors app/manifest.ts et app/layout.tsx, qui ne
+ * lisent pas le CSS (lib/brand-colors.ts). Le code couleur des ACTIVITÉS, plus
+ * bas, est un système à part, réservé à l'identification des activités. Aucun composant ne code de couleur en dur :
  * il lit un token SÉMANTIQUE (--hy-text-1, --hy-violet…), dont la valeur
  * dépend de la SURFACE sur laquelle il est posé (voir plus bas).
  *
@@ -54,6 +55,38 @@
 
   /* Plafond d'opacité du relief, imposé par la charte. */
   --hy-relief-max-opacity: 0.25;
+
+  /*
+   * CODE COULEUR PAR ACTIVITÉ (2026-12-23) — un code de CATÉGORIE, pas des
+   * couleurs de marque : il ne sert qu'à identifier une activité (pastilles,
+   * cases et filtres du planning, cartes des fiches). Jamais pour un bouton, un
+   * titre, un fond de section ou un lien. Le nom de l'activité est toujours
+   * écrit à côté : la couleur n'est jamais le seul signal.
+   *
+   * SEUL ENDROIT où ces valeurs existent. La correspondance activité → token
+   * est dans components/ui/Tag.tsx (activityColor), contrôlée à la compilation.
+   *
+   * Contrastes (WCAG 2.x), texte de la couleur :
+   *   sur nuit · sur une pastille (couleur à 14 % sur nuit)
+   *   Social run 8,05 · 6,44    Piste 9,16 · 7,25    Trail 8,20 · 6,61
+   *   Vélo 9,24 · 7,30          Rando 8,03 · 6,44    Pilates 11,26 · 8,58
+   *   Danse Fit 9,97 · 7,72     Pink Rox 5,71 · 4,84 Communauté 15,39 · 10,98
+   * Sur une CASE du planning (couleur à 18 %), Pink Rox tombe à 3,94 : le nom
+   * de la sortie y reste en blanc cassé, l'heure en couleur éclaircie (≥ 5,10),
+   * la couleur pleine ne fait que le filet et la teinte.
+   *
+   * NEUF activités, liste fermée (components/ui/Tag.tsx). Une activité hors de
+   * la liste n'a pas de couleur : pastille neutre.
+   */
+  --cat-social-run: var(--c-violet);
+  --cat-piste: #e9a84c;
+  --cat-trail: #7cb97f;
+  --cat-velo: #68c2d4;
+  --cat-bivouac: #93a9d9;
+  --cat-pilates: #9ed3bd;
+  --cat-danse-fit: #f0a8c0;
+  --cat-pink-rox: var(--c-framboise);
+  --cat-communaute: #f2e6d8;
 
   /* Hauteur de la nav collante + une marge : décalage des cibles d'ancre
      (scroll-margin-top), pour qu'un « S'inscrire ↓ » ne s'arrête pas sous la

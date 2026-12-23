@@ -5,7 +5,10 @@ order: 5
 # Hors des listes (/rituels, accueil) depuis le 2026-12-23. La page
 # /rituels/soirees-hybride répond toujours : liens partagés.
 listed: non
-activity: soirees
+# Plus d'activité depuis le 2026-12-23 (« Soirée Hybride » ne fait pas partie
+# des neuf catégories) : la fiche répond toujours, sans pastille, et se
+# rattache à ses sorties du tableur par le TITRE.
+matchTitle: soiree
 day: Dernier week-end du mois
 time: Variable, annoncée à chaque fois
 level: Aucun — il n'y a pas de sport

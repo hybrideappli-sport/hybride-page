@@ -3,7 +3,7 @@ import "server-only";
 import { readFileSync, readdirSync } from "fs";
 import path from "path";
 
-import { type Activity } from "@/components/ui/Tag";
+import { activityLabel, type Activity } from "@/components/ui/Tag";
 
 /**
  * Contenu des pages rituels, éditable sans toucher au code (US mobile,
@@ -64,7 +64,8 @@ export interface RitualFrontmatter {
    */
   matchTitle: string[];
   title: string;
-  activity: Activity;
+  /** L'une des neuf activités, ou null (fiche sans pastille : les soirées). */
+  activity: Activity | null;
   day: string;
   time: string;
   level: string;
@@ -124,7 +125,9 @@ export interface RitualContent {
   blocks: RitualBlock[];
 }
 
-const REQUIRED_FIELDS = ["title", "activity", "day", "time", "level", "meetingPoint"] as const;
+// `activity` n'est plus obligatoire (2026-12-23) : une fiche sans activité des
+// neuf (les soirées) répond toujours, sans pastille.
+const REQUIRED_FIELDS = ["title", "day", "time", "level", "meetingPoint"] as const;
 
 /**
  * Passages « [À COMPLÉTER …] » / « [À CHOISIR …] » : jamais affichés. Dans
@@ -147,6 +150,19 @@ export function dropPlaceholders(blocks: RitualBlock[]): { blocks: RitualBlock[]
     return true;
   });
   return { blocks: kept.filter((b, i) => b.type !== "heading" || (kept[i + 1] !== undefined && kept[i + 1].type !== "heading")), pending };
+}
+
+/** Minuscules, sans accents ni apostrophes : « Soirée d’hybride » → « soiree d hybride ». */
+const fold = (t: string) =>
+  t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['\u2019]/g, " ").replace(/\s+/g, " ").trim();
+
+/** Activité d'une fiche : l'une des neuf, ou null (champ vide ou inconnu, avec avertissement). */
+function ritualActivity(slug: string, raw: string | undefined): Activity | null {
+  const v = (raw ?? "").trim();
+  if (!v) return null;
+  if ((Object.keys(activityLabel) as string[]).includes(v)) return v as Activity;
+  console.warn(`[contenu] content/rituels/${slug}.md : activité « ${v} » hors des neuf catégories — fiche affichée sans pastille.`);
+  return null;
 }
 
 /** « a | b | c » → ["a", "b", "c"], vide → []. */
@@ -243,9 +259,9 @@ function loadRitual(slug: string): RitualContent {
     listed: yesNo(data.listed) !== false,
     audience: data.audience || null,
     price: data.price || null,
-    matchTitle: list(data.matchTitle).map((t) => t.toLowerCase()),
+    matchTitle: list(data.matchTitle).map(fold),
     title: data.title,
-    activity: data.activity as Activity,
+    activity: ritualActivity(slug, data.activity),
     day: data.day,
     time: data.time,
     level: data.level,
@@ -339,7 +355,7 @@ const WEEKDAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi",
  * week-end du mois », pour les soirées), l'activité suffit à trancher, ce rituel
  * n'ayant de toute façon pas de jour fixe.
  */
-export function findRitualForEvent(event: { activity: Activity; startsAtIso: string; title?: string | null }): RitualContent | null {
+export function findRitualForEvent(event: { activity: Activity | null; startsAtIso: string; title?: string | null }): RitualContent | null {
   // Jour calculé en heure de Paris : une sortie à 23h ne doit pas basculer sur le
   // jour suivant, ce qui la ferait rater « son » rituel.
   const parisWeekday = new Intl.DateTimeFormat("fr-FR", { weekday: "long", timeZone: "Europe/Paris" })
@@ -349,14 +365,16 @@ export function findRitualForEvent(event: { activity: Activity; startsAtIso: str
   // Fiches « type » exclues : elles remplaceraient les infos du tableur de
   // chaque sortie trail ou vélo par une description générale. Les fiches
   // non listées (soirées) restent la fiche de leurs sorties.
-  const title = (event.title ?? "").toLowerCase();
+  const title = fold(event.title ?? "");
   for (const ritual of getRendezVousRituals()) {
-    if (ritual.frontmatter.activity !== event.activity) continue;
-    // Rattachement par le titre quand la fiche le demande (AC Events).
+    // Rattachement par le titre quand la fiche le demande (AC Events) — quelle
+    // que soit l'activité de la sortie : une même fiche couvre Danse Fit et
+    // Pink Rox, deux activités distinctes depuis le 2026-12-23.
     if (ritual.frontmatter.matchTitle.length > 0) {
       if (ritual.frontmatter.matchTitle.some((t) => title.includes(t))) return ritual;
       continue;
     }
+    if (ritual.frontmatter.activity !== event.activity) continue;
     const ritualDay = ritual.frontmatter.day.toLowerCase();
     const namedDay = WEEKDAYS.find((d) => ritualDay.includes(d));
     if (!namedDay || namedDay === parisWeekday) return ritual;

@@ -11,7 +11,7 @@ import { PlanningCountdown } from "@/components/club/PlanningCountdown";
 import { SweatPreorderOnly } from "@/components/club/SweatPreorderOnly";
 import { SweatPromo } from "@/components/club/SweatPromo";
 import { getSweatPreorderPhase } from "@/lib/club/sweat-preorder";
-import { deadlineHasPassed, eventsInMonth, getCurrentMonthKey, getDefaultMonthKey, getMonthLabel, getNextEventOfActivity, shiftMonthKey } from "@/lib/agenda/planning";
+import { deadlineHasPassed, eventsInMonth, getCurrentMonthKey, getDefaultMonthKey, getMonthLabel, getNextEventMatching, shiftMonthKey } from "@/lib/agenda/planning";
 import { findSpecialEvent } from "@/lib/agenda/special-events";
 import { getAgendaEvents } from "@/lib/agenda/source";
 import { PARTNERS } from "@/lib/club/partners";
@@ -66,7 +66,11 @@ export default async function PlanningPage({
     (e) => findSpecialEvent(e.slug)?.featured && new Date(e.startsAtIso).getTime() >= now,
   );
   const featuredSpecial = configured ? findSpecialEvent(configured.slug) : null;
-  const nextSoiree = configured ? null : getNextEventOfActivity(allEvents, "soirees", 45);
+  // Les soirées ne sont plus une activité (2026-12-23) : on les reconnaît par
+  // leur fiche, rattachée aux sorties par le titre (« soirée »).
+  const nextSoiree = configured
+    ? null
+    : getNextEventMatching(allEvents, (e) => findRitualForEvent(e)?.frontmatter.slug === "soirees-hybride", 45);
   const featured = configured ?? nextSoiree;
   const featuredRitual = featured ? findRitualForEvent(featured) : null;
   const featuredPartner = featuredSpecial?.partnerSlug

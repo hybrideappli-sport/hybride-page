@@ -1,6 +1,6 @@
-/* Porté depuis docs/design/direction-visuelle-accueil.html — .tag, .t-format.
-   Les variantes colorées suivent désormais les ACTIVITÉS (2026-08-28), plus les
-   5 familles d'origine — voir la section ACTIVITÉS de globals.css. */
+/* Pastilles. La couleur d'une activité arrive par `--cat` (posée par Tag.tsx,
+   valeurs dans app/globals.css) : une seule règle pour toutes les activités —
+   même taille, même traitement, aucune hiérarchie. */
 
 .tag {
   align-self: flex-start;
@@ -14,42 +14,17 @@
   border-radius: var(--hy-radius-pill);
 }
 
-.piste {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.socialRun {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.trail {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.velo {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.nage {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.bivouac {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
-}
-.soirees {
-  background: var(--hy-tag-bg);
-  color: var(--hy-accent);
-}
-.communautaire,
-.pilates {
-  background: var(--hy-tag-bg);
-  color: var(--hy-tag);
+/* Texte de la couleur sur un fond de la même couleur à 14 % : ≥ 4,84:1 pour
+   toutes les activités (contrastes dans globals.css). Liseré de la couleur
+   pour que la pastille se lise comme une forme, pas seulement une teinte. */
+.activity {
+  color: var(--cat, var(--hy-text-2));
+  background: color-mix(in srgb, var(--cat, var(--hy-text-2)) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat, var(--hy-text-2)) 45%, transparent);
 }
 
 /* Format : étiquette secondaire descriptive (trail, piste, longe-côte, bivouac,
-   volley…) — jamais colorée, jamais filtrable. Une seule variante neutre. */
+   volley…) — jamais colorée, jamais filtrable. */
 .format {
   background: var(--hy-surface-2);
   color: var(--hy-text-2);

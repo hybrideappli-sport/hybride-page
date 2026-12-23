@@ -49,7 +49,7 @@ Dans un paragraphe, écris `[texte du lien](adresse)` — par exemple `[le plann
 
 ## Le champ `activity:`
 
-Il donne la **couleur** de la sortie sur tout le site. Une seule valeur, à choisir dans cette liste exactement : `piste`, `social-run`, `trail`, `velo`, `nage`, `bivouac`, `soirees`, `communautaire`.
+Il donne la **couleur** de la sortie sur tout le site. Une seule valeur, à choisir dans cette liste exactement : `social-run`, `piste`, `trail`, `velo`, `bivouac`, `pilates`, `danse-fit`, `pink-rox`, `communaute`, `nage`, `soirees`.
 
 Si tu écris autre chose, la page ne s'affichera pas.
 

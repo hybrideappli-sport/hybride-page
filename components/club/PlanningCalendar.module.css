@@ -9,6 +9,9 @@
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--hy-font-sans);
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -22,6 +25,15 @@
   transition:
     border-color var(--hy-dur) var(--hy-ease),
     color var(--hy-dur) var(--hy-ease);
+}
+
+/* Point de la couleur de l'activité, devant son nom (le nom reste le signal). */
+.chipDot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--cat, var(--hy-text-2));
 }
 
 .chip:hover {
@@ -261,88 +273,31 @@
 }
 
 /*
- * LES HUIT TEINTES (2026-09-09).
+ * LES TEINTES PAR ACTIVITÉ — code couleur rétabli le 2026-12-23 (onze
+ * activités, valeurs dans app/globals.css, posées par `--cat` depuis
+ * PlanningCalendar.tsx). UNE règle pour toutes : même traitement, aucune
+ * activité mise en avant.
  *
- * Troisième version, après un fond très sombre où les cases se distinguaient
- * trop peu, puis des aplats saturés qui faisaient bon marché. La couleur est
- * maintenant portée par TROIS éléments plutôt que par le seul fond :
- *
- *   1. le fond, teinté à 18% de la couleur sur --hy-surface-1 — assez pour
- *      repérer les jours occupés, assez retenu pour rester sobre ;
- *   2. le filet de 2px en haut de la case, couleur pleine — c'est lui qui porte
- *      le repérage au premier coup d'œil, le fond ne fait que le corps ;
- *   3. l'heure, dans la couleur ÉCLAIRCIE (75% couleur / 25% blanc chaud).
- *
- * Le texte, lui, ne change jamais : blanc chaud sur toutes les cases.
- *
- * Contrastes calculés puis remesurés sur le rendu — le pire cas de chaque
- * colonne : texte sur teinte 10,04:1 (piste), heure sur teinte 5,47:1 (soirées),
- * filet sur teinte 3,99:1 (soirées, au-dessus du seuil de 3:1 des éléments non
- * textuels). L'heure en couleur PLEINE tombait à 3,99:1 sur son propre fond :
- * c'est pourquoi elle est éclaircie, et pas seulement reprise telle quelle.
- *
- * color-mix() plutôt que seize valeurs figées : la teinte et l'heure restent
- * dérivées de la couleur d'activité, donc justes si une couleur change un jour.
- * Sans support, le fond retombe sur --hy-surface-1 et le filet coloré suffit à
- * distinguer la case.
+ * La couleur est portée par TROIS éléments plutôt que par le seul fond :
+ *   1. le fond, teinté à 18 % de la couleur sur --hy-surface-1 ;
+ *   2. le filet de 2px en haut, couleur pleine — le repérage au premier coup
+ *      d'œil (pire cas 3,94:1, Pink Rox, au-dessus du seuil de 3:1 des
+ *      éléments non textuels) ;
+ *   3. l'heure, dans la couleur ÉCLAIRCIE (75 % couleur, 25 % blanc chaud) :
+ *      pire cas 5,10:1 (Pink Rox). En couleur pleine, Pink Rox tombait à 3,94.
+ * Le nom de la sortie reste en blanc chaud : la couleur n'est jamais le seul
+ * signal. Sortie d'une activité hors des neuf (`--cat` absente) : repli neutre,
+ * le gris du texte secondaire.
  */
-.piste {
-  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
-  border-top-color: var(--hy-tag);
+.cellFilled,
+.eventBand {
+  background: color-mix(in srgb, var(--cat, var(--hy-text-2)) 18%, var(--hy-surface-1));
+  border-top-color: var(--cat, var(--hy-text-2));
 }
-.piste .eventTime {
-  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
-}
-.socialRun {
-  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
-  border-top-color: var(--hy-tag);
-}
-.socialRun .eventTime {
-  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
-}
-.trail {
-  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
-  border-top-color: var(--hy-tag);
-}
-.trail .eventTime {
-  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
-}
-.velo {
-  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
-  border-top-color: var(--hy-tag);
-}
-.velo .eventTime {
-  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
-}
-.nage {
-  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
-  border-top-color: var(--hy-tag);
-}
-.nage .eventTime {
-  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
-}
-.bivouac {
-  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
-  border-top-color: var(--hy-tag);
-}
-.bivouac .eventTime {
-  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
-}
-.soirees {
-  background: color-mix(in srgb, var(--hy-accent) 18%, var(--hy-surface-1));
-  border-top-color: var(--hy-accent);
-}
-.soirees .eventTime {
-  color: color-mix(in srgb, var(--hy-accent) 75%, var(--hy-text-1));
-}
-.communautaire,
-.pilates {
-  background: color-mix(in srgb, var(--hy-tag) 18%, var(--hy-surface-1));
-  border-top-color: var(--hy-tag);
-}
-.communautaire .eventTime,
-.pilates .eventTime {
-  color: color-mix(in srgb, var(--hy-tag) 75%, var(--hy-text-1));
+
+.cellFilled .eventTime,
+.eventBand .eventTime {
+  color: color-mix(in srgb, var(--cat, var(--hy-text-2)) 75%, var(--hy-text-1));
 }
 
 /*
@@ -505,42 +460,8 @@
 }
 
 /*
- * Soirées Hybride (2026-10-25) : une fois par mois, elles doivent se voir dans
- * la grille, y compris quand elles partagent leur case avec une autre sortie.
- * Le rose est celui de l'activité (--hy-soirees), le même que l'étiquette et
- * que la carte « Prochaine soirée » en haut du planning.
- *
- * - Anneau intérieur rose de 2px et halo doux autour de la case : comme
- *   `.cellToday`, un box-shadow et non une bordure, pour ne rien déplacer.
- * - Soirée seule : teinte de fond renforcée (32 % au lieu de 18 %).
- * - Soirée qui partage sa case : sa bande prend un fond plus soutenu, un
- *   contour complet et un nom en gras — elle se distingue de sa voisine
- *   autrement que par la seule teinte.
+ * Soirées Hybride : plus de mise en avant propre dans la grille (anneau, halo,
+ * teinte renforcée, retirés le 2026-12-23). Le code couleur par activité
+ * traite toutes les activités de la même façon, sans hiérarchie ; la carte
+ * « Prochaine soirée » en haut du planning, elle, reste.
  */
-.cellSoiree {
-  box-shadow:
-    inset 0 0 0 2px var(--hy-accent),
-    0 0 14px color-mix(in srgb, var(--hy-accent) 35%, transparent);
-}
-
-/* Soirée le jour même : les deux anneaux, violet « aujourd'hui » à l'extérieur. */
-.cellToday.cellSoiree {
-  box-shadow:
-    inset 0 0 0 2px var(--hy-violet),
-    inset 0 0 0 4px var(--hy-accent),
-    0 0 14px color-mix(in srgb, var(--hy-accent) 35%, transparent);
-}
-
-.cellFilled.cellSoiree {
-  background: color-mix(in srgb, var(--hy-accent) 32%, var(--hy-surface-1));
-}
-
-.eventBandSoiree {
-  background: color-mix(in srgb, var(--hy-accent) 42%, var(--hy-surface-1));
-  box-shadow: inset 0 0 0 1px var(--hy-accent);
-}
-
-.eventBandSoiree .eventName {
-  font-weight: 600;
-  color: var(--hy-text-1);
-}

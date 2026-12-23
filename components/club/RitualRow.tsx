@@ -2,21 +2,9 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
-import type { Activity } from "@/components/ui/Tag";
+import { activityStyle, type Activity } from "@/components/ui/Tag";
 import styles from "./RitualRow.module.css";
 
-/** `social-run` porte un tiret, illégal comme nom de classe de module CSS. */
-const ACTIVITY_CLASS: Record<Activity, string> = {
-  piste: "piste",
-  "social-run": "socialRun",
-  trail: "trail",
-  velo: "velo",
-  pilates: "pilates",
-  nage: "nage",
-  bivouac: "bivouac",
-  soirees: "soirees",
-  communautaire: "communautaire",
-};
 
 /**
  * Ligne compacte, pas une carte plein écran (US mobile, 2026-08-21) : deux
@@ -42,7 +30,7 @@ export function RitualRow({
   href: string;
   title: string;
   day: string;
-  activity: Activity;
+  activity: Activity | null;
   photoSrc?: string | null;
   photoAlt?: string;
 }) {
@@ -52,7 +40,7 @@ export function RitualRow({
         {photoSrc ? (
           <PhotoSlot ratio="1/1" radius="default" src={photoSrc} alt={photoAlt ?? ""} />
         ) : (
-          <span className={`${styles.monogram} ${styles[ACTIVITY_CLASS[activity]]}`} aria-hidden="true">
+          <span className={styles.monogram} style={activityStyle(activity)} aria-hidden="true">
             {title.replace(/^(Les|Le|La|L\u2019)\s*/i, "").charAt(0).toUpperCase()}
           </span>
         )}

@@ -178,7 +178,7 @@ export function buildMonthGrid(monthKey: string, events: AgendaEvent[]): Calenda
 }
 
 /**
- * Prochaine sortie d'une activité donnée, si elle commence dans les
+ * Prochaine sortie qui répond à `matches`, si elle commence dans les
  * `withinDays` jours — sert à la carte « Prochaine soirée Hybride » en haut du
  * planning (NextSoireeCard). `null` sinon : la carte n'est alors pas rendue.
  *
@@ -187,11 +187,11 @@ export function buildMonthGrid(monthKey: string, events: AgendaEvent[]): Calenda
  * disparaît d'elle-même à l'heure de début, au plus tard à la revalidation
  * suivante du tableur (5 min).
  */
-export function getNextEventOfActivity(events: AgendaEvent[], activity: AgendaEvent["activity"], withinDays: number): AgendaEvent | null {
+export function getNextEventMatching(events: AgendaEvent[], matches: (e: AgendaEvent) => boolean, withinDays: number): AgendaEvent | null {
   const now = new Date().getTime();
   const limit = now + withinDays * 24 * 60 * 60 * 1000;
   const upcoming = events
-    .filter((e) => e.activity === activity)
+    .filter(matches)
     .map((e) => ({ e, t: new Date(e.startsAtIso).getTime() }))
     .filter(({ t }) => t >= now && t <= limit)
     .sort((a, b) => a.t - b.t);

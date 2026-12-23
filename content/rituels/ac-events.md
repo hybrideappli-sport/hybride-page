@@ -2,10 +2,10 @@
 title: Danse Fit et Pink Rox
 kind: rendez-vous
 order: 6
-activity: communautaire
-# Rattachée à ses sorties du tableur par leur titre, pas par un jour : son
-# activité (« événement communautaire ») est partagée avec le volley, le Roq
-# Festival…
+activity: communaute
+# Rattachée à ses sorties du tableur par leur TITRE, pas par un jour ni par
+# l'activité : ses séances sont « Danse Fit » ou « Pink Rox » dans le tableur,
+# et « Communauté » est partagée avec le volley, le Roq Festival…
 matchTitle: pink rox | danse fit | ac events
 day: Une fois par mois
 time: Annoncée avec chaque séance

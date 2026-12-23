@@ -45,7 +45,14 @@ export interface AgendaEvent {
    */
   shortTitle: string | null;
   /** Une seule activité par sortie depuis le 2026-08-28 — voir ACTIVITY_BY_SHEET_VALUE. */
-  activity: Activity;
+  /**
+   * L'activité, parmi les neuf du club — ou `null` quand la valeur du tableur
+   * n'en fait pas partie (sortie passée en « Nage en eau libre » ou « Soirée
+   * Hybride », retirées le 2026-12-23). La sortie est alors CONSERVÉE : sa page
+   * répond, elle s'affiche avec une pastille neutre.
+   */
+  activity: Activity | null;
+  /** Nom affiché : celui de l'activité, ou la valeur du tableur telle qu'écrite. */
   activityLabelText: string;
   format: string | null;
   /** ISO, instant réel (converti depuis le texte brut Europe/Paris de la feuille). */
@@ -99,25 +106,24 @@ const ACTIVITY_BY_SHEET_VALUE: Record<string, Activity> = {
   velo: "velo",
   "sunset bike": "velo",
   route: "velo",
-  nage: "nage",
-  "nage en eau libre": "nage",
-  "eau libre": "nage",
   bivouac: "bivouac",
   rando: "bivouac",
   randonnee: "bivouac",
   "rando bivouac": "bivouac",
-  soiree: "soirees",
-  soirees: "soirees",
-  "soiree hybride": "soirees",
-  "soiree d hybride": "soirees",
-  communautaire: "communautaire",
-  "evenement communautaire": "communautaire",
-  volley: "communautaire",
-  "danse fit": "communautaire",
+  // Communauté (2026-12-23, ex-« communautaire ») : les deux saisies restent
+  // acceptées dans le tableur.
+  communaute: "communaute",
+  communautaire: "communaute",
+  "evenement communautaire": "communaute",
+  volley: "communaute",
+  // Danse Fit et Pink Rox : catégories à part depuis le code couleur du
+  // 2026-12-23 (elles étaient « communautaire »).
+  "danse fit": "danse-fit",
+  dansefit: "danse-fit",
   // Pink Rox (circuit training en binôme, avec AC Events) : saisi « Danse fit »
   // en octobre, « Pink rox » depuis décembre — ignoré jusqu'au 2026-12-06.
-  "pink rox": "communautaire",
-  pinkrox: "communautaire",
+  "pink rox": "pink-rox",
+  pinkrox: "pink-rox",
   // Pilates (2026-12-23), une séance par mois.
   pilates: "pilates",
   pilate: "pilates",
@@ -141,16 +147,20 @@ function parseRow(row: Record<string, string>, rowNumber: number, warn: (msg: st
   if (!isPublishedStatus(row["Statut"])) return null;
 
   const rawActivity = row["Activité"]?.trim() ?? "";
-  const activity = ACTIVITY_BY_SHEET_VALUE[normalizeActivity(rawActivity)];
-  if (!activity) {
-    // Distinguer les deux cas : une cellule vide est une ligne mal remplie, une
-    // valeur inconnue est une activité nouvelle qu'on a oublié de câbler ici.
-    warn(
-      rawActivity
-        ? `ligne ${rowNumber} : activité inconnue ("${rawActivity}"), ignorée — à ajouter dans ACTIVITY_BY_SHEET_VALUE et dans la palette`
-        : `ligne ${rowNumber} : activité manquante, ignorée`,
-    );
+  // Cellule vide : ligne mal remplie, ignorée comme avant.
+  if (!rawActivity) {
+    warn(`ligne ${rowNumber} : activité manquante, ignorée`);
     return null;
+  }
+  /*
+   * Valeur hors des neuf activités (2026-12-23) : la sortie est GARDÉE — des
+   * liens vers elle ont circulé, elle ne doit ni disparaître ni répondre 404.
+   * Pastille neutre, nom tel qu'écrit dans le tableur, et un avertissement à
+   * chaque lecture pour qu'on le voie. Jamais un échec silencieux.
+   */
+  const activity: Activity | null = ACTIVITY_BY_SHEET_VALUE[normalizeActivity(rawActivity)] ?? null;
+  if (!activity) {
+    warn(`ligne ${rowNumber} : activité « ${rawActivity} » hors des neuf catégories — sortie conservée, pastille neutre`);
   }
 
   // Lieu vide : la sortie est publiée quand même (2026-09-30). La soirée du 31
@@ -193,11 +203,11 @@ function parseRow(row: Record<string, string>, rowNumber: number, warn: (msg: st
   return {
     // `row["Date"]` est déjà le jour en heure de Paris (c'est ce que parisWallClockToIso
     // interprète), donc pas de reconversion de fuseau à faire ici.
-    slug: `${row["Date"]?.trim()}-${slugify(title ?? location ?? activityLabel[activity])}`,
+    slug: `${row["Date"]?.trim()}-${slugify(title ?? location ?? (activity ? activityLabel[activity] : rawActivity))}`,
     title,
     shortTitle: row["Nom court"]?.trim() || null,
     activity,
-    activityLabelText: activityLabel[activity],
+    activityLabelText: activity ? activityLabel[activity] : rawActivity,
     format: row["Format"]?.trim() || null,
     startsAtIso,
     duration,

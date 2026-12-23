@@ -101,7 +101,8 @@ export default async function RitualPage({ params }: { params: Promise<{ slug: s
         showSchedule
         heading={
           <>
-            <Tag variant={frontmatter.activity}>{activityLabel[frontmatter.activity]}</Tag>
+            {/* Fiche sans activité (les soirées) : pas de pastille. */}
+            {frontmatter.activity ? <Tag variant={frontmatter.activity}>{activityLabel[frontmatter.activity]}</Tag> : null}
             <h1 className={styles.title}>{frontmatter.title}</h1>
           </>
         }

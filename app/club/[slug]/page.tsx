@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { Button } from "@/components/ui/Button";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { Section } from "@/components/ui/Section";
-import { activityLabel, Tag, type Activity } from "@/components/ui/Tag";
+import { ACTIVITIES_SORTED, activityLabel, Tag, tagVariant } from "@/components/ui/Tag";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
 import { ActuCard } from "@/components/club/ActuCard";
@@ -23,7 +23,8 @@ import { getWeeklyRituals } from "@/lib/rituals/content";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
-const ALL_ACTIVITIES = Object.keys(activityLabel) as Activity[];
+// Ordre alphabétique : jamais un ordre d'importance entre les activités.
+const ALL_ACTIVITIES = ACTIVITIES_SORTED;
 
 /** Bandeau de chiffres — valeurs données par le club (mise à jour du 1er janvier). */
 const STATS = [
@@ -186,7 +187,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
                   </span>
                   <span className={styles.upcomingTitle}>{event.shortTitle ?? event.title ?? event.activityLabelText}</span>
                   <span className={styles.upcomingMeta}>
-                    <Tag variant={event.activity}>{event.activityLabelText}</Tag>
+                    <Tag variant={tagVariant(event.activity)}>{event.activityLabelText}</Tag>
                     <span className={styles.upcomingArrow} aria-hidden="true">
                       →
                     </span>
