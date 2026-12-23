@@ -20,9 +20,17 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin-bottom: var(--hy-space-5);
-  padding: var(--hy-space-6) var(--hy-space-5);
-  border-radius: 28px;
+  margin-bottom: var(--hy-space-4);
+  padding: var(--hy-space-3) 0 var(--hy-space-5);
+}
+
+.gradientRule {
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 0 0 var(--hy-space-3);
+  border-radius: var(--hy-radius-pill);
+  background: var(--c-degrade);
 }
 
 .hero > :not([aria-hidden="true"]) {
@@ -36,13 +44,7 @@
 }
 
 .hero .lead {
-  color: var(--hy-text-1);
-}
-
-@media (max-width: 860px) {
-  .hero {
-    padding: var(--hy-space-5) var(--hy-space-4);
-  }
+  color: var(--hy-text-2);
 }
 
 .eyebrow {

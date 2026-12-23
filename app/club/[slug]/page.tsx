@@ -4,6 +4,7 @@ import { connection } from "next/server";
 
 import { Button } from "@/components/ui/Button";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { Relief } from "@/components/ui/Relief";
 import { Section } from "@/components/ui/Section";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
@@ -75,15 +76,16 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
     <div className={styles.page}>
       <ClubNav clubSlug={CLUB.slug} />
 
-      {/* Hero : le dégradé de la charte, réservé aux grands moments. Texte nuit
-          uniquement (8,05 sur le violet, 5,71 sur la framboise). */}
-      <Section surface="degrade" relief={{ position: "35% 40%", zoom: 1.15, opacity: 0.22 }} className={styles.heroSection}>
+      {/* Hero sur nuit (choix du 2026-12-23 : le dégradé en plein écran
+          agressait l'œil). Le dégradé ne reste qu'en filet sous le surtitre. */}
+      <Section surface="nuit" relief={{ position: "35% 40%" }} className={styles.heroSection}>
         <div className={styles.hero}>
           <div className={styles.heroText}>
             <p className={styles.eyebrow}>{CLUB.city} · depuis 2026</p>
+            <span className={styles.gradientRule} aria-hidden="true" />
             <h1 className={styles.heroTitle}>
               <span>On vient pour le sport.</span>
-              <span>On reste pour l&rsquo;ambiance.</span>
+              <span className={styles.heroEmphasis}>On reste pour l&rsquo;ambiance.</span>
             </h1>
             <p className={`${styles.lead} ${styles.heroLead}`}>
               Toutes les allures, tous les niveaux — et un after à chaque fois, au bar ou sur la plage.
@@ -108,7 +110,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       </Section>
 
       {/* Bandeau de chiffres. */}
-      <Section surface="nuit" tight relief={{ position: "90% 10%", zoom: 2.4, opacity: 0.1 }}>
+      <Section surface="nuit" tight relief={{ position: "90% 10%" }}>
         <ul className={styles.stats} aria-label="Le club en chiffres">
           {STATS.map((stat) => (
             <li key={stat.label} className={styles.stat}>
@@ -122,13 +124,13 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       {/* Précommande du sweat (2026-11-24), juste sous le hero. Disparaît seule
           à la clôture, sur l'horloge du visiteur. */}
       <SweatPreorderOnly initialPhase={sweatPhase}>
-        <Section surface="nuit" relief={{ position: "5% 95%", zoom: 1.8 }}>
+        <Section surface="nuit" relief={{ position: "5% 95%" }}>
           <SweatPromo clubSlug={CLUB.slug} initialPhase={sweatPhase} variant="section" />
         </Section>
       </SweatPreorderOnly>
 
       {/* Les nouveautés de la mise à jour du 1er janvier. */}
-      <Section surface="cacao" labelledBy="nouveautes-titre" relief={{ position: "70% 80%", zoom: 1.6, opacity: 0.18 }}>
+      <Section surface="cacao" labelledBy="nouveautes-titre" relief={{ position: "70% 80%" }}>
         <div className={styles.sectionHead}>
           <p className={styles.eyebrow}>1er janvier</p>
           <h2 id="nouveautes-titre">Ce qui change cette saison</h2>
@@ -146,7 +148,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       </Section>
 
       {/* Les pôles et leur créneau. */}
-      <Section surface="nuit" labelledBy="poles-titre" relief={{ position: "15% 20%", zoom: 1.4 }}>
+      <Section surface="nuit" labelledBy="poles-titre" relief={{ position: "15% 20%" }}>
         <div className={styles.sectionHead}>
           <p className={styles.eyebrow}>Six sports</p>
           <h2 id="poles-titre">Les pôles du club</h2>
@@ -170,7 +172,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       {/* Actus (2026-12-09), onglet « Actus » du tableur. Aucune en cours : la
           section n'existe pas — jamais de bloc vide ni de « rien pour l'instant ». */}
       {actus.length > 0 ? (
-        <Section surface="cacao" labelledBy="actus-titre" relief={{ position: "100% 50%", zoom: 1.9, opacity: 0.14 }}>
+        <Section surface="cacao" labelledBy="actus-titre" relief={{ position: "100% 50%" }}>
           <div className={styles.sectionHead}>
             <p className={styles.eyebrow}>Actus</p>
             <h2 id="actus-titre">Les nouvelles du club</h2>
@@ -193,7 +195,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         surface={actus.length > 0 ? "nuit" : "cacao"}
         id="le-club"
         labelledBy="agenda-titre"
-        relief={{ position: "55% 0%", zoom: 1.5 }}
+        relief={{ position: "55% 0%" }}
       >
         <div className={styles.sectionHead}>
           <p className={styles.eyebrow}>Agenda</p>
@@ -217,10 +219,12 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         </div>
       </Section>
 
-      {/* Shop : l'aplat violet plein, la section qui tranche le plus. Texte
-          nuit et cacao seulement — ni doré (1,03), ni blanc (2,01). */}
-      <Section surface="violet" labelledBy="shop-titre" relief={{ position: "0% 30%", zoom: 1.7, opacity: 0.2 }}>
-        <div className={styles.shop}>
+      {/* Shop : l'aplat violet, la section qui tranche le plus — mais en
+          encadré, plus en pleine largeur (2026-12-23). Texte nuit et cacao
+          seulement : ni doré (1,03), ni blanc (2,01). */}
+      <Section surface="nuit" labelledBy="shop-titre">
+        <div className={`surface-violet ${styles.shop}`}>
+          <Relief position="0% 30%" opacity={0.1} />
           <div>
             <p className={styles.eyebrow}>Shop</p>
             <h2 id="shop-titre" className={styles.shopTitle}>
@@ -245,13 +249,13 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
 
       {/* Partenaires, groupés par catégorie — voir PartnerBand pour ce qui la
           garde d'être lue comme un argument d'adhésion. */}
-      <Section surface="cacao" relief={{ position: "40% 100%", zoom: 2, opacity: 0.14 }}>
+      <Section surface="cacao" relief={{ position: "40% 100%" }}>
         <PartnerBand partners={PARTNERS} href={`/club/${CLUB.slug}/partenaires`} />
       </Section>
 
       {/* Adhésion : 1 € + soutien libre. Le bouton framboise est le seul accent
           de cet écran. */}
-      <Section surface="nuit" labelledBy="adhesion-titre" relief={{ position: "80% 60%", zoom: 1.25 }}>
+      <Section surface="nuit" labelledBy="adhesion-titre" relief={{ position: "80% 60%" }}>
         <div className={styles.join}>
           <h2 id="adhesion-titre">
             La première fois, tu ne connais personne.
