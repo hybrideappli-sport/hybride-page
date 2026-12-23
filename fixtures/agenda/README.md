@@ -11,7 +11,7 @@ AGENDA_FIXTURE=fixtures/agenda/luma-ouvert.csv pnpm dev
 | Fichier | Sortie | État attendu sur /club/toulon/rituels/run-chill-du-mercredi |
 |---|---|---|
 | `compte-a-rebours.csv` | mer. 30 déc. 2026, 19h — ouverture dim. 27 déc. 18h | « Ouvre dans … » |
-| `luma-ouvert.csv` | même sortie, ouverture passée, URL Luma | « S'inscrire sur Luma » |
+| `luma-ouvert.csv` | même sortie, ouverture passée, URL Luma | « S'inscrire » |
 | `url-manquante.csv` | même sortie, ouverture passée, pas d'URL | « Inscriptions bientôt disponibles » |
 
 Les dates sont fixes : à décaler quand elles seront passées.

@@ -80,7 +80,8 @@ export function RegistrationCta({
 
   return (
     <Button href={lumaUrl} size="mini" target="_blank" rel="noopener noreferrer">
-      S&rsquo;inscrire sur Luma
+      {/* « S'inscrire » seul (2026-12-23) : le nom de l'outil n'apporte rien au visiteur. */}
+      S&rsquo;inscrire
     </Button>
   );
 }

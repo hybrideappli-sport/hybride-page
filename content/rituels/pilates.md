@@ -5,7 +5,7 @@ order: 5
 activity: pilates
 day: Une fois par mois
 time: Annoncée avec chaque séance
-level: Précisé avec chaque séance
+level: Tous niveaux
 price: 15 €, remontant compris
 meetingPoint: Annoncé avec chaque séance
 mapsUrl:
@@ -25,4 +25,4 @@ Une séance de pilates par mois avec le club. La date, l'heure et le lieu de cha
 
 C'est la seule séance payante du club : 15 €, remontant compris. C'est un tarif très réduit par rapport aux autres cours de pilates.
 
-[À COMPLÉTER : où et comment on paie ?]
+Le paiement se fait uniquement sur HelloAsso.
