@@ -137,7 +137,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         </div>
         <ol className={styles.news}>
           {NEWS.map((item, i) => (
-            <li key={item} className={`surface-cacao ${styles.newsItem}`}>
+            <li key={item} className={styles.newsItem}>
               <span className={styles.newsIndex} aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -155,7 +155,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         </div>
         <ul className={styles.poles}>
           {poles.map((pole) => (
-            <li key={pole.name} className={`surface-cacao ${styles.pole}`}>
+            <li key={pole.name} className={styles.pole}>
               <h3 className={styles.poleName}>{pole.name}</h3>
               {pole.slot ? (
                 <p className={styles.poleSlot}>{pole.slot}</p>

@@ -17,7 +17,7 @@ import styles from "./ActuCard.module.css";
  */
 export function ActuCard({ actu, href }: { actu: Actu; href: string }) {
   return (
-    <Link href={href} className={`surface-cacao ${styles.card}`}>
+    <Link href={href} className={styles.card}>
       {actu.photoSrc ? <PhotoSlot ratio="16/10" radius="none" src={actu.photoSrc} alt="" /> : null}
       <span className={styles.body}>
         <span className={styles.date}>{formatDayLabel(actu.publishedAtIso)}</span>

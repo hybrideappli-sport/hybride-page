@@ -33,8 +33,9 @@
  * - framboise : UN élément par écran (--hy-accent), jamais un remplissage ;
  * - le fond de page est TOUJOURS nuit, section après section (décision du
  *   2026-12-23 : l'alternance de bandes cacao pleine largeur ne plaisait pas).
- *   Le cacao et le violet vivent dans des ENCADRÉS (cartes, panneau du shop),
- *   via .surface-cacao / .surface-violet posées sur l'encadré ;
+ *   Les cartes prennent --hy-card (voile violet). Le cacao est RARE (retour
+ *   du même jour : « beaucoup moins ») — aujourd'hui le seul bandeau des
+ *   partenaires. L'aplat violet : le panneau du shop ;
  * - le relief est partout en filigrane, ≤ 25 % d'opacité (components/ui/Relief).
  * ========================================================================== */
 
@@ -127,6 +128,11 @@
   --hy-line: color-mix(in srgb, var(--hy-text-1) 18%, transparent);
   --hy-line-2: color-mix(in srgb, var(--hy-text-1) 34%, transparent);
   --hy-btn-bg-hover: color-mix(in srgb, var(--hy-btn-bg) 86%, var(--hy-text-1));
+
+  /* Carte par défaut (2026-12-23) : un voile de violet sur le fond, liseré
+     violet. Le cacao est devenu l'exception, pas la règle des cartes. */
+  --hy-card: color-mix(in srgb, var(--hy-violet) 7%, transparent);
+  --hy-card-border: color-mix(in srgb, var(--hy-violet) 22%, transparent);
 
   /* Pastilles d'activité : depuis la refonte, toutes identiques — l'activité
      est écrite en toutes lettres, la couleur ne porte plus d'information. */

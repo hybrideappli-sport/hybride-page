@@ -155,7 +155,9 @@
   flex-direction: column;
   gap: var(--hy-space-2);
   padding: var(--hy-space-4);
+  border: 1px solid var(--hy-card-border);
   border-radius: var(--hy-radius-card);
+  background: var(--hy-card);
 }
 
 .newsIndex {
@@ -195,10 +197,12 @@
   list-style: none;
 }
 
-/* Encadré cacao (surface-cacao posée dans le TSX). */
+/* Carte à voile violet. */
 .pole {
   padding: var(--hy-space-4);
+  border: 1px solid var(--hy-card-border);
   border-radius: var(--hy-radius-card);
+  background: var(--hy-card);
 }
 
 /* 24px : le plancher de la police de titre. */
