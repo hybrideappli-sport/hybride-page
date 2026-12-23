@@ -11,8 +11,8 @@ registration: Le dimanche à 18h, pour la semaine suivante
 meetingPoint: Piste du stade Léo Lagrange, Toulon
 mapsUrl: https://www.google.com/maps?q=43.1277111,5.9738709
 coach: Un coach du club, deux ans d'expérience en athlétisme avant de monter Hybride.
-photo: stade-duo-face.jpg
-photoAlt: Deux membres du club sur la piste du stade, tee-shirt noir floqué Hybride Club Toulon et tee-shirt bleu au logo H
+photo: piste-general.jpg
+photoAlt: Trois membres du club courant sur la piste du stade, de nuit, sous les projecteurs
 meetingPhoto:
 meetingPhotoAlt:
 after:
