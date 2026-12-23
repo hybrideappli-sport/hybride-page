@@ -7,7 +7,7 @@ import { ClubNav } from "@/components/club/ClubNav";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { activityLabel, Tag } from "@/components/ui/Tag";
 import { CLUB } from "@/lib/config";
-import { getAllRituals } from "@/lib/rituals/content";
+import { getListedRituals } from "@/lib/rituals/content";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -33,7 +33,8 @@ export default async function RitualsIndexPage({ params }: { params: Promise<{ s
   const { slug } = await params;
   if (slug !== CLUB.slug) notFound();
 
-  const rituals = getAllRituals();
+  // `listed: non` exclues (soirées) : leur page répond toujours, hors liste.
+  const rituals = getListedRituals();
 
   return (
     <div className={styles.wrap}>
@@ -72,6 +73,8 @@ export default async function RitualsIndexPage({ params }: { params: Promise<{ s
                 <span className={styles.body}>
                   <Tag variant={f.activity}>{activityLabel[f.activity]}</Tag>
                   <span className={styles.cardTitle}>{f.title}</span>
+                  {/* Dès la carte, en toutes lettres : on ne doit pas le découvrir en cliquant. */}
+                  {f.audience ? <span className={styles.audience}>{f.audience}</span> : null}
                   <span className={styles.when}>{when}</span>
                   {f.capacity ? <span className={styles.meta}>{f.capacity}</span> : null}
                   <span className={styles.more} aria-hidden="true">

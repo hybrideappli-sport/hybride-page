@@ -80,7 +80,7 @@ Une fiche `type` n'apparaît pas sur l'accueil (« Ce qui revient chaque semaine
 
 `order:` donne la place dans la liste de la page « Les sorties » (1 en premier).
 
-Champs facultatifs — un champ vide n'affiche rien, jamais un « à venir » :
+Champs facultatifs — un champ vide n'affiche rien, jamais un « à venir ». Un champ ou un paragraphe qui commence par `[À COMPLÉTER` ne s'affiche pas non plus : il apparaîtra une fois rempli. Une ligne qui commence par `#` dans l'en-tête est un commentaire.
 
 | Champ | Exemple | Ce que ça affiche |
 |---|---|---|
@@ -93,6 +93,9 @@ Champs facultatifs — un champ vide n'affiche rien, jamais un « à venir » :
 | `elevation:` | `40 m de D+` | idem |
 | `after:` | `Bar ou plage au Mourillon` | « L'after » |
 | `afterSystematic:` | `oui` ou `non` | « À chaque sortie. » / « Pas à chaque sortie. » |
+| `listed:` | `non` | Sort la fiche des listes (/rituels, accueil) ; sa page répond toujours |
+| `audience:` | `Réservé aux femmes` | « Public », affiché dès la carte de la liste |
+| `matchTitle:` | `pink rox | danse fit` | Rattache la fiche aux sorties du planning dont le titre contient l'un de ces mots (au lieu du jour de la semaine) |
 | `usualPlaces:` | `Le Faron | Le mont Coudon` | Fiches « type » : lieux habituels, séparés par `|` |
 | `usualDistances:` | `Autour de 10 km | 400 m de D+` | Fiches « type » : distances courantes |
 | `gear:` | `Chaussures de trail | De l'eau` | Fiches « type » : matériel |

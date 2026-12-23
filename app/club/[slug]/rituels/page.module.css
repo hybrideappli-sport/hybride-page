@@ -116,3 +116,16 @@
   font-weight: 700;
   color: var(--hy-violet);
 }
+
+/* Public réservé (« Réservé aux femmes ») : une mention à part, en texte, juste
+   sous le titre — jamais une couleur seule. */
+.audience {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 3px 10px;
+  border: 1px solid var(--hy-line-2);
+  border-radius: var(--hy-radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--hy-text-1);
+}

@@ -82,8 +82,10 @@ export function RitualBody({
     facts.push({ label: "Jour", value: frontmatter.day });
     facts.push({ label: "Horaire", value: frontmatter.time });
   }
+  // Public réservé (« Réservé aux femmes ») : en tête des informations.
+  if (frontmatter.audience) facts.push({ label: "Public", value: frontmatter.audience });
   if (frontmatter.paces) facts.push({ label: "Allures", value: frontmatter.paces });
-  else facts.push({ label: isType ? "Le rythme" : "Niveau", value: frontmatter.level });
+  else if (frontmatter.level !== frontmatter.audience) facts.push({ label: isType ? "Le rythme" : "Niveau", value: frontmatter.level });
   if (frontmatter.capacity) facts.push({ label: "Jauge", value: frontmatter.capacity });
   if (!isType) facts.push({ label: "Rendez-vous", value: place });
   if (frontmatter.registration) facts.push({ label: "Inscriptions", value: frontmatter.registration });

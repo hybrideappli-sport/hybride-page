@@ -41,6 +41,22 @@ export interface RitualFrontmatter {
   kind: RitualKind;
   /** Rang dans la liste /rituels (1 en premier). Sans rang : en fin de liste. */
   order: number;
+  /**
+   * `listed: non` (2026-12-23) : la fiche sort des LISTES — /rituels et
+   * l'accueil — mais sa page /rituels/… répond toujours (liens partagés), et
+   * elle reste la fiche de ses sorties datées. Pour les soirées Hybride.
+   */
+  listed: boolean;
+  /** Public, affiché dès la carte de la liste, ex. « Réservé aux femmes ». */
+  audience: string | null;
+  /**
+   * Rattachement aux sorties datées PAR LEUR TITRE, ex. « pink rox | danse
+   * fit | ac events » : une sortie du tableur dont le titre contient l'un de
+   * ces mots est une occurrence de la fiche. Remplace le rattachement par jour
+   * de la semaine — indispensable quand l'activité est partagée avec d'autres
+   * sorties (« événement communautaire » : volley, Roq Festival…).
+   */
+  matchTitle: string[];
   title: string;
   activity: Activity;
   day: string;
@@ -104,6 +120,29 @@ export interface RitualContent {
 
 const REQUIRED_FIELDS = ["title", "activity", "day", "time", "level", "meetingPoint"] as const;
 
+/**
+ * Passages « [À COMPLÉTER …] » / « [À CHOISIR …] » : jamais affichés. Dans
+ * l'en-tête, la valeur compte comme vide ; dans le texte, le paragraphe est
+ * retiré, et une section qui n'a plus rien disparaît avec son titre. Le texte
+ * apparaît de lui-même dès qu'il est écrit.
+ */
+export const PLACEHOLDER = /^\[À (COMPLÉTER|CHOISIR)/i;
+
+/** Retire les paragraphes « à compléter », puis les titres de section restés vides. */
+export function dropPlaceholders(blocks: RitualBlock[]): { blocks: RitualBlock[]; pending: string[] } {
+  const pending: string[] = [];
+  const kept = blocks.filter((block) => {
+    if (block.type !== "paragraph") return true;
+    const text = block.parts.map((p) => (typeof p === "string" ? p : p.text)).join("").trim();
+    if (PLACEHOLDER.test(text)) {
+      pending.push(text);
+      return false;
+    }
+    return true;
+  });
+  return { blocks: kept.filter((b, i) => b.type !== "heading" || (kept[i + 1] !== undefined && kept[i + 1].type !== "heading")), pending };
+}
+
 /** « a | b | c » → ["a", "b", "c"], vide → []. */
 const list = (raw: string | undefined) =>
   (raw ?? "")
@@ -126,6 +165,8 @@ function parseFrontmatter(raw: string): { data: Record<string, string>; body: st
   const data: Record<string, string> = {};
   for (const line of frontmatterBlock.split(/\r?\n/)) {
     if (!line.trim()) continue;
+    // « # … » : commentaire, pour expliquer un réglage dans le fichier même.
+    if (line.trim().startsWith("#")) continue;
     const separatorIndex = line.indexOf(":");
     if (separatorIndex === -1) continue;
     const key = line.slice(0, separatorIndex).trim();
@@ -163,6 +204,8 @@ export function parseBody(body: string): RitualBlock[] {
       blocks.push({ type: "heading", text: line.slice(3).trim() });
       continue;
     }
+    // « # Titre » : le titre vient de l'en-tête (ou de la page), pas du texte.
+    if (line.startsWith("# ")) continue;
     const imageMatch = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(line);
     if (imageMatch) {
       blocks.push({ type: "image", alt: imageMatch[1], src: imageMatch[2] });
@@ -175,7 +218,9 @@ export function parseBody(body: string): RitualBlock[] {
 
 function loadRitual(slug: string): RitualContent {
   const raw = readFileSync(path.join(CONTENT_DIR, `${slug}.md`), "utf-8");
-  const { data, body } = parseFrontmatter(raw);
+  const { data: rawData, body } = parseFrontmatter(raw);
+  // Valeurs « [À COMPLÉTER] » de l'en-tête : vides.
+  const data = Object.fromEntries(Object.entries(rawData).map(([k, v]) => [k, PLACEHOLDER.test(v) ? "" : v]));
   const missing = REQUIRED_FIELDS.filter((field) => !data[field]);
   if (missing.length > 0) {
     throw new Error(`content/rituels/${slug}.md : champ(s) obligatoire(s) manquant(s) dans l'en-tête : ${missing.join(", ")}.`);
@@ -189,6 +234,9 @@ function loadRitual(slug: string): RitualContent {
     slug,
     kind,
     order: Number.isFinite(order) ? order : 999,
+    listed: yesNo(data.listed) !== false,
+    audience: data.audience || null,
+    matchTitle: list(data.matchTitle).map((t) => t.toLowerCase()),
     title: data.title,
     activity: data.activity as Activity,
     day: data.day,
@@ -215,7 +263,9 @@ function loadRitual(slug: string): RitualContent {
     usualDistances: list(data.usualDistances),
     gear: list(data.gear),
   };
-  return { frontmatter, blocks: parseBody(body) };
+  const { blocks, pending } = dropPlaceholders(parseBody(body));
+  if (pending.length > 0) console.warn(`[contenu] content/rituels/${slug}.md : ${pending.length} passage(s) à compléter, non affichés.`);
+  return { frontmatter, blocks };
 }
 
 /** Toutes les fiches, dans l'ordre de la liste /rituels (champ `order`). */
@@ -226,13 +276,25 @@ export function getAllRituals(): RitualContent[] {
     .sort((a, b) => a.frontmatter.order - b.frontmatter.order || a.frontmatter.slug.localeCompare(b.frontmatter.slug));
 }
 
+/** Les fiches de /rituels : toutes, sauf celles marquées `listed: non`. */
+export function getListedRituals(): RitualContent[] {
+  return getAllRituals().filter((r) => r.frontmatter.listed);
+}
+
+/** Les fiches qui peuvent être la fiche d'une sortie datée : les rendez-vous. */
+function getRendezVousRituals(): RitualContent[] {
+  return getAllRituals().filter((r) => r.frontmatter.kind === "rendez-vous");
+}
+
 /**
- * Les seuls rendez-vous à jour fixe — ce que l'accueil appelle « Ce qui revient
- * chaque semaine ». Les fiches « type » (trail, vélo) n'y entrent pas : elles
- * n'ont pas de jour à afficher.
+ * « Ce qui revient chaque semaine » (accueil, planning en attente, 404 d'une
+ * sortie) : les rendez-vous listés dont le jour est un JOUR DE LA SEMAINE.
+ * Hors de cette liste : les fiches « type » (trail, vélo), celles marquées
+ * `listed: non` (soirées), et les rendez-vous mensuels (« Une fois par mois » :
+ * AC Events).
  */
 export function getWeeklyRituals(): RitualContent[] {
-  return getAllRituals().filter((r) => r.frontmatter.kind === "rendez-vous");
+  return getRendezVousRituals().filter((r) => r.frontmatter.listed && WEEKDAYS.some((d) => r.frontmatter.day.toLowerCase().includes(d)));
 }
 
 export function getRitualBySlug(slug: string): RitualContent | null {
@@ -270,7 +332,7 @@ const WEEKDAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi",
  * week-end du mois », pour les soirées), l'activité suffit à trancher, ce rituel
  * n'ayant de toute façon pas de jour fixe.
  */
-export function findRitualForEvent(event: { activity: Activity; startsAtIso: string }): RitualContent | null {
+export function findRitualForEvent(event: { activity: Activity; startsAtIso: string; title?: string | null }): RitualContent | null {
   // Jour calculé en heure de Paris : une sortie à 23h ne doit pas basculer sur le
   // jour suivant, ce qui la ferait rater « son » rituel.
   const parisWeekday = new Intl.DateTimeFormat("fr-FR", { weekday: "long", timeZone: "Europe/Paris" })
@@ -278,9 +340,16 @@ export function findRitualForEvent(event: { activity: Activity; startsAtIso: str
     .toLowerCase();
 
   // Fiches « type » exclues : elles remplaceraient les infos du tableur de
-  // chaque sortie trail ou vélo par une description générale.
-  for (const ritual of getWeeklyRituals()) {
+  // chaque sortie trail ou vélo par une description générale. Les fiches
+  // non listées (soirées) restent la fiche de leurs sorties.
+  const title = (event.title ?? "").toLowerCase();
+  for (const ritual of getRendezVousRituals()) {
     if (ritual.frontmatter.activity !== event.activity) continue;
+    // Rattachement par le titre quand la fiche le demande (AC Events).
+    if (ritual.frontmatter.matchTitle.length > 0) {
+      if (ritual.frontmatter.matchTitle.some((t) => title.includes(t))) return ritual;
+      continue;
+    }
     const ritualDay = ritual.frontmatter.day.toLowerCase();
     const namedDay = WEEKDAYS.find((d) => ritualDay.includes(d));
     if (!namedDay || namedDay === parisWeekday) return ritual;
