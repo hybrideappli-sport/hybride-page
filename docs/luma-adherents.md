@@ -14,9 +14,13 @@ Luma → l'événement → **Registration** (Inscription) → **Registration Que
 | Réglage | Valeur |
 |---|---|
 | Type | Texte court (ou « Email » si Luma le propose) |
-| Libellé | `Adresse mail de ton adhésion HelloAsso` |
-| Aide (facultative) | `L'adhésion au club est obligatoire : 1 €, ça t'assure à l'année. Si tu n'as pas encore adhéré : hybride-club.fr/club/toulon/adherer` |
+| Libellé | `Adresse mail de ton adhésion HelloAsso (ou « première séance »)` |
+| Aide (facultative) | `Ta première séance est possible sans adhésion, mais l'assurance du club ne te couvre pas. Ensuite, l'adhésion est obligatoire : 1 €, ça t'assure à l'année. hybride-club.fr/club/toulon/adherer` |
 | Obligatoire | Oui |
+
+**Depuis le 2026-12-23**, la première séance se fait sans adhésion, mais sans
+la couverture de l'assurance du club. D'où « ou première séance » dans le
+libellé : un nouveau venu n'a pas d'adresse d'adhésion à donner.
 
 **Pourquoi l'adresse et pas une case « je suis adhérent ».** Une case se coche
 sans y penser. L'adresse oblige à se souvenir de l'adhésion, et surtout elle
@@ -44,8 +48,11 @@ cet événement pour les suivants — les questions suivent.
    - **adhérent (adresse mail)** — rien à faire ;
    - **à vérifier — même nom, adresse différente** — souvent une adhésion
      payée par quelqu'un d'autre (un parent) : vérifier à l'œil ;
-   - **NON TROUVÉ parmi les adhérents** — écrire à la personne avant la
-     sortie, avec le lien d'adhésion.
+   - **NON TROUVÉ parmi les adhérents** — regarder sa réponse à la question :
+     - « première séance » : c'est permis, mais lui écrire avant la sortie
+       pour qu'il sache que l'assurance du club ne le couvre pas ;
+     - sinon (deuxième sortie ou plus) : l'adhésion est obligatoire, lui
+       écrire avant la sortie avec le lien d'adhésion.
 
    Un fichier détaillé est aussi écrit dans `prive/rapprochement-<date>.csv`.
 

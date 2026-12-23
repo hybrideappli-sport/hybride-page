@@ -71,8 +71,9 @@ export default async function ClubAboutPage({ params }: { params: Promise<{ slug
         </p>
         <p>Ce qu&rsquo;on cherche ici, c&rsquo;est simple : bien s&rsquo;entourer.</p>
         <p>
-          La première fois, tu viens en découverte : rien à payer, rien à signer. Ensuite, l&rsquo;adhésion devient obligatoire — 1 €
-          pour l&rsquo;année, le temps d&rsquo;être couvert par l&rsquo;assurance du club. Les sorties, elles, restent gratuites.{" "}
+          La première fois, tu viens en découverte : rien à payer, rien à signer. Mais sans adhésion, l&rsquo;assurance du club ne te
+          couvre pas. Ensuite, l&rsquo;adhésion devient obligatoire : 1 €, ça t&rsquo;assure à l&rsquo;année. Les sorties, elles, restent
+          gratuites.{" "}
           <Link href={`/club/${CLUB.slug}/adherer`}>Comment adhérer</Link>.
         </p>
       </div>

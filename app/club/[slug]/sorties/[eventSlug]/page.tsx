@@ -27,11 +27,11 @@ const REAL_CTA_ID = "inscription-sortie";
  *
  * DEUX FORMES, selon qu'un rituel se trouve derrière la sortie (2026-09-11) :
  *
- * - Sortie rattachée à un rituel (piste du lundi, run chill du mercredi, soirées).
+ * - Sortie rattachée à un rituel (piste du lundi, social run du mercredi, soirées).
  *   L'en-tête ne porte que ce qui appartient à l'occurrence — sa date et son
  *   heure — et tout le reste de la page EST le rituel : texte complet, photos,
  *   niveau, point de rendez-vous. Pas un lien vers le rituel, son contenu.
- *   Quelqu'un qui ouvre « Run chill Mourillon du 16 septembre » comprend tout
+ *   Quelqu'un qui ouvre « Social run Mourillon du 16 septembre » comprend tout
  *   sans naviguer ailleurs. Le texte n'est pas dupliqué pour autant : les deux
  *   pages rendent le même composant RitualBody, sur le même fichier Markdown.
  *

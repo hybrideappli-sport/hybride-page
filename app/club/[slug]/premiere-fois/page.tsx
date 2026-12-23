@@ -14,7 +14,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Première fois ? — Hybride Club Toulon",
-  description: "Venir à une première sortie du club : l'adhésion à 1 € qui t'assure, l'inscription sur Luma, le niveau, le point de rendez-vous, l'after.",
+  description: "Ta première sortie au club : sans adhésion mais sans assurance, puis 1 € pour l'année. L'inscription sur Luma, le niveau, le rendez-vous, l'after.",
   path: "/club/toulon/premiere-fois",
 });
 

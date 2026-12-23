@@ -117,7 +117,7 @@ export const SPECIAL_EVENTS: SpecialEvent[] = [
     },
     cardNote: "50 places",
     /* Client, 2026-11-29 : la liste des avantages ci-dessous. Les trois
-       groupes d'allure (ceux du Run chill du mercredi) sont dans le déroulé. */
+       groupes d'allure (ceux du Social run du mercredi) sont dans le déroulé. */
     perks: [
       { figure: "Offerts", text: "Pizza et apéro à l’arrivée" },
       { figure: "−20 %", text: "Sur toute la boutique Terre de Running, ce soir-là" },

@@ -12,6 +12,8 @@
  * (l'adresse de l'inscription Luma ET celle donnée en réponse à la question
  * « adresse de ton adhésion HelloAsso », si elle est posée), puis par nom en
  * secours, et liste les inscrits qu'il ne retrouve pas parmi les adhérents.
+ * Ceux qui ont répondu « première séance » sont listés à part : c'est permis,
+ * mais l'assurance du club ne les couvre pas — il faut les prévenir.
  *
  * DONNÉES PERSONNELLES — règles :
  *  - Les fichiers d'entrée et le résultat contiennent des noms et des
@@ -142,7 +144,10 @@ function people(table, { questionEmail = false } = {}) {
   return table.data.map((r) => {
     const name = iFull >= 0 && r[iFull] ? r[iFull] : [r[iFirst] ?? "", r[iLast] ?? ""].join(" ").trim();
     const emails = [...new Set([...mailCols, ...answerCols].map((i) => email(r[i])).filter(Boolean))];
-    return { name, emails, key: norm(name) };
+    // « première séance » : réponse permise à la question Luma depuis le
+    // 2026-12-23 (séance découverte sans adhésion, mais sans assurance).
+    const firstTime = answerCols.some((i) => /premiere|1re|1ere/.test(norm(r[i])));
+    return { name, emails, key: norm(name), firstTime };
   });
 }
 
@@ -168,14 +173,18 @@ const names = new Set(adherents.map((a) => a.key).filter(Boolean));
 const lignes = inscrits.map((p) => {
   if (p.emails.some((e) => emails.has(e))) return { ...p, statut: "adhérent (adresse mail)" };
   if (p.key && names.has(p.key)) return { ...p, statut: "à vérifier — même nom, adresse différente" };
+  if (p.firstTime) return { ...p, statut: "première séance — permise, mais NON COUVERTE par l'assurance : le prévenir" };
   return { ...p, statut: "NON TROUVÉ parmi les adhérents" };
 });
 
 const nonTrouves = lignes.filter((l) => l.statut.startsWith("NON"));
 const aVerifier = lignes.filter((l) => l.statut.startsWith("à vérifier"));
+const premieres = lignes.filter((l) => l.statut.startsWith("première"));
 console.log(`${inscrits.length} inscrits · ${adherents.length} adhérents`);
-console.log(`${lignes.length - nonTrouves.length - aVerifier.length} adhérents reconnus · ${aVerifier.length} à vérifier · ${nonTrouves.length} non trouvés`);
-for (const l of [...nonTrouves, ...aVerifier]) console.log(`  - ${l.name || "(sans nom)"} <${l.emails.join(", ") || "sans adresse"}> : ${l.statut}`);
+console.log(
+  `${lignes.length - nonTrouves.length - aVerifier.length - premieres.length} adhérents reconnus · ${premieres.length} première séance · ${aVerifier.length} à vérifier · ${nonTrouves.length} non trouvés`,
+);
+for (const l of [...nonTrouves, ...premieres, ...aVerifier]) console.log(`  - ${l.name || "(sans nom)"} <${l.emails.join(", ") || "sans adresse"}> : ${l.statut}`);
 
 const dir = path.join(process.cwd(), "prive");
 mkdirSync(dir, { recursive: true });

@@ -1,6 +1,6 @@
 # Éditer les pages rituels — guide sans code
 
-Ce dossier contient le texte des pages de rituels (« La piste du lundi », « Le Run chill du mercredi », « Les soirées Hybride ») (`/club/toulon/rituels/...`). Tu peux modifier ces fichiers directement sur github.com, dans le navigateur — pas besoin d'installer quoi que ce soit.
+Ce dossier contient le texte des pages de rituels (« La piste du lundi », « Le Social run du mercredi », « Les soirées Hybride ») (`/club/toulon/rituels/...`). Tu peux modifier ces fichiers directement sur github.com, dans le navigateur — pas besoin d'installer quoi que ce soit.
 
 ## Modifier un texte
 
@@ -73,7 +73,7 @@ Remplis-le quand cette phrase automatique sonne faux — typiquement quand plusi
 
 Deux sortes de fiches, choisies par le champ `kind:` :
 
-- `kind: rendez-vous` — une sortie à jour et heure fixes (le run chill du mercredi, la piste du lundi, les soirées).
+- `kind: rendez-vous` — une sortie à jour et heure fixes (le social run du mercredi, la piste du lundi, les soirées).
 - `kind: type` — une sortie sans horaire fixe (le trail, le vélo). La fiche décrit la sortie en général, et renvoie au planning pour les dates.
 
 Une fiche `type` n'apparaît pas sur l'accueil (« Ce qui revient chaque semaine ») et ne remplace jamais la page d'une sortie datée. **Si le trail ou le vélo trouve un créneau fixe** : passe son fichier en `kind: rendez-vous`, remplis `day:` avec le nom du jour (« Samedi ») et `time:`. Il apparaîtra alors sur l'accueil, et chaque sortie de ce jour-là affichera sa fiche au lieu des infos du tableur — relis la fiche pour qu'elle dise tout.

@@ -1,36 +1,36 @@
-# Ce qui se passe, dans l'ordre
+# Ta première sortie avec nous
 
-Tu as repéré une sortie et tu veux venir. Voilà le déroulé, de l'inscription au moment où tu rentres chez toi.
+Une sortie te tente ? Voilà comment ça se passe, de l'inscription jusqu'à l'after.
 
-## D'abord l'adhésion, ensuite l'inscription
+## Pour ta première séance, pas besoin d'adhérer
 
-L'adhésion est obligatoire dès la première sortie : 1 € pour toute l'année.
+Tu viens une première fois pour voir si ça te plaît, sans rien payer.
 
-Ce n'est pas un prix. Ce que l'adhésion ouvre, c'est le statut de membre et l'assurance du club qui va avec — et cette assurance ne couvre que les adhérents. C'est pour ça qu'elle vient avant la première sortie, et pas après.
+Attention quand même : tant que tu n'es pas adhérent, l'assurance du club ne te couvre pas. S'il t'arrive un pépin pendant cette première sortie, tu n'es pas assuré par le club.
 
-Les sorties, elles, restent gratuites, autant que tu veux.
+Si tu reviens, l'adhésion devient obligatoire. C'est 1 € pour toute l'année, et ça t'assure à chaque sortie. Les sorties, elles, restent gratuites.
 
-Un détail au moment de payer : HelloAsso propose d'ajouter une contribution pour son propre fonctionnement, déjà pré-remplie. Elle est libre — clique sur « Modifier » et ramène le curseur à zéro si tu ne veux payer que l'euro. Le club reçoit 1 € dans les deux cas.
+Sur HelloAsso, une contribution pour la plateforme est ajoutée d'office. Tu n'es pas obligé de la payer : clique sur « Modifier » et mets-la à zéro. Le club reçoit 1 € dans tous les cas.
 
 [Adhérer · 1 €](/club/toulon/adherer)
 
-## Ensuite, tu t'inscris à une sortie
+## Tu t'inscris sur Luma
 
-Toutes les sorties passent par Luma, et les places sont comptées : 30 personnes au run chill du mercredi, 15 à la piste du lundi.
+On s'inscrit à chaque sortie sur Luma. Les places sont limitées : 30 au social run du mercredi, 15 à la piste du lundi.
 
-Les inscriptions de la semaine ouvrent le dimanche à 18h. Les soirées et les événements avec un partenaire ouvrent plus tôt, dès l'annonce.
+Les inscriptions de la semaine ouvrent le dimanche à 18h. Pour les soirées et les sorties avec un partenaire, elles ouvrent dès qu'on les annonce.
 
 [Voir les prochaines sorties](/club/toulon/planning)
 
 ## Le niveau
 
-Au run chill du mercredi, le groupe part en trois allures : 5'45, 6'20 et 6'50 au kilomètre. Tu choisis la tienne au départ, et tu peux en changer d'une semaine à l'autre.
+Au social run du mercredi, il y a trois groupes : 5'45, 6'20 et 6'50 au kilomètre. Tu choisis le tien au départ, et tu peux changer d'une semaine à l'autre.
 
 [À COMPLÉTER : est-ce qu'on attend les derniers ?]
 
 ## Où on se retrouve
 
-Chaque sortie a sa fiche, avec le point de rendez-vous exact, sa photo et le lien vers la carte.
+Chaque sortie a sa fiche, avec le point de rendez-vous et le lien vers la carte.
 
 [Les sorties du club](/club/toulon/rituels)
 
@@ -38,16 +38,16 @@ Chaque sortie a sa fiche, avec le point de rendez-vous exact, sa photo et le lie
 
 [À COMPLÉTER]
 
-## Après
+## Après la sortie
 
-Le mercredi, la sortie se termine par un after. Tu n'es pas obligé d'y aller, et tu peux y aller sans avoir couru.
+Le mercredi, on finit par un after. Tu n'es pas obligé de rester, et tu peux nous rejoindre même si tu n'as pas couru.
 
 [À COMPLÉTER : où, et est-ce systématique ?]
 
-## Tu as moins de 18 ans
+## Si tu as moins de 18 ans
 
-Il faut une autorisation parentale, sur papier, remise avant la première sortie. Écris à contact@hybride-club.fr, on te l'envoie.
+Il nous faut une autorisation parentale sur papier avant ta première sortie. Écris-nous à contact@hybride-club.fr et on te l'envoie.
 
-## Une question qui n'est pas là
+## Une autre question ?
 
-contact@hybride-club.fr
+Écris-nous à contact@hybride-club.fr, on te répond.

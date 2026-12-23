@@ -1,5 +1,5 @@
 ---
-title: Le Run chill du mercredi
+title: Le Social run du mercredi
 kind: rendez-vous
 order: 1
 activity: social-run

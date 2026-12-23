@@ -13,7 +13,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Les sorties du club — Hybride Club Toulon",
-  description: "Les sorties récurrentes du club à Toulon : le run chill du mercredi, la piste du lundi, le trail, le vélo et les soirées. Horaires, lieux, inscriptions.",
+  description: "Les sorties récurrentes du club à Toulon : le social run du mercredi, la piste du lundi, le trail, le vélo et les soirées. Horaires, lieux, inscriptions.",
   path: "/club/toulon/rituels",
 });
 

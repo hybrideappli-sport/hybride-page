@@ -12,7 +12,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Adhérer au club — 1 € pour l'année — Hybride Club Toulon",
-  description: "La première séance est une découverte : rien à payer, rien à signer. Si tu reviens, l'adhésion devient obligatoire — 1 € pour toute l'année, sur HelloAsso.",
+  description: "La première séance est une découverte, sans adhésion, mais sans l'assurance du club. Si tu reviens, l'adhésion devient obligatoire : 1 €, ça t'assure à l'année, sur HelloAsso.",
   path: "/club/toulon/adherer",
 });
 
@@ -49,8 +49,9 @@ export default async function ClubMembershipPage({ params }: { params: Promise<{
         <p className={styles.eyebrow}>Adhérer</p>
         <h1 className={styles.title}>Une séance pour voir, puis 1 € pour l&rsquo;année</h1>
         <p className={styles.lead}>
-          La première fois, tu viens en découverte : rien à payer, rien à signer. Si tu reviens, l&rsquo;adhésion devient obligatoire —
-          1 € pour toute l&rsquo;année.
+          La première fois, tu viens en découverte : rien à payer, rien à signer. Mais tant que tu n&rsquo;es pas adhérent,
+          l&rsquo;assurance du club ne te couvre pas. Si tu reviens, l&rsquo;adhésion devient obligatoire : 1 €, ça t&rsquo;assure à
+          l&rsquo;année.
         </p>
       </div>
 

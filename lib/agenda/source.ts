@@ -92,6 +92,8 @@ export const LOCATION_PENDING = "Lieu bientôt annoncé";
 const ACTIVITY_BY_SHEET_VALUE: Record<string, Activity> = {
   piste: "piste",
   "social run": "social-run",
+  // Ancien nom du social run (« Run chill », renommé le 2026-12-23) : toujours
+  // accepté s'il est encore saisi dans le tableur.
   "run chill": "social-run",
   trail: "trail",
   velo: "velo",
@@ -289,7 +291,7 @@ function finalizeEvents(sourced: SourcedEvent[]): AgendaEvent[] {
   // Deux sorties du même jour au même titre donneraient la même adresse et la
   // seconde serait inatteignable. Suffixe « -2 », « -3 » dans l'ordre du tableur.
   // Cas rare et volontairement traité sans horaire dans l'adresse : l'heure d'une
-  // sortie bouge (le run chill est passé de 19h à 19h30 en cours de mois), le
+  // sortie bouge (le social run est passé de 19h à 19h30 en cours de mois), le
   // lien partagé, lui, ne doit pas bouger. Signalé aussi : les deux sont gardées,
   // mais la seconde n'est pas à l'adresse qu'on attendrait.
   const firstBySlug = new Map<string, SourcedEvent>();

@@ -42,7 +42,7 @@ const HOME_UPCOMING_MAX = 3;
 
 export const metadata = clubMetadata({
   title: "Hybride Club Toulon — club de running et multisport",
-  description: "Club de sport à Toulon : piste le lundi, run chill le mercredi, trail, vélo, nage en eau libre. Toutes les allures. Première séance découverte, puis 1 € pour l'année.",
+  description: "Club de sport à Toulon : piste le lundi, social run le mercredi, trail, vélo, nage en eau libre. Toutes les allures. Première séance découverte, puis 1 € pour l'année.",
   path: "/club/toulon",
 });
 
@@ -312,7 +312,8 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
           </h2>
           <p className={styles.lead}>
             La première séance est une découverte : tu viens, tu suis le groupe à ton rythme, et tu restes boire un coup si tu veux.
-            Ensuite, l&rsquo;adhésion est de 1 € pour l&rsquo;année.
+            Sans adhésion, tu n&rsquo;es pas couvert par l&rsquo;assurance du club. Ensuite, l&rsquo;adhésion est obligatoire : 1 €, ça
+            t&rsquo;assure à l&rsquo;année.
           </p>
           <p className={styles.joinSupport}>
             L&rsquo;euro suffit. Si tu veux soutenir le club au-delà, tu peux ajouter un don libre au moment de l&rsquo;adhésion.

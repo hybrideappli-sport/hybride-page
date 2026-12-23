@@ -1,5 +1,12 @@
 # Lot 4 — séance découverte : deux formulations prêtes
 
+> **DÉCIDÉ LE 2026-12-23** (réponse de l'assureur) : la première séance se fait
+> **sans adhésion, mais sans la couverture de l'assurance du club**. Ni la
+> variante A ni la B ci-dessous telles quelles : la promesse de découverte reste,
+> et l'absence de couverture est dite partout (accueil, /le-club, /adherer,
+> « Première fois ? », bloc avant chaque bouton Luma). Ce document reste pour
+> l'historique.
+
 > Préparé le 2026-12-23. **Rien n'est appliqué** : l'assureur du club est
 > interrogé cette semaine, et l'accueil, /le-club et /adherer ne changent pas
 > avant sa réponse. Le jour venu, appliquer UNE des deux variantes aux quatre

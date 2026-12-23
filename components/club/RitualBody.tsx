@@ -25,7 +25,7 @@ const ACTIVITY_CLASS: Record<Activity, string> = {
  *
  * Extrait de la page rituel le 2026-09-11, parce que la page d'une SORTIE
  * rattachée à un rituel affiche désormais ce contenu en entier plutôt qu'un lien
- * vers lui — quelqu'un qui ouvre « Run chill Mourillon du 16 septembre » doit
+ * vers lui — quelqu'un qui ouvre « Social run Mourillon du 16 septembre » doit
  * tout comprendre sans naviguer ailleurs. Le texte n'existe donc qu'à un seul
  * endroit dans le code, comme il n'existe qu'à un seul endroit dans le contenu
  * (content/rituels/*.md).

@@ -25,7 +25,7 @@ const CONTENT_DIR = path.join(process.cwd(), "content", "rituels");
 
 /**
  * Deux sortes de fiches (2026-12-23) :
- * - « rendez-vous » : jour et heure fixes (run chill du mercredi, piste du
+ * - « rendez-vous » : jour et heure fixes (social run du mercredi, piste du
  *   lundi, soirées). Une sortie datée du tableur qui tombe ce jour-là, dans la
  *   même activité, affiche cette fiche (findRitualForEvent).
  * - « type » : pas d'horaire fixe (trail, vélo). La fiche dit ce qu'est la
