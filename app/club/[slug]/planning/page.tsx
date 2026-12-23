@@ -28,30 +28,17 @@ export const metadata = clubMetadata({
   path: "/club/toulon/planning",
 });
 
-/** Propositions temporaires de cacao — voir plus bas. */
-const CACAO_VARIANTS = ["inscriptions", "weekend", "entete", "grille"];
-
 export default async function PlanningPage({
   params,
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ month?: string; cacao?: string }>;
+  searchParams: Promise<{ month?: string }>;
 }) {
   const { slug } = await params;
   if (slug !== CLUB.slug) notFound();
 
-  const { month, cacao } = await searchParams;
-
-  /*
-   * PROPOSITIONS TEMPORAIRES (2026-12-23) — où mettre du cacao dans le
-   * planning, sans toucher aux cartes de sport (elles auront chacune leur
-   * couleur). À comparer avec `?cacao=inscriptions|weekend|entete|grille`, puis
-   * à retirer une fois le choix fait : garder la variante retenue en dur dans
-   * les CSS, supprimer ce paramètre et l'attribut `data-cacao`.
-   */
-  const cacaoVariant = cacao && CACAO_VARIANTS.includes(cacao) ? cacao : undefined;
-  const cacaoQuery = cacaoVariant ? `&cacao=${cacaoVariant}` : "";
+  const { month } = await searchParams;
 
   // Message figé (filet de secours) : prioritaire sur le compte à rebours, et
   // seul cas où l'on ne lit même pas le tableur.
@@ -130,11 +117,11 @@ export default async function PlanningPage({
       <div className={styles.hero}>
         <p className={styles.eyebrow}>Planning</p>
         <div className={styles.monthNav}>
-          <Link href={`/club/${CLUB.slug}/planning?month=${prevMonthKey}${cacaoQuery}`} aria-label="Mois précédent" className={styles.monthArrow}>
+          <Link href={`/club/${CLUB.slug}/planning?month=${prevMonthKey}`} aria-label="Mois précédent" className={styles.monthArrow}>
             ←
           </Link>
           <h1 className={styles.title}>{getMonthLabel(monthKey)}</h1>
-          <Link href={`/club/${CLUB.slug}/planning?month=${nextMonthKey}${cacaoQuery}`} aria-label="Mois suivant" className={styles.monthArrow}>
+          <Link href={`/club/${CLUB.slug}/planning?month=${nextMonthKey}`} aria-label="Mois suivant" className={styles.monthArrow}>
             →
           </Link>
         </div>
@@ -192,7 +179,7 @@ export default async function PlanningPage({
   );
 
   return (
-    <div className={styles.wrap} data-cacao={cacaoVariant}>
+    <div className={styles.wrap}>
       <ClubNav clubSlug={CLUB.slug} />
 
       <BackToClub clubSlug={CLUB.slug} />

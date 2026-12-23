@@ -6,7 +6,7 @@ import styles from "./Relief.module.css";
  * Le relief de Toulon en filigrane (refonte 2026-12).
  *
  * `public/relief/toulon.png` est un MASQUE (PNG niveaux de gris + alpha, mode
- * LA, 2000 px) : seul son canal alpha compte. Il est généré par
+ * LA, 2048 px) : seul son canal alpha compte. Il est généré par
  * scripts/generer-relief.cjs (lignes centrales des courbes, trait régulier de
  * 1 à 2 px, bords prolongés) : le relief doit se lire comme un filigrane fin.
  * La couleur vient de `--hy-relief`, posé par la surface. Garder le zoom bas :
@@ -22,7 +22,7 @@ import styles from "./Relief.module.css";
  */
 export function Relief({
   position,
-  zoom = 1.1,
+  zoom = 1,
   opacity = 0.08,
 }: {
   /** mask-position, ex. « 20% 70% ». */

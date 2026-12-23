@@ -1,23 +1,26 @@
 /**
  * Génère public/relief/toulon.png, le masque du relief de Toulon.
  *
- *   node scripts/generer-relief.cjs <source.png> [sortie.png]
+ *   node scripts/generer-relief.cjs <source.png> [sortie.png] [--droite=N] [--bas=N]
  *
- * Source : l'export topolines.app de Toulon (traits violets sur fond
- * transparent, 1024 px). Le site n'utilise du résultat que le canal alpha
+ * Source : l'export topolines.app de Toulon, vue LARGE (« Toulon-1x-
+ * topolines.app.png », traits violets sur fond transparent, 1024 × 1040).
+ * Le gros plan (« … (1).png ») a été écarté le 2026-12-23 : trop zoomé, trop
+ * peu de lignes une fois étalé sur une section. Le site n'utilise du résultat que le canal alpha
  * (mask-image, components/ui/Relief.tsx) : traits fins et réguliers, recolorés
  * par la page.
  *
  * Étapes, chacune contre un défaut constaté à l'écran :
- *  - rognage des 24 px de droite et 20 px du bas : les traits de la source y
- *    finissent par un bout arrondi, avant le bord ;
+ *  - rognage des bords vides ou des bouts arrondis (--droite, --bas ; par
+ *    défaut 120 px en bas, vides dans la vue large) ;
  *  - agrandissement x2 puis prolongement en MIROIR le temps du calcul : sans
  *    lui, les lignes s'arrêtaient à mi-épaisseur des bords ;
  *  - petits trous bouchés : là où deux courbes se touchent, ils créaient de
  *    petites boucles ;
  *  - squelettisation Zhang-Suen : la ligne centrale de chaque trait. Une
  *    simple érosion faisait des pâtés là où les traits se rejoignent ;
- *  - élagage des ergots, puis trait régulier de 1,3 px et léger flou.
+ *  - élagage des ergots et des miettes isolées, puis trait régulier de 1 px
+ *    et léger flou.
  *
  * `sharp` vient avec Next (dépendance optionnelle) : pas d'installation à part.
  */
@@ -25,12 +28,14 @@ const path = require("node:path");
 const sharp = require(require.resolve("sharp", { paths: [path.dirname(require.resolve("next/package.json"))] }));
 
 const SCALE = 2;
-const RADIUS = 1.3;
-const CROP_RIGHT = 24;
-const CROP_BOTTOM = 20;
+const RADIUS = 1;
 
 async function main() {
-  const [src, out = path.join(__dirname, "..", "public", "relief", "toulon.png")] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const flag = (name, dflt) => Number(args.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? dflt);
+  const CROP_RIGHT = flag("droite", 0);
+  const CROP_BOTTOM = flag("bas", 120);
+  const [src, out = path.join(__dirname, "..", "public", "relief", "toulon.png")] = args.filter((a) => !a.startsWith("--"));
   if (!src) throw new Error("usage : node scripts/generer-relief.cjs <source.png> [sortie.png]");
 
   const meta = await sharp(src).metadata();
@@ -96,6 +101,20 @@ async function main() {
     const del = [];
     for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) { const i = y * W + x; if (img[i] && nb(i) <= 1) del.push(i); }
     for (const i of del) img[i] = 0;
+  }
+
+  // Miettes : fragments isolés trop courts pour être une courbe de niveau.
+  const lab = new Uint8Array(W * H), minLen = 30 * SCALE;
+  for (let i = 0; i < W * H; i++) {
+    if (!img[i] || lab[i]) continue;
+    const st = [i], comp = [];
+    lab[i] = 1;
+    while (st.length) {
+      const j = st.pop();
+      comp.push(j);
+      for (const d of [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1]) { const k = j + d; if (k >= 0 && k < W * H && img[k] && !lab[k]) { lab[k] = 1; st.push(k); } }
+    }
+    if (comp.length < minLen) for (const j of comp) img[j] = 0;
   }
 
   // Trait régulier, recadré sur l'image utile.

@@ -80,7 +80,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
 
       {/* Hero sur nuit, le relief en filigrane. Sobre par choix (2026-12-23) :
           nuit, blanc cassé, une ligne de violet. */}
-      <Section surface="nuit" relief={{ position: "35% 40%", zoom: 1, opacity: 0.16 }} className={styles.heroSection}>
+      <Section surface="nuit" relief={{ position: "35% 40%", zoom: 1, opacity: 0.13 }} className={styles.heroSection}>
         <div className={styles.hero}>
           <div className={styles.heroText}>
             <p className={`${styles.eyebrow} ${styles.heroEyebrow}`}>{CLUB.city} · depuis 2026</p>

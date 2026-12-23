@@ -9,8 +9,11 @@
   background-color: var(--hy-relief);
   opacity: min(var(--relief-opacity), var(--hy-relief-max-opacity));
   pointer-events: none;
-  -webkit-mask-image: url("/relief/toulon.png");
-  mask-image: url("/relief/toulon.png");
+  /* `?v=` : à incrémenter à chaque régénération du masque
+     (scripts/generer-relief.cjs). L'adresse ne change pas sinon, et les
+     navigateurs garderaient l'ancien relief en cache. */
+  -webkit-mask-image: url("/relief/toulon.png?v=3");
+  mask-image: url("/relief/toulon.png?v=3");
   -webkit-mask-size: cover;
   mask-size: cover;
   -webkit-mask-repeat: no-repeat;

@@ -17,14 +17,14 @@ import styles from "./PageRelief.module.css";
  * L'accueil du club pose ses propres reliefs, section par section : rien ici.
  */
 const FRAMINGS = [
-  { position: "10% 15%", zoom: 1.2 },
-  { position: "85% 30%", zoom: 1.2 },
-  { position: "40% 90%", zoom: 1.2 },
-  { position: "70% 5%", zoom: 1.2 },
-  { position: "0% 60%", zoom: 1.2 },
-  { position: "100% 100%", zoom: 1.2 },
-  { position: "55% 45%", zoom: 1.2 },
-  { position: "25% 0%", zoom: 1.2 },
+  { position: "10% 15%", zoom: 1 },
+  { position: "85% 30%", zoom: 1 },
+  { position: "40% 90%", zoom: 1 },
+  { position: "70% 5%", zoom: 1 },
+  { position: "0% 60%", zoom: 1 },
+  { position: "100% 100%", zoom: 1 },
+  { position: "55% 45%", zoom: 1 },
+  { position: "25% 0%", zoom: 1 },
 ] as const;
 
 function hash(s: string) {
@@ -39,7 +39,7 @@ export function PageRelief({ homePath }: { homePath: string }) {
   const framing = FRAMINGS[hash(pathname) % FRAMINGS.length];
   return (
     <div className={styles.layer} aria-hidden="true">
-      <Relief position={framing.position} zoom={framing.zoom} opacity={0.07} />
+      <Relief position={framing.position} zoom={framing.zoom} opacity={0.12} />
     </div>
   );
 }
