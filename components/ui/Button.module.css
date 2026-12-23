@@ -13,7 +13,7 @@
   color: var(--hy-btn-fg);
   font-family: var(--hy-font-sans);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -40,7 +40,7 @@
 .line {
   background: transparent;
   color: var(--hy-text-1);
-  border: 1.5px solid var(--hy-text-1);
+  border: 1px solid var(--hy-line-2);
 }
 
 .accent {

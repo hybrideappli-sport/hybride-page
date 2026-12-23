@@ -43,12 +43,10 @@ export default async function ClubMembershipPage({ params }: { params: Promise<{
 
       <BackToClub clubSlug={CLUB.slug} />
 
-      {/* En-tête sur nuit, le dégradé réduit à un filet (2026-12-23 : en
-          aplat, il agressait l'œil). */}
+      {/* En-tête sur nuit, relief en filigrane (version sobre du 2026-12-23). */}
       <div className={styles.hero}>
         <Relief position="75% 25%" opacity={0.08} />
         <p className={styles.eyebrow}>Adhérer</p>
-        <span className={styles.gradientRule} aria-hidden="true" />
         <h1 className={styles.title}>Une séance pour voir, puis 1 € pour l&rsquo;année</h1>
         <p className={styles.lead}>
           La première fois, tu viens en découverte : rien à payer, rien à signer. Si tu reviens, l&rsquo;adhésion devient obligatoire —

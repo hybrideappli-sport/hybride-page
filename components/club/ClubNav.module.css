@@ -25,24 +25,15 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  gap: 10px;
   font-family: var(--hy-font-display);
-  font-weight: 400;
-  /* Bright Retro : 24px minimum. */
-  font-size: 24px;
-  letter-spacing: 0;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
   margin-right: auto;
-  color: var(--hy-violet);
+  color: var(--hy-text-1);
   text-decoration: none;
 }
 
-.brandMark {
-  width: 22px;
-  height: 30px;
-  background-color: var(--hy-violet);
-  -webkit-mask: url("/photos/logo-hybride-mark.png") center / contain no-repeat;
-  mask: url("/photos/logo-hybride-mark.png") center / contain no-repeat;
-}
 
 .brand:focus-visible {
   outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
@@ -58,17 +49,12 @@
 }
 
 .link.shopLink {
-  min-height: 36px;
-  margin: 4px 0;
-  padding: 0 14px;
-  border: 1.5px solid var(--hy-violet);
-  border-radius: var(--hy-radius-pill);
-  color: var(--hy-violet);
-  font-weight: 700;
+  color: var(--hy-text-1);
+  font-weight: 500;
 }
 
 .link.shopLink:hover {
-  background: var(--hy-tag-bg);
+  color: var(--hy-violet);
 }
 
 .links {
@@ -125,7 +111,7 @@
   background: var(--hy-tag-bg);
   font-family: var(--hy-font-sans);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.4;
@@ -186,7 +172,7 @@
   color: var(--c-violet);
   font-family: var(--hy-font-sans);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.4;

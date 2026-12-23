@@ -100,9 +100,8 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
         {/* Vers le club, plus vers « / » : l'accueil y redirige de toute façon
             depuis le retrait de l'application (2026-11-03, next.config.ts). */}
         <Link href={`/club/${clubSlug}`} className={styles.brand}>
-          {/* Le H du logo, en masque recoloré par la surface (violet sur nuit) :
-              le PNG est blanc, il ne pourrait pas suivre la charte tel quel. */}
-          <span className={styles.brandMark} aria-hidden="true" />
+          {/* Pas de logo pour l'instant : il va changer (2026-12-23), le nom
+              seul en attendant le nouveau fichier. */}
           Hybride
         </Link>
 

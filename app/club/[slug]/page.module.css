@@ -1,6 +1,7 @@
-/* Accueil du club — refonte 2026-12. Les sections pleine largeur et leurs
-   surfaces viennent de components/ui/Section ; ici, seulement la mise en page
-   de leur contenu. Aucune couleur : tout passe par les tokens de surface. */
+/* Accueil du club — refonte 2026-12, version sobre du 2026-12-23.
+   Nuit, blanc cassé, une touche de violet. Des filets fins plutôt que des
+   cartes ; le relief seulement en haut et en bas de page. Aucune couleur en
+   dur : tout passe par les tokens (globals.css). */
 
 .page {
   min-height: 100vh;
@@ -14,19 +15,19 @@
 }
 
 .eyebrow {
-  font-family: var(--hy-font-sans);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--hy-text-2);
+  color: var(--hy-eyebrow);
   margin: 0 0 var(--hy-space-2);
 }
 
 .lead {
   font-size: 18px;
+  line-height: 1.65;
   color: var(--hy-text-2);
-  max-width: 54ch;
+  max-width: 52ch;
 }
 
 .sectionHead {
@@ -34,43 +35,29 @@
 }
 
 .sectionCta {
-  margin-top: var(--hy-space-4);
+  margin-top: var(--hy-space-5);
 }
 
 /* Hero ------------------------------------------------------------------- */
 
 .heroSection {
   padding-top: var(--hy-space-6);
-}
-
-/* Le dégradé de la charte, réduit à un filet : il signe sans éblouir. */
-.gradientRule {
-  display: block;
-  width: 56px;
-  height: 3px;
-  margin: 0 0 var(--hy-space-3);
-  border-radius: var(--hy-radius-pill);
-  background: var(--c-degrade);
+  padding-bottom: var(--hy-space-7);
 }
 
 .hero {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: var(--hy-space-5);
-  align-items: end;
-}
-
-.heroTitle {
-  color: var(--hy-text-1);
-}
-
-/* La seule ligne en couleur du titre. */
-.heroEmphasis {
-  color: var(--hy-violet);
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: var(--hy-space-6);
+  align-items: center;
 }
 
 .heroTitle span {
   display: block;
+}
+
+.heroEmphasis {
+  color: var(--hy-violet);
 }
 
 .heroLead {
@@ -80,13 +67,14 @@
 .heroCta {
   display: flex;
   gap: var(--hy-space-2);
-  margin-top: var(--hy-space-4);
+  margin-top: var(--hy-space-5);
   flex-wrap: wrap;
 }
 
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;
+    gap: var(--hy-space-5);
   }
 
   /* Sur téléphone, la photo d'abord (ordre visuel seulement, le DOM garde le
@@ -114,21 +102,20 @@
 .stat {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding-left: var(--hy-space-3);
-  border-left: 1px solid var(--hy-line-2);
+  gap: 4px;
 }
 
-/* Bright Retro : 24px minimum, ici bien au-dessus. */
 .statFigure {
   font-family: var(--hy-font-display);
-  font-size: clamp(28px, 3.4vw, 40px);
-  line-height: 1.1;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--hy-text-1);
 }
 
 .statLabel {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--hy-text-2);
 }
 
@@ -139,12 +126,12 @@
   }
 }
 
-/* Nouveautés ------------------------------------------------------------- */
+/* Nouveautés : une liste numérotée à filets ------------------------------ */
 
 .news {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--hy-space-3);
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: var(--hy-space-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -152,69 +139,60 @@
 
 .newsItem {
   display: flex;
-  flex-direction: column;
-  gap: var(--hy-space-2);
-  padding: var(--hy-space-4);
-  border: 1px solid var(--hy-card-border);
-  border-radius: var(--hy-radius-card);
-  background: var(--hy-card);
+  align-items: baseline;
+  gap: var(--hy-space-3);
+  padding: var(--hy-space-3) 0;
+  border-top: 1px solid var(--hy-line);
 }
 
 .newsIndex {
-  font-family: var(--hy-font-display);
-  font-size: 24px;
-  line-height: 1;
-  color: var(--hy-violet);
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hy-eyebrow);
 }
 
 .newsTitle {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
   color: var(--hy-text-1);
 }
 
-@media (max-width: 960px) {
-  .news {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 520px) {
+@media (max-width: 700px) {
   .news {
     grid-template-columns: 1fr;
   }
 }
 
-/* Pôles ------------------------------------------------------------------ */
+/* Pôles : grille à filets ------------------------------------------------- */
 
 .poles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--hy-space-3);
+  column-gap: var(--hy-space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Carte à voile violet. */
 .pole {
-  padding: var(--hy-space-4);
-  border: 1px solid var(--hy-card-border);
-  border-radius: var(--hy-radius-card);
-  background: var(--hy-card);
+  padding: var(--hy-space-3) 0 var(--hy-space-4);
+  border-top: 1px solid var(--hy-line);
 }
 
-/* 24px : le plancher de la police de titre. */
 .poleName {
   font-family: var(--hy-font-display);
-  font-size: 24px;
-  font-weight: 400;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--hy-text-1);
 }
 
 .poleSlot {
-  margin: var(--hy-space-1) 0 0;
+  margin: 4px 0 0;
   font-size: 15px;
   color: var(--hy-text-2);
 }
@@ -222,7 +200,8 @@
 .poleSlot a {
   color: var(--hy-text-2);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--hy-line-2);
+  text-underline-offset: 4px;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -242,6 +221,7 @@
 @media (max-width: 700px) {
   .poles {
     grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--hy-space-4);
   }
 }
 
@@ -254,14 +234,14 @@
 }
 
 .actusAll {
-  margin: var(--hy-space-3) 0 0;
+  margin: var(--hy-space-4) 0 0;
 }
 
 .actusAll a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--hy-violet);
   text-decoration: none;
 }
@@ -272,48 +252,30 @@
   max-width: 560px;
 }
 
-/* Shop ------------------------------------------------------------------- */
+/* Shop : texte et photo, sans aplat --------------------------------------- */
 
-/* Encadré violet (surface-violet posée dans le TSX) au lieu d'un aplat
-   pleine largeur : il tranche, sans inonder l'écran. */
 .shop {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: var(--hy-space-5);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--hy-space-6);
   align-items: center;
-  padding: var(--hy-space-5);
-  border-radius: 28px;
-}
-
-.shop > :not([aria-hidden="true"]) {
-  position: relative;
-  z-index: 1;
-}
-
-.shop .eyebrow,
-.shop .lead {
-  color: var(--hy-text-2);
 }
 
 .shopTitle {
-  color: var(--hy-text-1);
-  margin-bottom: var(--hy-space-2);
+  margin-bottom: var(--hy-space-3);
 }
 
 @media (max-width: 860px) {
   .shop {
     grid-template-columns: 1fr;
-    padding: var(--hy-space-4);
+    gap: var(--hy-space-5);
   }
 }
 
 /* Adhésion --------------------------------------------------------------- */
 
 .join {
-  max-width: 760px;
+  max-width: 720px;
 }
 
 .join h2 {
@@ -322,7 +284,7 @@
 
 .joinSupport {
   margin: var(--hy-space-3) 0 0;
-  max-width: 54ch;
+  max-width: 52ch;
   color: var(--hy-text-2);
 }
 

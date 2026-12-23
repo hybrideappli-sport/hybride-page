@@ -54,7 +54,7 @@
 
 .title {
   color: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -96,7 +96,7 @@
   background: var(--c-blanc);
   color: var(--c-nuit);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   transition: transform var(--hy-dur) var(--hy-ease);

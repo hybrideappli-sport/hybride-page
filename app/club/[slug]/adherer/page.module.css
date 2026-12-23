@@ -24,14 +24,6 @@
   padding: var(--hy-space-3) 0 var(--hy-space-5);
 }
 
-.gradientRule {
-  display: block;
-  width: 56px;
-  height: 3px;
-  margin: 0 0 var(--hy-space-3);
-  border-radius: var(--hy-radius-pill);
-  background: var(--c-degrade);
-}
 
 .hero > :not([aria-hidden="true"]) {
   position: relative;

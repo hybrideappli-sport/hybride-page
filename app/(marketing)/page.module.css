@@ -84,7 +84,7 @@
 
 .soon strong {
   font-family: var(--hy-font-sans);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--hy-text-1);
 }
 
@@ -111,7 +111,7 @@
   display: block;
   margin-bottom: 6px;
   font-family: var(--hy-font-sans);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .entities a {

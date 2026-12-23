@@ -131,7 +131,7 @@ export function SpecialEventBody({
       ) : null}
 
       {special.highlight ? (
-        <aside className={`surface-violet ${styles.highlight}`}>
+        <aside className={styles.highlight}>
           <p className={styles.figure}>{special.highlight.figure}</p>
           <p className={styles.highlightTitle}>{special.highlight.title}</p>
           <p className={styles.highlightText}>{special.highlight.text}</p>

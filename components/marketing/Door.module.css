@@ -40,7 +40,7 @@
 .kicker {
   font-family: var(--hy-font-sans);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--hy-violet);

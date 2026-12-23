@@ -87,7 +87,7 @@ export function PartnerBand({ partners, href }: { partners: Partner[]; href: str
   const trackStyle = { "--marquee-duration": `${(period / SPEED_PX_PER_SECOND).toFixed(2)}s` } as CSSProperties;
 
   return (
-    <div className={`surface-cacao ${styles.band}`}>
+    <div className={styles.band}>
       <div className={styles.head}>
         <Link href={href} className={styles.label}>
           Partenaires du club <span aria-hidden="true">→</span>

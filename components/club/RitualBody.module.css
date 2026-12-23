@@ -116,7 +116,7 @@
 
 .typoCardTitle {
   font-family: var(--hy-font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(28px, 5vw, 40px);
   line-height: 1.02;
   letter-spacing: -0.02em;

@@ -56,7 +56,7 @@
   font-family: var(--hy-font-display);
   /* Police de titre : 24px minimum. */
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--hy-btn-fg);
   background: var(--hy-btn-bg);

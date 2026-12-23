@@ -150,7 +150,7 @@
 
 .stepTitle {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .stepText {
@@ -180,7 +180,7 @@
   font-family: var(--hy-font-display);
   /* Police de titre : 24px minimum. */
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
 }
@@ -201,18 +201,20 @@
   outline-offset: var(--hy-focus-ring-offset);
 }
 
-/* L'encadré qui compte : aplat violet (.surface-violet, posée dans le TSX),
-   comme le bandeau de la page du club. Le seul aplat clair de la page. */
+/* L'encadré qui compte : un cadre fin et le chiffre en violet. Plus
+   d'aplat clair (version sobre du 2026-12-23). */
 .highlight {
   padding: var(--hy-space-4) var(--hy-space-3);
+  border: 1px solid var(--hy-line-2);
   border-radius: var(--hy-radius-card);
 }
 
 .figure {
   margin: 0;
+  color: var(--hy-violet);
   font-family: var(--hy-font-display);
   font-size: clamp(56px, 18vw, 84px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.01em;
 }
@@ -220,7 +222,7 @@
 .highlightTitle {
   margin: var(--hy-space-2) 0 0;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .highlightText {

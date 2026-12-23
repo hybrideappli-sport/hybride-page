@@ -94,7 +94,7 @@
 
 .title {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--hy-text-1);
 }
@@ -115,7 +115,7 @@
    titre et « Voir la sortie » mènent à la fiche, le bouton plein à Luma. */
 .titleLink {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--hy-text-1);
   text-decoration: none;
@@ -142,7 +142,7 @@
   background: var(--hy-btn-bg);
   color: var(--hy-btn-fg);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 

@@ -1,8 +1,9 @@
-/* Encadré cacao (2026-12-23) : le marron ne vit que dans des cases. */
+/* Filets haut et bas, sans fond ni cadre : une ligne de la page, pas un
+   bloc (retour à la forme d'origine le 2026-12-23, sans cacao). */
 .band {
-  padding: var(--hy-space-3) var(--hy-space-4) var(--hy-space-4);
-  border-radius: var(--hy-radius-card);
-  background: var(--hy-bg);
+  padding: var(--hy-space-2) 0 var(--hy-space-3);
+  border-top: 1px solid var(--hy-line);
+  border-bottom: 1px solid var(--hy-line);
 }
 
 .head {

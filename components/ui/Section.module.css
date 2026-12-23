@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: var(--hy-space-6) 0;
+  padding: 88px 0;
 }
 
 .tight {
@@ -24,7 +24,7 @@
 
 @media (max-width: 860px) {
   .section {
-    padding: var(--hy-space-5) 0;
+    padding: var(--hy-space-6) 0;
   }
 
   .tight {

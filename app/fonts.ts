@@ -1,38 +1,24 @@
-import { Archivo_Black, Jost } from "next/font/google";
+import { Jost } from "next/font/google";
 
 /**
- * Polices de la charte (refonte 2026-12) : Bright Retro pour les titres, Glacial
- * Indifference pour tout le reste. Aucune des deux n'est sur Google Fonts.
+ * Polices de la charte : Bright Retro (titres) et Glacial Indifference (texte).
+ * Aucune des deux n'est sur Google Fonts, et leurs fichiers ne sont pas encore
+ * fournis.
  *
- * EN ATTENDANT LEURS FICHIERS, ce sont leurs replis de la charte qui portent les
- * variables : Archivo Black (titres) et Jost (texte). Auto-hébergées par
- * next/font, comme avant : aucune requête vers Google au runtime.
+ * EN ATTENDANT, une seule famille porte tout le site : Jost, géométrique et
+ * proche de Glacial Indifference. Archivo Black, le repli prévu pour les
+ * titres, a été retiré le 2026-12-23 : trop épais, il donnait au site un air
+ * bon marché. Les titres prennent Jost en demi-gras.
  *
  * Pour brancher les vraies polices, déposer les fichiers dans app/fonts/ puis
- * remplacer chaque export par un `localFont` qui garde la MÊME `variable` :
- *
- *   import localFont from "next/font/local";
- *   export const titre = localFont({
- *     src: "./fonts/BrightRetro.woff2",
- *     variable: "--font-titre",
- *     display: "swap",
- *     fallback: ["Archivo Black", "Arial Black", "sans-serif"],
- *   });
- *
- * Rien d'autre à toucher : globals.css ne lit que --font-titre et --font-texte.
- * Rappel de la charte : Bright Retro jamais sous 24px.
+ * remplacer cet export par des `localFont` (next/font/local) qui exposent
+ * `--font-texte` (Glacial) et `--font-titre` (Bright Retro), et repointer
+ * `--hy-font-display` sur `--font-titre` dans globals.css. Rappel de la
+ * charte : Bright Retro jamais sous 24px.
  */
-
-export const titre = Archivo_Black({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-titre",
-  display: "swap",
-});
-
 export const texte = Jost({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-texte",
   display: "swap",
 });

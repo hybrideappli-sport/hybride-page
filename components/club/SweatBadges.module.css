@@ -23,6 +23,6 @@
 }
 
 .preorder {
-  color: var(--hy-on-accent);
-  background: var(--hy-accent);
+  color: var(--hy-text-1);
+  background: var(--hy-surface-2);
 }

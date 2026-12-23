@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { SITE_URL } from "@/lib/seo";
 import { NUIT } from "@/lib/brand-colors";
-import { texte, titre } from "./fonts";
+import { texte } from "./fonts";
 import "./globals.css";
 
 /**
@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="fr"
-      className={`${titre.variable} ${texte.variable}`}
+      className={texte.variable}
     >
       <body>{children}</body>
     </html>

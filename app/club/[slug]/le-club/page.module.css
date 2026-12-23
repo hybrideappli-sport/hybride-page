@@ -238,7 +238,7 @@
 /* Lien merch : il se démarquait par un dégradé animé hors charte. Depuis la
    refonte, un soulignement épais dans la couleur des liens suffit. */
 .joinText a.merchLink {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--hy-violet);
   text-decoration: underline;
   text-decoration-thickness: 2px;
