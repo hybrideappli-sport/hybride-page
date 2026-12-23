@@ -15,7 +15,8 @@ import styles from "./ClubNav.module.css";
 /**
  * Menu burger retiré (2026-08-28), après test auprès de proches : beaucoup de
  * gens ne le voient pas et manquent le planning, la boutique et la page club.
- * Entrées depuis le 2026-12-09 : Actus · Planning · Shop.
+ * Entrées depuis le 2026-12-23 : Les sorties · Planning · Actus · Partenaires ·
+ * Boutique · Le club, plus le bouton « Adhérer · 1 € ».
  * C'est une convention de métier, pas une convention grand public. Les entrées
  * sont donc visibles sans clic.
  *
@@ -40,7 +41,8 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
   // courante, et il s'ajouterait au bouton de la page plus à la barre fixe mobile
   // — trois fois la même action à l'écran.
   const joinHref = `/club/${clubSlug}/adherer`;
-  const onJoinPage = usePathname() === joinHref;
+  const pathname = usePathname() ?? "";
+  const onJoinPage = pathname === joinHref;
 
   /*
    * Mise en avant du lien « Shop » jusqu'à SHOP_NAV_HIGHLIGHT_UNTIL.
@@ -94,8 +96,19 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
     };
   }, []);
 
+  // Entrée de la page courante : `aria-current` pour les lecteurs d'écran, et
+  // un repère visuel. Préfixe : /rituels/trail compte comme « Les sorties ».
+  const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
+
+  const sortiesHref = `/club/${clubSlug}/rituels`;
+  const planningHref = `/club/${clubSlug}/planning`;
+  const actusHref = `/club/${clubSlug}/actus`;
+  const partenairesHref = `/club/${clubSlug}/partenaires`;
+  const shopHref = `/club/${clubSlug}/shop`;
+  const clubHref = `/club/${clubSlug}/le-club`;
+
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} aria-label="Navigation du club">
       <div className={styles.bar}>
         {/* Vers le club, plus vers « / » : l'accueil y redirige de toute façon
             depuis le retrait de l'application (2026-11-03, next.config.ts). */}
@@ -105,63 +118,77 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
           Hybride
         </Link>
 
-        <div className={styles.links}>
-          {/* « Actus » à la place de « Le club » (2026-12-09, demande du client).
-              « Le club » reste atteignable par le bouton du hero de /club/[slug]
-              et par le pied de page, sur toutes les pages — ClubFooter.tsx. */}
-          <Link className={styles.link} href={`/club/${clubSlug}/actus`}>
-            Actus
-            {actusRecent ? (
-              <>
-                {/* Le point ne doit pas être la seule information : le lien
-                    s'annonce « Actus, nouveautés ». La virgule n'est lue que
-                    par les lecteurs d'écran, le texte étant masqué. */}
-                <span className={styles.srOnly}>, nouveautés</span>
-                <span className={styles.newDot} aria-hidden="true" />
-              </>
-            ) : null}
-          </Link>
-          <Link className={styles.link} href={`/club/${clubSlug}/planning`}>
-            Planning
-          </Link>
-          {/* « Shop » détaché du reste (refonte 2026-12) : un trait vertical le
-              sépare des rubriques, et il porte un contour. C'est une boutique,
-              pas une page d'information sur le club. */}
-          <span className={styles.shopSlot}>
-          {preorderOpen ? (
-            <Link className={styles.shopButton} href={`/club/${clubSlug}/shop`}>
-              Shop{" "}
-              {/* Vrai texte, comme « Nouveau » plus bas : le lien s'annonce
-                  « Shop Précommande », l'espace avant n'est pas décoratif. */}
-              <span className={styles.preorderBadge}>Précommande</span>
+        {/*
+         * Six entrées, toutes visibles, à toutes les tailles (2026-12-23). Pas de
+         * burger ni de menu caché : en août 2026, avec un burger, les gens
+         * rataient le planning — la page la plus consultée. Sur téléphone, les
+         * entrées passent sur deux lignes de trois ; si un jour elles ne tiennent
+         * plus, on raccourcit les libellés, on ne cache rien.
+         *
+         * « Première fois » s'ajoutera ici avec sa page (lot 4) : jamais un lien
+         * vers une page qui n'existe pas encore.
+         *
+         * Les adresses ne changent pas : « Les sorties » mène à /rituels,
+         * « Boutique » à /shop — des liens déjà partagés doivent continuer à
+         * marcher.
+         */}
+        <ul className={styles.links}>
+          <li>
+            <Link className={styles.link} href={sortiesHref} aria-current={current(sortiesHref)}>
+              Les sorties
             </Link>
-          ) : (
-            <Link className={`${styles.link} ${styles.shopLink} ${highlighted ? styles.linkNew : ""}`} href={`/club/${clubSlug}/shop`}>
-              Shop{highlighted ? " " : null}
-              {/* L'espace ci-dessus n'est pas décoratif : sans lui le lien
-                  s'annonce « ShopNouveau » d'un seul tenant. La marge CSS ne sépare
-                  que pour l'œil.
-                  Un vrai élément et non un `content` CSS : les pseudo-éléments ne
-                  sont pas annoncés de façon fiable par tous les lecteurs d'écran,
-                  or « nouveau » est une information, pas une décoration. Le lien
-                  s'annonce alors « Shop Nouveau », ce qui est exactement le sens. */}
-              {highlighted ? <span className={styles.newBadge}>Nouveau</span> : null}
+          </li>
+          <li>
+            <Link className={styles.link} href={planningHref} aria-current={current(planningHref)}>
+              Planning
             </Link>
-          )}
-          </span>
-        </div>
+          </li>
+          <li>
+            <Link className={styles.link} href={actusHref} aria-current={current(actusHref)}>
+              Actus
+              {actusRecent ? (
+                <>
+                  {/* Le point ne doit pas être la seule information : le lien
+                      s'annonce « Actus, nouveautés ». */}
+                  <span className={styles.srOnly}>, nouveautés</span>
+                  <span className={styles.newDot} aria-hidden="true" />
+                </>
+              ) : null}
+            </Link>
+          </li>
+          <li>
+            <Link className={styles.link} href={partenairesHref} aria-current={current(partenairesHref)}>
+              Partenaires
+            </Link>
+          </li>
+          <li>
+            {preorderOpen ? (
+              <Link className={`${styles.link} ${styles.shopPreorder}`} href={shopHref} aria-current={current(shopHref)}>
+                Boutique{" "}
+                {/* Vrai texte : le lien s'annonce « Boutique Précommande ». */}
+                <span className={styles.preorderBadge}>Précommande</span>
+              </Link>
+            ) : (
+              <Link className={`${styles.link} ${highlighted ? styles.linkNew : ""}`} href={shopHref} aria-current={current(shopHref)}>
+                Boutique{highlighted ? " " : null}
+                {highlighted ? <span className={styles.newBadge}>Nouveau</span> : null}
+              </Link>
+            )}
+          </li>
+          <li>
+            <Link className={styles.link} href={clubHref} aria-current={current(clubHref)}>
+              Le club
+            </Link>
+          </li>
+        </ul>
 
+        {/* Bouton d'action, à toutes les tailles. Libellé court (2026-12-23) :
+            la phrase « 1 €, ça t'assure à l'année » est sur /adherer et dans le
+            bloc qui précède chaque bouton Luma, là où elle sert. Masqué sur
+            /adherer : il pointerait vers la page courante. */}
         {onJoinPage ? null : (
-          // Contour pendant la précommande (2026-11-24) : « Shop » garde seul le
-          // remplissage violet, la précommande est la priorité du moment. Plein
-          // de nouveau à la clôture, en même temps que « Shop » redevient un lien.
-          <Button
-            href={joinHref}
-            size="mini"
-            variant={preorderOpen ? "line" : "fill"}
-            className={`${styles.joinCta} ${preorderOpen ? styles.joinCtaOutline : ""}`}
-          >
-            Adhérer
+          <Button href={joinHref} size="mini" className={styles.joinCta}>
+            Adhérer · 1 €
           </Button>
         )}
       </div>
