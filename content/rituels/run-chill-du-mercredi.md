@@ -1,14 +1,27 @@
 ---
 title: Le Run chill du mercredi
+kind: rendez-vous
+order: 1
 activity: social-run
 day: Mercredi
 time: 19h ou 19h30 selon les semaines
 level: Trois allures — 5'45, 6'20 ou 6'50
-meetingPoint: Le Mourillon, Toulon
+paces: 5'45 · 6'20 · 6'50 au kilomètre
+capacity: 30 personnes maximum
+registration: Le dimanche à 18h, pour la semaine suivante
+meetingPoint: Parking du Yacht club, plage du Mourillon, Toulon
 mapsUrl: https://www.google.com/maps?q=43.1070970,5.9525701
 coach:
 photo: mercredi-hero.jpg
 photoAlt: Le groupe du club court avec le drapeau Hybride le long de la promenade du Mourillon, au coucher du soleil
+meetingPhoto:
+meetingPhotoAlt:
+routeImage:
+routeAlt:
+distance: Environ 6 km
+elevation:
+after: Bar, plage ou volley au Mourillon, selon l'envie du jour
+afterSystematic: oui
 ---
 
 ## Ce que c'est

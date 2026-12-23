@@ -17,7 +17,7 @@ import { getAllActus, isLive } from "@/lib/actus/source";
 import { PARTNERS } from "@/lib/club/partners";
 import { getSweatPreorderPhase } from "@/lib/club/sweat-preorder";
 import { CLUB } from "@/lib/config";
-import { getAllRituals } from "@/lib/rituals/content";
+import { getWeeklyRituals } from "@/lib/rituals/content";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -47,7 +47,9 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   if (slug !== CLUB.slug) notFound();
 
-  const rituals = getAllRituals();
+  // Rendez-vous à jour fixe seulement, dans l'ordre alphabétique de leurs
+  // fichiers comme avant la création de /rituels : l'accueil ne change pas.
+  const rituals = getWeeklyRituals().sort((a, b) => a.frontmatter.slug.localeCompare(b.frontmatter.slug));
   const sweatPhase = getSweatPreorderPhase();
 
   // Actus en cours, calculées à la requête : une actu terminée quitte

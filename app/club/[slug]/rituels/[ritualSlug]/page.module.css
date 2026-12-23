@@ -8,3 +8,62 @@
 .title {
   margin: var(--hy-space-2) 0 var(--hy-space-4);
 }
+
+/* Retour vers la liste des sorties (même gabarit que BackToClub). */
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: var(--hy-space-2) 0 var(--hy-space-3);
+  font-size: 15px;
+  color: var(--hy-text-2);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--hy-text-1);
+}
+
+.back:focus-visible,
+.nextDate a:focus-visible,
+.nextNone a:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
+/* Bloc d'inscription de la fiche : prochaine date, adhésion, bouton Luma. */
+.registration {
+  scroll-margin-top: 96px;
+}
+
+.nextLabel {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hy-eyebrow);
+}
+
+.nextDate {
+  margin: 0 0 var(--hy-space-3);
+  font-family: var(--hy-font-display);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.nextDate a {
+  color: var(--hy-text-1);
+  text-decoration: underline;
+  text-decoration-color: var(--hy-line-2);
+  text-underline-offset: 5px;
+}
+
+.nextNone {
+  margin: 0 0 var(--hy-space-3);
+  color: var(--hy-text-2);
+}
+
+.nextNone a {
+  color: var(--hy-violet);
+}

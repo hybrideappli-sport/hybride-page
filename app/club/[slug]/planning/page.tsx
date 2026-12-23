@@ -15,7 +15,7 @@ import { deadlineHasPassed, eventsInMonth, getCurrentMonthKey, getDefaultMonthKe
 import { findSpecialEvent } from "@/lib/agenda/special-events";
 import { getAgendaEvents } from "@/lib/agenda/source";
 import { PARTNERS } from "@/lib/club/partners";
-import { findRitualForEvent, getAllRituals } from "@/lib/rituals/content";
+import { findRitualForEvent, getWeeklyRituals } from "@/lib/rituals/content";
 import { CLUB, PLANNING_COUNTDOWN_TEXT, PLANNING_COUNTDOWN_TO, PLANNING_NOTICE } from "@/lib/config";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
@@ -55,7 +55,7 @@ export default async function PlanningPage({
   const events = eventsInMonth(allEvents, monthKey);
 
   const showRituals = Boolean(notice) || Boolean(countdownTo);
-  const rituals = showRituals ? getAllRituals() : [];
+  const rituals = showRituals ? getWeeklyRituals() : [];
 
   // Carte du haut. Une sortie à fiche spéciale marquée `featured`
   // (lib/agenda/special-events.ts), la plus proche, si elle est à venir ;

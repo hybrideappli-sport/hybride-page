@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { AdhesionNotice } from "@/components/club/AdhesionNotice";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
 import { RitualBody } from "@/components/club/RitualBody";
@@ -14,7 +15,7 @@ import { findSpecialEvent } from "@/lib/agenda/special-events";
 import { PARTNERS } from "@/lib/club/partners";
 import { CLUB } from "@/lib/config";
 import { formatEventDateLong, formatEventTime } from "@/lib/format";
-import { findRitualForEvent } from "@/lib/rituals/content";
+import { findRitualForEvent, findTypeRitual } from "@/lib/rituals/content";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -98,11 +99,22 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
     </>
   );
 
+  /*
+   * Bloc d'inscription : la condition d'adhésion TOUJOURS avant le bouton Luma
+   * (2026-12-23) — Luma ne vérifie pas qui est adhérent. Sur une fiche
+   * spéciale, sans lien vers /adherer : ces fiches n'en portent aucun
+   * (lib/agenda/special-events.ts).
+   */
   const registration = (
     <div className={styles.cta} id={REAL_CTA_ID}>
+      <AdhesionNotice clubSlug={CLUB.slug} withLink={!special} />
       <RegistrationCta opensAtIso={event.opensAtIso} lumaUrl={event.lumaUrl} startsAtIso={event.startsAtIso} />
     </div>
   );
+
+  // Sortie trail ou vélo : pas de fiche à afficher à la place du tableur, mais
+  // un lien vers la fiche générale de l'activité.
+  const typeRitual = special || ritual ? null : findTypeRitual(event.activity);
 
   return (
     <div className={styles.wrap}>
@@ -123,9 +135,14 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           {/* Le point de rendez-vous du tableur l'emporte sur celui du rituel : il est
               saisi par sortie et souvent plus précis (« Parking du Yacht club, plage
               du Mourillon » contre « Le Mourillon »). */}
-          <RitualBody ritual={ritual} heading={<div className={styles.ritualHeading}>{heading}</div>} meetingPoint={event.location ?? undefined} photoFirstOnMobile={false} />
-
-          {registration}
+          <RitualBody
+            ritual={ritual}
+            clubSlug={CLUB.slug}
+            heading={<div className={styles.ritualHeading}>{heading}</div>}
+            meetingPoint={event.location ?? undefined}
+            photoFirstOnMobile={false}
+            registration={registration}
+          />
 
           {/* Le lien reste, en complément et non plus comme moyen d'accès : il mène à
               la page du rituel, sans date — celle qu'on partage quand on parle du
@@ -155,6 +172,14 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           </dl>
 
           {registration}
+
+          {typeRitual ? (
+            <p className={styles.ritualLink}>
+              <Link href={`/club/${CLUB.slug}/rituels/${typeRitual.frontmatter.slug}`}>
+                Tout savoir sur {typeRitual.frontmatter.title.replace(/^Le /, "le ")} au club →
+              </Link>
+            </p>
+          ) : null}
         </>
       )}
 

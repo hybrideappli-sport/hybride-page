@@ -1,5 +1,7 @@
 ---
 title: Les soirées Hybride
+kind: rendez-vous
+order: 5
 activity: soirees
 day: Dernier week-end du mois
 time: Variable, annoncée à chaque fois

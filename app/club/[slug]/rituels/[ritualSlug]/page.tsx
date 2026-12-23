@@ -1,12 +1,17 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 
 import { activityLabel, Tag } from "@/components/ui/Tag";
-import { BackToClub } from "@/components/club/BackToClub";
+import { AdhesionNotice } from "@/components/club/AdhesionNotice";
 import { RitualBody } from "@/components/club/RitualBody";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
+import { RegistrationCta } from "@/components/ui/RegistrationCta";
 import { CLUB } from "@/lib/config";
+import { formatEventDateLong, formatEventTime } from "@/lib/format";
 import { getRitualBySlug } from "@/lib/rituals/content";
+import { getNextOccurrence } from "@/lib/rituals/next-occurrence";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
@@ -43,14 +48,56 @@ export default async function RitualPage({ params }: { params: Promise<{ slug: s
 
   const { frontmatter } = ritual;
 
+  /*
+   * La prochaine date de cette sortie, lue dans le tableur (2026-12-23) : c'est
+   * elle qui porte l'URL Luma et l'ouverture des inscriptions. Rendez-vous :
+   * les sorties dont cette fiche est la fiche (même activité, même jour).
+   * Fiche « type » : la prochaine sortie de l'activité, quelle qu'elle soit.
+   * Calculé à la requête (`connection()`) : la « prochaine » date dépend de
+   * l'heure. Le tableur, lui, reste en cache 5 minutes.
+   */
+  await connection();
+  const next = await getNextOccurrence(ritual);
+
+  const registration = (
+    <div id="inscription-sortie" className={styles.registration}>
+      <p className={styles.nextLabel}>Prochaine sortie</p>
+      {next ? (
+        <>
+          <p className={styles.nextDate}>
+            <Link href={`/club/${CLUB.slug}/sorties/${next.slug}`}>
+              {formatEventDateLong(next.startsAtIso)} · {formatEventTime(next.startsAtIso)}
+            </Link>
+          </p>
+          <AdhesionNotice clubSlug={CLUB.slug} />
+          <RegistrationCta opensAtIso={next.opensAtIso} lumaUrl={next.lumaUrl} startsAtIso={next.startsAtIso} />
+        </>
+      ) : (
+        <>
+          <p className={styles.nextNone}>
+            Pas encore de date publiée. Les prochaines sorties apparaissent dans{" "}
+            <Link href={`/club/${CLUB.slug}/planning`}>le planning</Link>.
+          </p>
+          <AdhesionNotice clubSlug={CLUB.slug} />
+        </>
+      )}
+    </div>
+  );
+
   return (
     <div className={styles.wrap}>
       <ClubNav clubSlug={CLUB.slug} />
 
-      <BackToClub clubSlug={CLUB.slug} hash="le-club" />
+      {/* Retour vers la liste des sorties (2026-12-23), et non plus vers
+          l'accueil : c'est d'elle qu'on vient désormais. */}
+      <Link href={`/club/${CLUB.slug}/rituels`} className={styles.back}>
+        ← Toutes les sorties
+      </Link>
 
       <RitualBody
         ritual={ritual}
+        clubSlug={CLUB.slug}
+        registration={registration}
         showSchedule
         heading={
           <>

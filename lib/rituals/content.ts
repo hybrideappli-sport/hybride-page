@@ -23,8 +23,24 @@ import { type Activity } from "@/components/ui/Tag";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "rituels");
 
+/**
+ * Deux sortes de fiches (2026-12-23) :
+ * - « rendez-vous » : jour et heure fixes (run chill du mercredi, piste du
+ *   lundi, soirées). Une sortie datée du tableur qui tombe ce jour-là, dans la
+ *   même activité, affiche cette fiche (findRitualForEvent).
+ * - « type » : pas d'horaire fixe (trail, vélo). La fiche dit ce qu'est la
+ *   sortie en général — lieux habituels, distances courantes, matériel — et
+ *   renvoie au planning pour les dates. Elle NE remplace JAMAIS la page d'une
+ *   sortie datée : celle-ci garde ses informations du tableur (« 11 km 400 d+
+ *   Faron »), qu'une fiche générale effacerait.
+ */
+export type RitualKind = "rendez-vous" | "type";
+
 export interface RitualFrontmatter {
   slug: string;
+  kind: RitualKind;
+  /** Rang dans la liste /rituels (1 en premier). Sans rang : en fin de liste. */
+  order: number;
   title: string;
   activity: Activity;
   day: string;
@@ -47,6 +63,30 @@ export interface RitualFrontmatter {
    * quand ce gabarit sonne faux, par exemple si plusieurs champs valent « variable ».
    */
   metaDescription: string | null;
+
+  /* --- Fiche de sortie (2026-12-23). Tous facultatifs : un champ absent
+         n'affiche rien, jamais un « à venir ». --- */
+  /** Allures proposées, ex. « 5'45 · 6'20 · 6'50 ». Remplace « Niveau » à l'affichage quand il est là. */
+  paces: string | null;
+  /** Ouverture des inscriptions, ex. « Le dimanche à 18h, pour la semaine suivante ». */
+  registration: string | null;
+  /** Photo de l'endroit exact du rendez-vous (public/photos/) et son texte alternatif. */
+  meetingPhoto: string | null;
+  meetingPhotoAlt: string;
+  /** Tracé du parcours en IMAGE statique (public/photos/) — jamais un lecteur Strava (cookies tiers). */
+  routeImage: string | null;
+  routeAlt: string;
+  distance: string | null;
+  /** Dénivelé positif, ex. « 80 m de D+ ». */
+  elevation: string | null;
+  /** Où se passe l'after, ex. « Bar ou plage au Mourillon ». */
+  after: string | null;
+  /** L'after a-t-il lieu à chaque fois ? `null` quand le champ n'est pas renseigné. */
+  afterSystematic: boolean | null;
+  /** Fiches « type » : listes séparées par « | » dans le fichier. */
+  usualPlaces: string[];
+  usualDistances: string[];
+  gear: string[];
 }
 
 /** Segment de paragraphe : texte brut, ou lien `[texte](url)`. */
@@ -63,6 +103,21 @@ export interface RitualContent {
 }
 
 const REQUIRED_FIELDS = ["title", "activity", "day", "time", "level", "meetingPoint"] as const;
+
+/** « a | b | c » → ["a", "b", "c"], vide → []. */
+const list = (raw: string | undefined) =>
+  (raw ?? "")
+    .split("|")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+/** « oui » / « non » (casse et accents ignorés), sinon null. */
+function yesNo(raw: string | undefined): boolean | null {
+  const v = (raw ?? "").trim().toLowerCase();
+  if (v === "oui") return true;
+  if (v === "non") return false;
+  return null;
+}
 
 function parseFrontmatter(raw: string): { data: Record<string, string>; body: string } {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw);
@@ -125,8 +180,15 @@ function loadRitual(slug: string): RitualContent {
   if (missing.length > 0) {
     throw new Error(`content/rituels/${slug}.md : champ(s) obligatoire(s) manquant(s) dans l'en-tête : ${missing.join(", ")}.`);
   }
+  const kind: RitualKind = data.kind === "type" ? "type" : "rendez-vous";
+  if (data.kind && data.kind !== "type" && data.kind !== "rendez-vous") {
+    throw new Error(`content/rituels/${slug}.md : « kind: ${data.kind} » inconnu — « rendez-vous » ou « type ».`);
+  }
+  const order = Number.parseInt(data.order ?? "", 10);
   const frontmatter: RitualFrontmatter = {
     slug,
+    kind,
+    order: Number.isFinite(order) ? order : 999,
     title: data.title,
     activity: data.activity as Activity,
     day: data.day,
@@ -139,14 +201,38 @@ function loadRitual(slug: string): RitualContent {
     photo: data.photo || null,
     photoAlt: data.photoAlt || "",
     metaDescription: data.metaDescription || null,
+    paces: data.paces || null,
+    registration: data.registration || null,
+    meetingPhoto: data.meetingPhoto || null,
+    meetingPhotoAlt: data.meetingPhotoAlt || "",
+    routeImage: data.routeImage || null,
+    routeAlt: data.routeAlt || "",
+    distance: data.distance || null,
+    elevation: data.elevation || null,
+    after: data.after || null,
+    afterSystematic: yesNo(data.afterSystematic),
+    usualPlaces: list(data.usualPlaces),
+    usualDistances: list(data.usualDistances),
+    gear: list(data.gear),
   };
   return { frontmatter, blocks: parseBody(body) };
 }
 
+/** Toutes les fiches, dans l'ordre de la liste /rituels (champ `order`). */
 export function getAllRituals(): RitualContent[] {
   return readdirSync(CONTENT_DIR)
     .filter((file) => file.endsWith(".md") && file.toLowerCase() !== "readme.md")
-    .map((file) => loadRitual(file.replace(/\.md$/, "")));
+    .map((file) => loadRitual(file.replace(/\.md$/, "")))
+    .sort((a, b) => a.frontmatter.order - b.frontmatter.order || a.frontmatter.slug.localeCompare(b.frontmatter.slug));
+}
+
+/**
+ * Les seuls rendez-vous à jour fixe — ce que l'accueil appelle « Ce qui revient
+ * chaque semaine ». Les fiches « type » (trail, vélo) n'y entrent pas : elles
+ * n'ont pas de jour à afficher.
+ */
+export function getWeeklyRituals(): RitualContent[] {
+  return getAllRituals().filter((r) => r.frontmatter.kind === "rendez-vous");
 }
 
 export function getRitualBySlug(slug: string): RitualContent | null {
@@ -155,6 +241,15 @@ export function getRitualBySlug(slug: string): RitualContent | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * La fiche « type » d'une activité (trail, vélo) — ou null. Sert à proposer,
+ * depuis la page d'une sortie datée, un lien « Tout savoir sur… » sans que la
+ * fiche ne remplace les informations du tableur.
+ */
+export function findTypeRitual(activity: Activity): RitualContent | null {
+  return getAllRituals().find((r) => r.frontmatter.kind === "type" && r.frontmatter.activity === activity) ?? null;
 }
 
 const WEEKDAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
@@ -182,7 +277,9 @@ export function findRitualForEvent(event: { activity: Activity; startsAtIso: str
     .format(new Date(event.startsAtIso))
     .toLowerCase();
 
-  for (const ritual of getAllRituals()) {
+  // Fiches « type » exclues : elles remplaceraient les infos du tableur de
+  // chaque sortie trail ou vélo par une description générale.
+  for (const ritual of getWeeklyRituals()) {
     if (ritual.frontmatter.activity !== event.activity) continue;
     const ritualDay = ritual.frontmatter.day.toLowerCase();
     const namedDay = WEEKDAYS.find((d) => ritualDay.includes(d));

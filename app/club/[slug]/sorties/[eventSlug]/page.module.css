@@ -116,6 +116,8 @@
 }
 
 .cta {
+  /* Cible du bandeau fixe « S'inscrire ↓ » : ne pas finir sous la nav collante. */
+  scroll-margin-top: 96px;
   padding-bottom: var(--hy-space-5);
 }
 

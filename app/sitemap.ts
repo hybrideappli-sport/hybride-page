@@ -45,6 +45,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? [`${SITE_URL}/mentions-legales`, `${SITE_URL}/politique-de-confidentialite`]
       : []),
 
+    // Index des sorties récurrentes (2026-12-23), puis chaque fiche.
+    `${club}/rituels`,
     ...getAllRituals().map((r) => `${club}/rituels/${r.frontmatter.slug}`),
 
     /*

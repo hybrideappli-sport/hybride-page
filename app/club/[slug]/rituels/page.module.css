@@ -1,0 +1,118 @@
+/* Index des sorties — mêmes gabarits que les autres pages secondaires du club
+   (wrap, hero, eyebrow). */
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--hy-space-4);
+}
+
+.hero {
+  padding: 0 0 var(--hy-space-5);
+  max-width: 62ch;
+}
+
+.eyebrow {
+  margin: 0 0 var(--hy-space-2);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hy-eyebrow);
+}
+
+.title {
+  margin: 0;
+}
+
+.lead {
+  margin: var(--hy-space-3) 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--hy-text-2);
+}
+
+.lead a {
+  color: var(--hy-violet);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: var(--hy-space-4);
+  margin: 0;
+  padding: 0 0 var(--hy-space-6);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hy-line);
+  border-radius: var(--hy-radius-card);
+  color: var(--hy-text-1);
+  text-decoration: none;
+  transition: border-color var(--hy-dur) var(--hy-ease);
+}
+
+.card:hover {
+  border-color: var(--hy-line-2);
+}
+
+.card:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
+.media {
+  display: block;
+}
+
+/* Carte typographique, au format de la photo (16:10). 24px : plancher de la
+   police de titre. */
+.typo {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 10;
+  padding: var(--hy-space-4);
+  background: var(--hy-surface-2);
+  font-family: var(--hy-font-display);
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--hy-text-1);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--hy-space-3) var(--hy-space-4) var(--hy-space-4);
+}
+
+.cardTitle {
+  margin-top: 4px;
+  font-family: var(--hy-font-display);
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.when {
+  font-size: 16px;
+  color: var(--hy-text-1);
+}
+
+.meta {
+  font-size: 15px;
+  color: var(--hy-text-2);
+}
+
+.more {
+  margin-top: var(--hy-space-2);
+  font-weight: 700;
+  color: var(--hy-violet);
+}

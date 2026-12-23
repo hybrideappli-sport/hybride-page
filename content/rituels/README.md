@@ -69,6 +69,36 @@ Si tu le laisses vide, la phrase est fabriquée toute seule à partir du jour, d
 
 Remplis-le quand cette phrase automatique sonne faux — typiquement quand plusieurs champs valent « variable », comme pour les soirées. Vise une ou deux phrases, environ 150 caractères : au-delà, Google coupe.
 
+## Les fiches de sortie (depuis le 2026-12-23)
+
+Deux sortes de fiches, choisies par le champ `kind:` :
+
+- `kind: rendez-vous` — une sortie à jour et heure fixes (le run chill du mercredi, la piste du lundi, les soirées).
+- `kind: type` — une sortie sans horaire fixe (le trail, le vélo). La fiche décrit la sortie en général, et renvoie au planning pour les dates.
+
+`order:` donne la place dans la liste de la page « Les sorties » (1 en premier).
+
+Champs facultatifs — un champ vide n'affiche rien, jamais un « à venir » :
+
+| Champ | Exemple | Ce que ça affiche |
+|---|---|---|
+| `paces:` | `5'45 · 6'20 · 6'50 au kilomètre` | « Allures », à la place de « Niveau » |
+| `capacity:` | `30 personnes maximum` | « Jauge » |
+| `registration:` | `Le dimanche à 18h, pour la semaine suivante` | « Inscriptions » |
+| `meetingPhoto:` / `meetingPhotoAlt:` | `rdv-mourillon.jpg` | La photo de l'endroit exact du rendez-vous |
+| `routeImage:` / `routeAlt:` | `parcours-mourillon.jpg` | Le tracé du parcours — **une image**, jamais un lecteur Strava (il dépose des cookies tiers) |
+| `distance:` | `Environ 6 km` | Avec le dénivelé, sous « Le parcours » |
+| `elevation:` | `40 m de D+` | idem |
+| `after:` | `Bar ou plage au Mourillon` | « L'after » |
+| `afterSystematic:` | `oui` ou `non` | « À chaque sortie. » / « Pas à chaque sortie. » |
+| `usualPlaces:` | `Le Faron | Le mont Coudon` | Fiches « type » : lieux habituels, séparés par `|` |
+| `usualDistances:` | `Autour de 10 km | 400 m de D+` | Fiches « type » : distances courantes |
+| `gear:` | `Chaussures de trail | De l'eau` | Fiches « type » : matériel |
+
+Les photos (`meetingPhoto`, `routeImage`) se déposent dans le même dossier que les autres, avec le nom exact du fichier.
+
+La fiche affiche toute seule la **prochaine date** trouvée dans le planning, avec le bouton d'inscription Luma — et, juste avant, la mention que l'adhésion est obligatoire. Rien à saisir ici pour ça.
+
 ## Si un fichier ne s'affiche plus après une modification
 
-Le format est volontairement simple mais strict sur un point : les champs `title`, `activity`, `day`, `time`, `level` et `meetingPoint` (en haut du fichier) doivent tous avoir une valeur, sinon la page ne s'affiche pas. Si ça arrive, compare avec un autre fichier `.md` du dossier pour repérer ce qui manque, ou demande de l'aide.
+Le format est volontairement simple mais strict sur un point : les champs `title`, `activity`, `day`, `time`, `level` et `meetingPoint` (en haut du fichier) doivent tous avoir une valeur, sinon la page ne s'affiche pas. Pour une fiche `kind: type`, mets `Selon le planning` dans `day` et `time`, et `Annoncé avec chaque sortie` dans `meetingPoint`. Si ça arrive, compare avec un autre fichier `.md` du dossier pour repérer ce qui manque, ou demande de l'aide.

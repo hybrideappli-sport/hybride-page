@@ -43,6 +43,16 @@ const ACTIVITY_CLASS: Record<Activity, string> = {
  * - `meetingPoint` : le point de rendez-vous de l'occurrence, souvent plus précis
  *   que celui du rituel (« Parking du Yacht club, plage du Mourillon » contre
  *   « Le Mourillon »). Absent, on retombe sur celui du rituel.
+ * - `registration` (2026-12-23) : le bloc d'inscription — condition d'adhésion
+ *   puis bouton Luma. Placé APRÈS les informations pratiques et AVANT le récit
+ *   et les photos : on sait tout ce qu'il faut savoir quand on arrive au bouton,
+ *   sans avoir à traverser la galerie.
+ *
+ * Fiche de sortie (2026-12-23) : allures, jauge, ouverture des inscriptions,
+ * point de rendez-vous en photo, parcours (image statique, jamais un lecteur
+ * Strava), after. Pour une fiche « type » (trail, vélo) : lieux habituels,
+ * distances courantes, matériel, et le planning pour les dates. Chaque bloc
+ * n'apparaît que si son champ est rempli.
  */
 export function RitualBody({
   ritual,
@@ -50,25 +60,41 @@ export function RitualBody({
   showSchedule = false,
   photoFirstOnMobile = true,
   meetingPoint,
+  registration,
+  clubSlug,
 }: {
   ritual: RitualContent;
   heading: ReactNode;
   showSchedule?: boolean;
   photoFirstOnMobile?: boolean;
   meetingPoint?: string;
+  registration?: ReactNode;
+  clubSlug: string;
 }) {
   const { frontmatter, blocks } = ritual;
   const photoSrc = frontmatter.photo ? `/photos/${frontmatter.photo}` : undefined;
 
+  const isType = frontmatter.kind === "type";
+  const place = meetingPoint ?? frontmatter.meetingPoint;
+
   const facts: { label: string; value: string }[] = [];
-  if (showSchedule) {
+  if (showSchedule && !isType) {
     facts.push({ label: "Jour", value: frontmatter.day });
     facts.push({ label: "Horaire", value: frontmatter.time });
   }
-  facts.push({ label: "Niveau", value: frontmatter.level });
-  if (frontmatter.capacity) facts.push({ label: "Places", value: frontmatter.capacity });
-  facts.push({ label: "Rendez-vous", value: meetingPoint ?? frontmatter.meetingPoint });
+  if (frontmatter.paces) facts.push({ label: "Allures", value: frontmatter.paces });
+  else facts.push({ label: isType ? "Le rythme" : "Niveau", value: frontmatter.level });
+  if (frontmatter.capacity) facts.push({ label: "Jauge", value: frontmatter.capacity });
+  if (!isType) facts.push({ label: "Rendez-vous", value: place });
+  if (frontmatter.registration) facts.push({ label: "Inscriptions", value: frontmatter.registration });
   if (frontmatter.coach) facts.push({ label: "Encadrement", value: frontmatter.coach });
+
+  const hasRoute = Boolean(frontmatter.routeImage || frontmatter.distance || frontmatter.elevation);
+  const typeLists = [
+    { title: "Lieux habituels", items: frontmatter.usualPlaces },
+    { title: "Distances courantes", items: frontmatter.usualDistances },
+    { title: "Matériel", items: frontmatter.gear },
+  ].filter((l) => l.items.length > 0);
 
   return (
     <>
@@ -105,6 +131,77 @@ export function RitualBody({
           </div>
         )}
       </div>
+
+      {/* --- Informations de sortie, avant le récit. --- */}
+      {frontmatter.meetingPhoto || hasRoute || frontmatter.after || typeLists.length > 0 ? (
+        <div className={styles.practical}>
+          {frontmatter.meetingPhoto ? (
+            <section className={styles.practicalBlock} aria-labelledby="fiche-rdv">
+              <h2 id="fiche-rdv" className={styles.practicalTitle}>
+                Le point de rendez-vous
+              </h2>
+              <p className={styles.practicalText}>{place}</p>
+              <PhotoSlot ratio="16/10" radius="card" src={`/photos/${frontmatter.meetingPhoto}`} alt={frontmatter.meetingPhotoAlt} />
+            </section>
+          ) : null}
+
+          {hasRoute ? (
+            <section className={styles.practicalBlock} aria-labelledby="fiche-parcours">
+              <h2 id="fiche-parcours" className={styles.practicalTitle}>
+                Le parcours
+              </h2>
+              {frontmatter.distance || frontmatter.elevation ? (
+                <p className={styles.practicalText}>{[frontmatter.distance, frontmatter.elevation].filter(Boolean).join(" · ")}</p>
+              ) : null}
+              {frontmatter.routeImage ? (
+                <PhotoSlot ratio="16/10" radius="card" src={`/photos/${frontmatter.routeImage}`} alt={frontmatter.routeAlt} />
+              ) : null}
+            </section>
+          ) : null}
+
+          {frontmatter.after ? (
+            <section className={styles.practicalBlock} aria-labelledby="fiche-after">
+              <h2 id="fiche-after" className={styles.practicalTitle}>
+                L&rsquo;after
+              </h2>
+              <p className={styles.practicalText}>{frontmatter.after}</p>
+              {frontmatter.afterSystematic !== null ? (
+                <p className={styles.practicalNote}>{frontmatter.afterSystematic ? "À chaque sortie." : "Pas à chaque sortie."}</p>
+              ) : null}
+            </section>
+          ) : null}
+
+          {typeLists.map((l, i) => (
+            <section key={l.title} className={styles.practicalBlock} aria-labelledby={`fiche-liste-${i}`}>
+              <h2 id={`fiche-liste-${i}`} className={styles.practicalTitle}>
+                {l.title}
+              </h2>
+              <ul className={styles.practicalList}>
+                {l.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+
+          {isType ? (
+            <section className={styles.practicalBlock} aria-labelledby="fiche-dates">
+              <h2 id="fiche-dates" className={styles.practicalTitle}>
+                Les dates
+              </h2>
+              <p className={styles.practicalText}>
+                Chaque sortie a sa date, son heure et son point de départ dans{" "}
+                <Link href={`/club/${clubSlug}/planning`} className={styles.inlineLink}>
+                  le planning
+                </Link>
+                .
+              </p>
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+
+      {registration ? <div className={styles.registration}>{registration}</div> : null}
 
       <div className={styles.body}>
         {blocks.map((block, i) => {

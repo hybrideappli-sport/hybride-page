@@ -136,3 +136,58 @@
 .bivouac { background: var(--hy-tag-bg); color: var(--hy-tag); }
 .soirees { background: var(--hy-tag-bg); color: var(--hy-accent); }
 .communautaire { background: var(--hy-tag-bg); color: var(--hy-tag); }
+
+/* Fiche de sortie (2026-12-23) : informations pratiques en blocs, avant le
+   récit. Deux colonnes sur grand écran, une sur téléphone. */
+.practical {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--hy-space-5) var(--hy-space-6);
+  padding: var(--hy-space-5) 0;
+  border-top: 1px solid var(--hy-line);
+}
+
+.practicalBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hy-space-2);
+}
+
+/* Intitulé de bloc : police de texte (la police de titre ne descend pas sous 24px). */
+.practicalTitle {
+  margin: 0;
+  font-family: var(--hy-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hy-eyebrow);
+}
+
+.practicalText {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--hy-text-1);
+}
+
+.practicalNote {
+  margin: 0;
+  font-size: 15px;
+  color: var(--hy-text-2);
+}
+
+.practicalList {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--hy-text-1);
+}
+
+/* Bloc d'inscription : condition d'adhésion puis bouton Luma. */
+.registration {
+  padding: var(--hy-space-5) 0;
+  border-top: 1px solid var(--hy-line);
+  scroll-margin-top: 96px;
+}

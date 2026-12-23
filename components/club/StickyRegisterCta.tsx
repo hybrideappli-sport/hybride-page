@@ -54,10 +54,16 @@ export function StickyRegisterCta({ lumaUrl, startsAtIso, watchId }: { lumaUrl: 
   if (!lumaUrl) return null;
   if (now >= new Date(startsAtIso).getTime()) return null;
 
+  /*
+   * Le bandeau ne mène PLUS directement à Luma (2026-12-23) : il fait
+   * descendre jusqu'au bloc d'inscription, où la condition d'adhésion se lit
+   * juste avant le vrai bouton. Sans quoi on pouvait s'inscrire depuis le haut
+   * de la page sans jamais voir que l'adhésion est obligatoire.
+   */
   return (
     <div className={`${styles.bar} ${realCtaVisible ? styles.barHidden : ""}`}>
-      <Button href={lumaUrl} target="_blank" rel="noopener noreferrer" className={styles.button}>
-        S&rsquo;inscrire sur Luma ↗
+      <Button href={`#${watchId}`} className={styles.button}>
+        S&rsquo;inscrire ↓
       </Button>
     </div>
   );

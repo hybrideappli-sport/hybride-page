@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
 import { CLUB } from "@/lib/config";
-import { getAllRituals } from "@/lib/rituals/content";
+import { getWeeklyRituals } from "@/lib/rituals/content";
 import styles from "./not-found.module.css";
 
 /**
@@ -21,7 +21,7 @@ import styles from "./not-found.module.css";
  * du tableur : cette page est le filet, pas le fonctionnement normal.
  */
 export default function EventNotFound() {
-  const rituals = getAllRituals();
+  const rituals = getWeeklyRituals();
 
   return (
     <div className={styles.wrap}>
