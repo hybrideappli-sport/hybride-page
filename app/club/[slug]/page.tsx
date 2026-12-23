@@ -14,9 +14,11 @@ import { RitualRow } from "@/components/club/RitualRow";
 import { SweatPreorderOnly } from "@/components/club/SweatPreorderOnly";
 import { SweatPromo } from "@/components/club/SweatPromo";
 import { getAllActus, isLive } from "@/lib/actus/source";
+import { getAgendaEvents } from "@/lib/agenda/source";
 import { PARTNERS } from "@/lib/club/partners";
 import { getSweatPreorderPhase } from "@/lib/club/sweat-preorder";
 import { CLUB } from "@/lib/config";
+import { formatEventDateLong, formatEventTime } from "@/lib/format";
 import { getWeeklyRituals } from "@/lib/rituals/content";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
@@ -31,11 +33,12 @@ const STATS = [
   { figure: "1 €", label: "l’adhésion" },
 ] as const;
 
-/** Les quatre nouveautés de la mise à jour du 1er janvier. */
-const NEWS = ["Nouvelle identité visuelle", "Nouveau site", "Pilates une fois par mois", "Retour des sorties vélo"] as const;
 
 /** Actus sur l'accueil ; la suite est sur /club/[slug]/actus. */
 const HOME_ACTUS_MAX = 3;
+
+/** Prochaines sorties sur l'accueil ; la suite est sur /club/[slug]/planning. */
+const HOME_UPCOMING_MAX = 3;
 
 export const metadata = clubMetadata({
   title: "Hybride Club Toulon — club de running et multisport",
@@ -75,6 +78,12 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
   await connection();
   const now = new Date();
   const actus = (await getAllActus()).filter((a) => isLive(a, now)).slice(0, HOME_ACTUS_MAX);
+
+  // Les trois prochaines sorties datées, toutes activités confondues.
+  const upcoming = (await getAgendaEvents())
+    .filter((e) => new Date(e.startsAtIso).getTime() > now.getTime())
+    .sort((a, b) => a.startsAtIso.localeCompare(b.startsAtIso))
+    .slice(0, HOME_UPCOMING_MAX);
 
   // Créneaux des pôles : lus dans les rituels quand il y en a un (piste,
   // running), jamais réécrits ici. Les autres pôles n'ont pas de créneau fixe
@@ -155,22 +164,41 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
         </Section>
       </SweatPreorderOnly>
 
-      {/* Les nouveautés de la mise à jour du 1er janvier. */}
-      <Section surface="nuit" labelledBy="nouveautes-titre">
+      {/* Les prochaines sorties (2026-12-23) : le planning est la page la plus
+          consultée du site, il doit être à portée de main dès l'accueil. Les
+          trois prochaines dates du tableur, puis tout le planning. Remplace la
+          liste des nouveautés du 1er janvier, retirée à la demande du club. */}
+      <Section surface="nuit" labelledBy="prochaines-titre">
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>1er janvier</p>
-          <h2 id="nouveautes-titre">Ce qui change cette saison</h2>
+          <p className={styles.eyebrow}>Planning</p>
+          <h2 id="prochaines-titre">Les prochaines sorties</h2>
         </div>
-        <ol className={styles.news}>
-          {NEWS.map((item, i) => (
-            <li key={item} className={styles.newsItem}>
-              <span className={styles.newsIndex} aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className={styles.newsTitle}>{item}</span>
-            </li>
-          ))}
-        </ol>
+        {upcoming.length > 0 ? (
+          <ul className={styles.upcoming}>
+            {upcoming.map((event) => (
+              <li key={event.slug}>
+                <Link href={`/club/${CLUB.slug}/sorties/${event.slug}`} className={styles.upcomingRow}>
+                  <span className={styles.upcomingDate}>
+                    {formatEventDateLong(event.startsAtIso)} · {formatEventTime(event.startsAtIso)}
+                  </span>
+                  <span className={styles.upcomingTitle}>{event.shortTitle ?? event.title ?? event.activityLabelText}</span>
+                  <span className={styles.upcomingMeta}>
+                    <Tag variant={event.activity}>{event.activityLabelText}</Tag>
+                    <span className={styles.upcomingArrow} aria-hidden="true">
+                      →
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          // Aucune date publiée : on le dit simplement, et le bouton reste.
+          <p className={styles.lead}>Les prochaines dates arrivent bientôt dans le planning.</p>
+        )}
+        <div className={styles.sectionCta}>
+          <Button href={`/club/${CLUB.slug}/planning`}>Tout le planning</Button>
+        </div>
       </Section>
 
       {/* Les pôles et leur créneau. */}

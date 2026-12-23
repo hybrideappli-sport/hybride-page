@@ -141,44 +141,63 @@
   }
 }
 
-/* Nouveautés : une liste numérotée à filets ------------------------------ */
+/* Prochaines sorties : des lignes à filets, toute la ligne cliquable. */
 
-.news {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: var(--hy-space-6);
+.upcoming {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.newsItem {
-  display: flex;
-  align-items: baseline;
-  gap: var(--hy-space-3);
-  padding: var(--hy-space-3) 0;
   border-top: 1px solid var(--hy-line);
 }
 
-.newsIndex {
-  flex: 0 0 auto;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  font-variant-numeric: tabular-nums;
-  color: var(--hy-eyebrow);
+.upcomingRow {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto;
+  gap: var(--hy-space-1) var(--hy-space-4);
+  align-items: center;
+  min-height: 64px;
+  padding: var(--hy-space-2) 0;
+  border-bottom: 1px solid var(--hy-line);
+  color: var(--hy-text-1);
+  text-decoration: none;
 }
 
-.newsTitle {
+.upcomingRow:hover .upcomingTitle {
+  color: var(--hy-violet);
+}
+
+.upcomingRow:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
+.upcomingDate {
+  font-size: 15px;
+  color: var(--hy-text-2);
+}
+
+.upcomingTitle {
   font-size: 19px;
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--hy-text-1);
+  font-weight: 700;
+}
+
+.upcomingMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hy-space-2);
+}
+
+.upcomingArrow {
+  color: var(--hy-violet);
 }
 
 @media (max-width: 700px) {
-  .news {
-    grid-template-columns: 1fr;
+  .upcomingRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .upcomingDate {
+    grid-column: 1 / -1;
   }
 }
 

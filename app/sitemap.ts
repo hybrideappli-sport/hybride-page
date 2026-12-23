@@ -47,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Index des sorties récurrentes (2026-12-23), puis chaque fiche.
     `${club}/rituels`,
+    `${club}/premiere-fois`,
     ...getAllRituals().map((r) => `${club}/rituels/${r.frontmatter.slug}`),
 
     /*

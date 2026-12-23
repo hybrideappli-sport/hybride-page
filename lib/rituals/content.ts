@@ -153,8 +153,8 @@ function parseInline(text: string): RitualInline[] {
   return parts;
 }
 
-/** Paragraphes séparés par une ligne vide — une ligne "## Titre" devient un sous-titre, une ligne "![alt](fichier.jpg)" devient une photo, "[texte](url)" dans un paragraphe devient un lien. */
-function parseBody(body: string): RitualBlock[] {
+/** Paragraphes séparés par une ligne vide — une ligne "## Titre" devient un sous-titre, une ligne "![alt](fichier.jpg)" devient une photo, "[texte](url)" dans un paragraphe devient un lien. Partagé avec les pages de contenu (lib/pages/content.ts). */
+export function parseBody(body: string): RitualBlock[] {
   const blocks: RitualBlock[] = [];
   for (const rawBlock of body.trim().split(/\r?\n\s*\r?\n/)) {
     const line = rawBlock.trim();

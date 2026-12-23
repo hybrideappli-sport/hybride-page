@@ -1,0 +1,54 @@
+/* « Première fois ? » — une page de lecture : une colonne, des sections
+   séparées par des filets, les actions en boutons. */
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--hy-space-4);
+}
+
+.content {
+  max-width: 64ch;
+  padding-bottom: var(--hy-space-6);
+}
+
+.eyebrow {
+  margin: 0 0 var(--hy-space-2);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hy-accent);
+}
+
+.title {
+  margin: 0 0 var(--hy-space-3);
+}
+
+.heading {
+  margin: var(--hy-space-6) 0 var(--hy-space-3);
+  padding-top: var(--hy-space-4);
+  border-top: 1px solid var(--hy-line);
+  font-size: clamp(26px, 3vw, 32px);
+}
+
+.paragraph {
+  margin: 0 0 var(--hy-space-3);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--hy-text-2);
+}
+
+.action {
+  margin: var(--hy-space-4) 0 0;
+}
+
+.link {
+  color: var(--hy-violet);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.link:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}

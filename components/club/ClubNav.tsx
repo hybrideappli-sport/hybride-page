@@ -15,8 +15,8 @@ import styles from "./ClubNav.module.css";
 /**
  * Menu burger retiré (2026-08-28), après test auprès de proches : beaucoup de
  * gens ne le voient pas et manquent le planning, la boutique et la page club.
- * Entrées depuis le 2026-12-23 : Les sorties · Planning · Actus · Partenaires ·
- * Boutique · Le club, plus le bouton « Adhérer · 1 € ».
+ * Entrées depuis le 2026-12-23 : Les sorties · Planning · Première fois ? ·
+ * Actus · Partenaires · Boutique · Le club, plus le bouton « Adhérer · 1 € ».
  * C'est une convention de métier, pas une convention grand public. Les entrées
  * sont donc visibles sans clic.
  *
@@ -102,6 +102,7 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
 
   const sortiesHref = `/club/${clubSlug}/rituels`;
   const planningHref = `/club/${clubSlug}/planning`;
+  const firstTimeHref = `/club/${clubSlug}/premiere-fois`;
   const actusHref = `/club/${clubSlug}/actus`;
   const partenairesHref = `/club/${clubSlug}/partenaires`;
   const shopHref = `/club/${clubSlug}/shop`;
@@ -142,8 +143,7 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
          * entrées passent sur deux lignes de trois ; si un jour elles ne tiennent
          * plus, on raccourcit les libellés, on ne cache rien.
          *
-         * « Première fois » s'ajoutera ici avec sa page (lot 4) : jamais un lien
-         * vers une page qui n'existe pas encore.
+         * « Première fois ? » ajoutée le 2026-12-23, avec sa page.
          *
          * Les adresses ne changent pas : « Les sorties » mène à /rituels,
          * « Boutique » à /shop — des liens déjà partagés doivent continuer à
@@ -163,6 +163,11 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
           <li>
             <Link className={styles.link} href={planningHref} aria-current={current(planningHref)}>
               Planning
+            </Link>
+          </li>
+          <li>
+            <Link className={styles.link} href={firstTimeHref} aria-current={current(firstTimeHref)}>
+              Première fois ?
             </Link>
           </li>
           <li>
