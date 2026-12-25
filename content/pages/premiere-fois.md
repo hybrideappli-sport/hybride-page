@@ -8,7 +8,7 @@ Tu viens une première fois pour voir si ça te plaît, sans rien payer.
 
 Attention quand même : tant que tu n'es pas adhérent, l'assurance du club ne te couvre pas. S'il t'arrive un pépin pendant cette première sortie, tu n'es pas assuré par le club.
 
-Si tu reviens, l'adhésion devient obligatoire. C'est 1 € pour toute l'année, et ça t'assure à chaque sortie. Les sorties, elles, restent gratuites. Seul le pilates, une fois par mois, est payant : 15 €, avec un petit remontant après la séance.
+Si tu reviens, l'adhésion devient obligatoire. C'est 1 € pour toute l'année, et ça t'assure à chaque sortie. Les sorties, elles, restent gratuites. Seul le pilates, une fois par mois, est payant : 15 €, pause gourmande comprise.
 
 Sur HelloAsso, une contribution pour la plateforme est ajoutée d'office. Tu n'es pas obligé de la payer : clique sur « Modifier » et mets-la à zéro. Le club reçoit 1 € dans tous les cas.
 

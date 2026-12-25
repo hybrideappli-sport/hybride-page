@@ -75,7 +75,7 @@ export default async function ClubMembershipPage({ params }: { params: Promise<{
         <ul className={styles.list}>
           <li>Tu es couvert par l&rsquo;assurance du club sur les sorties.</li>
           <li>Tu es membre pour l&rsquo;année, pas pour une séance.</li>
-          <li>Les sorties restent gratuites, autant que tu veux, sauf le pilates mensuel (15 €, remontant compris).</li>
+          <li>Les sorties restent gratuites, autant que tu veux, sauf le pilates mensuel (15 €, pause gourmande comprise).</li>
         </ul>
       </section>
 

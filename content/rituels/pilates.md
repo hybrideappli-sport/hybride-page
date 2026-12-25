@@ -6,14 +6,14 @@ activity: pilates
 day: Une fois par mois
 time: Annoncée avec chaque séance
 level: Tous niveaux
-price: 15 €, remontant compris
+price: 15 €, pause gourmande comprise
 meetingPoint: Annoncé avec chaque séance
 mapsUrl:
 coach:
 photo:
 photoAlt:
-metaDescription: Une séance de pilates par mois avec le club, suivie d'un petit remontant sucré et healthy. 15 €, remontant compris.
-after: Un petit remontant sucré et healthy, compris dans le prix
+metaDescription: Une séance de pilates par mois avec le club, suivie d'une pause gourmande. 15 €, pause gourmande comprise.
+after: Une pause gourmande, sucrée et healthy, comprise dans le prix
 afterSystematic: oui
 ---
 
@@ -23,6 +23,6 @@ Une séance de pilates par mois avec le club. La date, l'heure et le lieu de cha
 
 ## Le tarif
 
-C'est la seule séance payante du club : 15 €, remontant compris. C'est un tarif très réduit par rapport aux autres cours de pilates.
+La séance est à 15 €, pause gourmande comprise. Nos événements doivent rester accessibles à tous les publics : c'est l'une des valeurs de notre asso, et c'est pourquoi nous avons choisi un petit prix. Le pilates est la seule séance payante du club.
 
 Le paiement se fait uniquement sur HelloAsso.

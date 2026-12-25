@@ -95,7 +95,7 @@ Champs facultatifs — un champ vide n'affiche rien, jamais un « à venir ». U
 | `afterSystematic:` | `oui` ou `non` | « À chaque sortie. » / « Pas à chaque sortie. » |
 | `listed:` | `non` | Sort la fiche des listes (/rituels, accueil) ; sa page répond toujours |
 | `audience:` | `Réservé aux femmes` | « Public », affiché dès la carte de la liste |
-| `price:` | `15 €, remontant compris` | « Tarif » d'une séance payante, affiché dès la carte de la liste |
+| `price:` | `15 €, pause gourmande comprise` | « Tarif » d'une séance payante, affiché dès la carte de la liste |
 | `matchTitle:` | `pink rox | danse fit` | Rattache la fiche aux sorties du planning dont le titre contient l'un de ces mots (au lieu du jour de la semaine) |
 | `usualPlaces:` | `Le Faron | Le mont Coudon` | Fiches « type » : lieux habituels, séparés par `|` |
 | `usualDistances:` | `Autour de 10 km | 400 m de D+` | Fiches « type » : distances courantes |

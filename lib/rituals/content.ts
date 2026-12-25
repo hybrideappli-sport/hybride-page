@@ -50,8 +50,8 @@ export interface RitualFrontmatter {
   /** Public, affiché dès la carte de la liste, ex. « Réservé aux femmes ». */
   audience: string | null;
   /**
-   * Tarif, pour une séance PAYANTE (2026-12-23, pilates : « 15 €, remontant
-   * compris »). Affiché dès la carte de la liste : les autres sorties sont
+   * Tarif, pour une séance PAYANTE (2026-12-23, pilates : « 15 €, pause
+   * gourmande comprise »). Affiché dès la carte de la liste : les autres sorties sont
    * gratuites, une séance payante ne doit pas se découvrir en cliquant.
    */
   price: string | null;
