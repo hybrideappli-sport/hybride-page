@@ -20,13 +20,23 @@ C'est en deux étapes, parce que GitHub sépare les fichiers de texte des fichie
 
 **Étape 1 — envoyer la photo :**
 
-1. Va dans le dossier des photos du site (pas de sous-dossier par rituel — tout est au même endroit, comme les autres photos du site) :
-   `github.com/hybrideappli-sport/hybride-page/tree/main/public/photos`
+Les photos sont rangées par dossier dans `public/photos/` (depuis le 2026-12-25) :
+
+| Dossier | Ce qu'il contient |
+|---|---|
+| `disciplines/piste/`, `disciplines/social-run/`, `disciplines/pilates/`, `disciplines/trail/`, `disciplines/velo/`, `disciplines/soirees/` | Les photos d'une fiche. `fiche.jpg` est la photo d'en-tête |
+| `actus/` | Les photos des actus (colonne « Photo » du tableur) |
+| `accueil/` | Le grand visuel de `/club/toulon` et les deux portes de la page d'accueil du site |
+| `logos/` | Les logos Hybride |
+| `shop/` | La boutique |
+
+Les photos du stade (`disciplines/piste/stade-*.jpg`) servent aussi à la boutique : ne les renomme pas.
+
+1. Va dans le dossier de la discipline, par exemple :
+   `github.com/hybrideappli-sport/hybride-page/tree/main/public/photos/disciplines/trail`
 2. Clique sur **"Add file" → "Upload files"**.
 3. Glisse ta photo dans la fenêtre (idéalement déjà compressée, quelques centaines de Ko à 1-2 Mo — pas un export brut d'appareil photo, ça ralentirait le site).
-4. Donne-lui un nom qui commence par le nom du rituel, pour que ça reste lisible dans un dossier commun à tout le site : `piste-hero.jpg`, `piste-1.jpg`, `piste-2.jpg`... ou `run-chill-hero.jpg`, `run-chill-1.jpg`, etc.
-
-   Une exception existe depuis le 2026-09-15 : les photos du shooting merch prises au stade s'appellent `stade-*.jpg`, parce qu'elles servent à la fois la page du rituel piste et la boutique. Les nommer `piste-*` aurait été trompeur là-bas. La règle vaut donc pour les photos propres à un rituel ; une photo partagée prend un nom qui décrit ce qu'elle montre.
+4. Donne-lui un nom court, en minuscules, sans espace ni accent : `trail-1.jpg`, `trail-2.jpg`…
 5. Commit.
 
 **Étape 2 — l'ajouter à la page :**
@@ -34,14 +44,14 @@ C'est en deux étapes, parce que GitHub sépare les fichiers de texte des fichie
 Retourne éditer le fichier `.md` du rituel (voir ci-dessus), et ajoute une ligne comme celle-ci, sur son propre paragraphe (ligne vide avant et après) :
 
 ```
-![Description courte de la photo](nom-du-fichier.jpg)
+![Description courte de la photo](disciplines/trail/trail-1.jpg)
 ```
 
-Le texte entre crochets est ce qu'un lecteur d'écran lira à la place de l'image — décris ce qu'on voit, pas "photo 3". Le nom entre parenthèses doit être exactement celui du fichier envoyé à l'étape 1.
+Le texte entre crochets est ce qu'un lecteur d'écran lira à la place de l'image — décris ce qu'on voit, pas "photo 3". Entre parenthèses : le dossier puis le nom du fichier envoyé à l'étape 1, exactement (majuscules comprises).
 
 ## La photo d'en-tête et la vignette de liste
 
-Le champ `photo:` en haut du fichier (dans les `---`) sert à deux endroits : la miniature affichée sur `/club/toulon` et la photo en haut de la page du rituel. Mets-y le nom du fichier envoyé dans le dossier de photos, par exemple `photo: piste-hero.jpg`. `photoAlt:` est sa description pour un lecteur d'écran.
+Le champ `photo:` en haut du fichier (dans les `---`) sert à deux endroits : la miniature affichée sur `/club/toulon` et la photo en haut de la page du rituel. Mets-y le chemin du fichier dans le dossier de photos, par exemple `photo: disciplines/piste/fiche.jpg`. `photoAlt:` est sa description pour un lecteur d'écran.
 
 ## Ajouter un lien dans un texte
 
@@ -108,3 +118,24 @@ La fiche affiche toute seule la **prochaine date** trouvée dans le planning, av
 ## Si un fichier ne s'affiche plus après une modification
 
 Le format est volontairement simple mais strict sur un point : les champs `title`, `activity`, `day`, `time`, `level` et `meetingPoint` (en haut du fichier) doivent tous avoir une valeur, sinon la page ne s'affiche pas. Pour une fiche `kind: type`, mets `Selon le planning` dans `day` et `time`, et `Annoncé avec chaque sortie` dans `meetingPoint`. Si ça arrive, compare avec un autre fichier `.md` du dossier pour repérer ce qui manque, ou demande de l'aide.
+
+## Les pages « Première fois ? » et « Le club » (dossier `content/pages/`)
+
+Deux pages du site vivent dans `content/pages/`, au même format que les fiches mais **sans en-tête `---`** :
+
+- `premiere-fois.md` → `/club/toulon/premiere-fois` : **comment on vient** (inscription, adhésion, niveau, lieu, matériel, after, mineurs) ;
+- `le-club.md` → `/club/toulon/le-club` : **qui on est** (l'origine, le bureau, comment le programme se décide).
+
+Ne mets pas la même information aux deux endroits : si elle est déjà dans l'une, fais un lien vers l'autre (`[Première fois ?](/club/toulon/premiere-fois)`).
+
+La première ligne, `# …`, est le titre de la page. Ensuite, comme les fiches : `## ` pour un sous-titre, une ligne vide entre deux paragraphes, `[texte](adresse)` pour un lien. Un paragraphe qui commence par `[À COMPLÉTER` ne s'affiche pas.
+
+Les mots entre accolades ne sont pas du texte, ne les modifie pas :
+
+| Écrit dans le fichier | Ce que la page affiche |
+|---|---|
+| `{adhérents}` | Le nombre d'adhérents. Il se change **à un seul endroit**, `lib/club/figures.ts` (`MEMBER_COUNT`), et l'accueil comme « Le club » se mettent à jour ensemble |
+| `{pastilles}` (seul sur sa ligne, `le-club.md`) | Les pastilles de toutes les activités, avec leurs couleurs |
+| `{réseaux}` (seul sur sa ligne, `le-club.md`) | Les liens Instagram, Strava et HelloAsso |
+
+Tu peux déplacer `{pastilles}` ou `{réseaux}` ailleurs dans la page, ou les retirer. Sur `le-club.md`, ne nomme aucun membre du bureau (les rôles, jamais les personnes) et ne colle jamais le lien d'invitation d'un groupe WhatsApp.

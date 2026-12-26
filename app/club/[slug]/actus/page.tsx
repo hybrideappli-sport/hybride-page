@@ -13,7 +13,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Actus — Hybride Club Toulon",
-  description: "Les nouvelles du club Hybride à Toulon : concours, annonces, événements à venir.",
+  description: "Les nouvelles du social club Hybride à Toulon : concours, annonces, événements à venir.",
   path: "/club/toulon/actus",
 });
 

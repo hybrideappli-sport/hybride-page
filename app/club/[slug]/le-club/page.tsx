@@ -1,4 +1,3 @@
-import { Bike, Mountain, SportShoe, Sun } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -7,31 +6,39 @@ import { BackToClub } from "@/components/club/BackToClub";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
 import { CLUB } from "@/lib/config";
+import { getContentPage, marker } from "@/lib/pages/content";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
-  title: "Un club multisport à Toulon — Hybride Club Toulon",
-  description: "Piste, social run, trail, vélo, rando et bivouac, pilates : on ne s'enferme pas dans une discipline. Comment nous rejoindre à Toulon.",
+  title: "Un social club sportif à Toulon — Hybride Club Toulon",
+  description:
+    "Hybride, un social club sportif né à Toulon entre nouveaux arrivants qui voulaient se faire des amis : son histoire, qui le fait tourner, comment les adhérents proposent leurs sorties.",
   path: "/club/toulon/le-club",
 });
 
 /**
- * Présentation du club + "Nous rejoindre" (US-XX, 2026-08-21) : sur sa propre
- * page plutôt que sur /club/[slug], qui reste le hub (hero, rituels, photos,
- * CTA) atteint depuis la porte "Le club" de la page marketing. La nav "Le
- * club" pointe ici, pas vers le hub — voir ClubNav.tsx.
+ * « Le club » (refonte du 2026-12-25) — QUI on est : l'origine, le bureau,
+ * comment le programme se décide. « Comment je viens » (inscription,
+ * adhésion, niveau, lieu, after, mineurs) est sur /premiere-fois : rien de
+ * cette page-là ne se répète ici, on y renvoie.
  *
- * Icônes d'en-tête purement décoratives (aria-hidden) : une par discipline,
- * lucide-react (déjà en dépendance, pas de nouveau paquet — vérifié que
- * SportShoe/Bike/Sun/Mountain existent avant de les utiliser ; Waves, la vague de
- * la nage, retirée le 2026-12-23). Animées
- * en CSS pur (page.module.css), désactivées par la règle globale
- * prefers-reduced-motion de globals.css — rien à dupliquer ici.
+ * Le texte vit dans content/pages/le-club.md (lib/pages/content.ts). Deux
+ * paragraphes y sont des emplacements, pas du texte :
+ * - `{pastilles}` : toutes les activités, ordre alphabétique, code couleur
+ *   (Tag.tsx) — la même liste que le planning ;
+ * - `{réseaux}` : Instagram, Strava, HelloAsso.
+ *
+ * CE QUE LA PAGE NE DIT PAS, à ne pas y ajouter : aucun nom ni photo d'un
+ * membre du bureau (les rôles, jamais les personnes) ; aucun lien vers le
+ * groupe WhatsApp (il est nommé, pas ouvert : une page publique n'ouvre pas un
+ * groupe privé) ; ni assemblée générale ni vote.
  */
 export default async function ClubAboutPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (slug !== CLUB.slug) notFound();
+
+  const page = getContentPage("le-club");
 
   return (
     <div className={styles.wrap}>
@@ -39,148 +46,58 @@ export default async function ClubAboutPage({ params }: { params: Promise<{ slug
 
       <BackToClub clubSlug={CLUB.slug} />
 
-      <div className={styles.hero}>
-        <div className={styles.heroIcons} aria-hidden="true">
-          <SportShoe className={`${styles.icon} ${styles.iconFloat}`} strokeWidth={1.5} />
-          <Bike className={`${styles.icon} ${styles.iconRock}`} strokeWidth={1.5} />
-          <Sun className={`${styles.icon} ${styles.iconSpin}`} strokeWidth={1.5} />
-          {/* Vague retirée le 2026-12-23 : la nage ne fait plus partie des activités du club. */}
-          <Mountain className={`${styles.icon} ${styles.iconFloatSlow}`} strokeWidth={1.5} />
-        </div>
+      <div className={styles.content}>
         <p className={styles.eyebrow}>Le club</p>
-        <h1 className={styles.title}>Un club multisport, à Toulon.</h1>
-      </div>
-
-      <div className={styles.about}>
-        <div className={styles.activities}>
-          {/* Toutes les activités, dans l'ordre alphabétique, avec leur code
-              couleur (2026-12-23) : même liste et mêmes noms que le planning. */}
-          {ACTIVITIES_SORTED.map((code) => (
-            <Tag key={code} variant={code}>
-              {activityLabel[code]}
-            </Tag>
+        {/* Titre sur deux lignes, la seconde en violet et en italique, comme
+            l'accroche de l'accueil : coupé à la première virgule du titre. */}
+        <h1 className={styles.title}>
+          {titleLines(page.title).map((line, i) => (
+            <span key={i} className={i === 1 ? styles.titleEmphasis : undefined}>
+              {line}
+            </span>
           ))}
-        </div>
-        <p>On ne s&rsquo;enferme pas dans une discipline : on fait ce dont on a envie, quand on en a envie.</p>
-        <p>
-          Les rituels sont fixes — la piste du lundi, le run du mercredi. Le club programme aussi des sorties à l&rsquo;avance : trails,
-          bivouacs, sorties vélo, tournois, à retrouver sur le{" "}
-          <Link href={`/club/${CLUB.slug}/planning`}>planning</Link>, qui fait foi pour les dates. Et le reste part des membres :
-          quelqu&rsquo;un propose une sortie, deux ou trois disent oui, et c&rsquo;est parti — souvent le jour même. Il se passe quelque
-          chose presque tous les jours, autant par le programme que par le groupe.
-        </p>
-        <p>Ce qu&rsquo;on cherche ici, c&rsquo;est simple : bien s&rsquo;entourer.</p>
-        <p>
-          La première fois, tu viens en découverte : rien à payer, rien à signer. Mais sans adhésion, l&rsquo;assurance du club ne te
-          couvre pas. Ensuite, l&rsquo;adhésion devient obligatoire : 1 €, ça t&rsquo;assure à l&rsquo;année. Les sorties, elles, restent
-          gratuites, sauf le pilates mensuel (15 €, pause gourmande comprise).{" "}
-          <Link href={`/club/${CLUB.slug}/adherer`}>Comment adhérer</Link>.
-        </p>
+        </h1>
+
+        {page.blocks.map((block, i) => {
+          const k = `b${i}`;
+          if (block.type === "heading") {
+            return (
+              <h2 key={k} className={styles.heading}>
+                {block.text}
+              </h2>
+            );
+          }
+          if (block.type === "image") return null;
+
+          const slot = marker(block);
+          if (slot === "pastilles") {
+            return (
+              <div key={k} className={styles.activities}>
+                {ACTIVITIES_SORTED.map((code) => (
+                  <Tag key={code} variant={code}>
+                    {activityLabel[code]}
+                  </Tag>
+                ))}
+              </div>
+            );
+          }
+          if (slot === "réseaux") return <Follow key={k} />;
+
+          return (
+            <p key={k} className={styles.paragraph}>
+              {block.parts.map((part, j) =>
+                typeof part === "string" ? (
+                  part
+                ) : (
+                  <Link key={j} href={part.href} className={styles.link}>
+                    {part.text}
+                  </Link>
+                ),
+              )}
+            </p>
+          );
+        })}
       </div>
-
-      <section className={styles.join}>
-        <h2 className={styles.joinTitle}>Nous rejoindre</h2>
-
-        <div className={styles.joinList}>
-          <div className={styles.joinItem}>
-            <p className={`${styles.joinLabel} ${styles.whatsappLabel}`}>WhatsApp</p>
-            <p className={styles.joinText}>
-              Le lien du groupe arrive à l&rsquo;inscription à une sortie sur Luma. C&rsquo;est là que s&rsquo;organisent les afters et
-              tout ce qui ne rentre pas dans le programme.
-            </p>
-          </div>
-
-          {CLUB.stravaUrl ? (
-            <div className={styles.joinItem}>
-              <p className={styles.joinLabel}>Strava</p>
-              <p className={styles.joinText}>
-                <a href={CLUB.stravaUrl} target="_blank" rel="noopener noreferrer" className={`${styles.outLink} ${styles.strava}`}>
-                  Le club sur Strava ↗
-                </a>
-              </p>
-            </div>
-          ) : null}
-
-          {CLUB.instagramUrl ? (
-            <div className={styles.joinItem}>
-              <p className={styles.joinLabel}>Instagram</p>
-              <p className={styles.joinText}>
-                <a
-                  href={CLUB.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${styles.outLink} ${styles.instagram}`}
-                >
-                  Le club sur Instagram ↗
-                </a>
-              </p>
-            </div>
-          ) : null}
-
-          {CLUB.helloAssoUrl ? (
-            <div className={styles.joinItem}>
-              <p className={styles.joinLabel}>Soutenir le club</p>
-              <p className={styles.joinText}>
-                <a
-                  href={CLUB.helloAssoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${styles.outLink} ${styles.helloasso}`}
-                >
-                  Faire un don sur HelloAsso ↗
-                </a>
-              </p>
-            </div>
-          ) : null}
-
-          <div className={styles.joinItem}>
-            <p className={styles.joinLabel}>Merch</p>
-            <p className={styles.joinText}>
-              Les premières pièces sont en préparation, rien n&rsquo;est encore en vente.{" "}
-              <Link href={`/club/${CLUB.slug}/shop`} className={styles.merchLink}>
-                Voir la boutique
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
-
-        <p className={styles.outboundNote}>↗ Les liens Strava, Instagram et HelloAsso ouvrent un autre site, dans un nouvel onglet.</p>
-      </section>
-
-      {/*
-       * Section distincte de « Nous rejoindre » : suivre le club et lui donner
-       * du temps sont deux démarches différentes, les mélanger brouillerait les
-       * deux.
-       *
-       * Aucun besoin nommé (2026-08-28) : une liste, même courte et formulée en
-       * actions, se lit comme des postes à pourvoir et enferme la proposition
-       * dans ce qu'elle énumère. L'appel reste donc ouvert — c'est la personne
-       * qui dit ce qu'elle sait faire, pas le club qui annonce ce qui lui
-       * manque.
-       *
-       * Lien mailto et jamais un formulaire : ce site ne collecte aucune donnée
-       * (politique de confidentialité), et rien ne justifie d'ajouter un
-       * sous-traitant pour quelques messages par mois.
-       */}
-      {CLUB.contactEmail ? (
-        <section className={styles.help}>
-          <h2 className={styles.joinTitle}>Donner un coup de main</h2>
-          <div className={styles.prose}>
-            <p>
-              Le club s&rsquo;organise à plusieurs. Si tu as une compétence, une envie ou un peu de temps, et que tu penses pouvoir
-              aider, écris à{" "}
-              <a
-                href={`mailto:${CLUB.contactEmail}?subject=${encodeURIComponent("Coup de main au club — Hybride Club Toulon")}`}
-                className={styles.outLink}
-              >
-                {CLUB.contactEmail}
-              </a>{" "}
-              — on verra ensemble ce que ça peut donner.
-            </p>
-          </div>
-        </section>
-      ) : null}
 
       <ClubFooter
         clubSlug={CLUB.slug}
@@ -191,5 +108,36 @@ export default async function ClubAboutPage({ params }: { params: Promise<{ slug
         instagramUrl={CLUB.instagramUrl}
       />
     </div>
+  );
+}
+
+/** « On vient pour le sport, on reste… » → les deux moitiés ; sans virgule, une seule ligne. */
+function titleLines(title: string): string[] {
+  const cut = title.indexOf(", ");
+  return cut === -1 ? [title] : [title.slice(0, cut) + ",", title.slice(cut + 2)];
+}
+
+/** « Nous suivre » : les liens sortants du club, inchangés depuis l'ancienne page. */
+function Follow() {
+  const links = [
+    CLUB.instagramUrl ? { label: "Instagram", href: CLUB.instagramUrl, text: "Le club sur Instagram ↗" } : null,
+    CLUB.stravaUrl ? { label: "Strava", href: CLUB.stravaUrl, text: "Le club sur Strava ↗" } : null,
+    CLUB.helloAssoUrl ? { label: "Soutenir le club", href: CLUB.helloAssoUrl, text: "Faire un don sur HelloAsso ↗" } : null,
+  ].filter((l) => l !== null);
+
+  return (
+    <>
+      <ul className={styles.follow}>
+        {links.map((l) => (
+          <li key={l.label} className={styles.followItem}>
+            <p className={styles.followLabel}>{l.label}</p>
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className={styles.outLink}>
+              {l.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className={styles.outboundNote}>↗ Ces liens ouvrent un autre site, dans un nouvel onglet.</p>
+    </>
   );
 }

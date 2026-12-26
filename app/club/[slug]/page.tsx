@@ -10,11 +10,11 @@ import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
 import { ActuCard } from "@/components/club/ActuCard";
 import { PartnerBand } from "@/components/club/PartnerBand";
-import { RitualRow } from "@/components/club/RitualRow";
 import { SweatPreorderOnly } from "@/components/club/SweatPreorderOnly";
 import { SweatPromo } from "@/components/club/SweatPromo";
 import { getAllActus, isLive } from "@/lib/actus/source";
 import { getAgendaEvents } from "@/lib/agenda/source";
+import { MEMBER_COUNT } from "@/lib/club/figures";
 import { PARTNERS } from "@/lib/club/partners";
 import { getSweatPreorderPhase } from "@/lib/club/sweat-preorder";
 import { CLUB } from "@/lib/config";
@@ -28,7 +28,8 @@ const ALL_ACTIVITIES = ACTIVITIES_SORTED;
 
 /** Bandeau de chiffres — valeurs données par le club (mise à jour du 1er janvier). */
 const STATS = [
-  { figure: "113", label: "adhérents" },
+  // Partagé avec la page « Le club » : lib/club/figures.ts.
+  { figure: String(MEMBER_COUNT), label: "adhérents" },
   // Calculé, jamais saisi : le nombre de disciplines (DISCIPLINES, Tag.tsx).
   { figure: String(DISCIPLINES.length), label: "sports" },
   { figure: "3", label: "sorties par semaine" },
@@ -49,8 +50,8 @@ function sportsWord(n: number): string {
 const HOME_UPCOMING_MAX = 3;
 
 export const metadata = clubMetadata({
-  title: "Hybride Club Toulon — club de running et multisport",
-  description: "Club de sport à Toulon : piste le lundi, social run le mercredi, trail, vélo, pilates. Toutes les allures. Première séance découverte, puis 1 € pour l'année.",
+  title: "Hybride Club Toulon — social club sportif",
+  description: "Social club sportif à Toulon : piste le lundi, social run le mercredi, trail, vélo, pilates. Des afters et des soirées entre membres. Première séance découverte, puis 1 € pour l'année.",
   path: "/club/toulon",
 });
 
@@ -59,16 +60,20 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
   if (slug !== CLUB.slug) notFound();
 
   /*
-   * « Ce qui revient chaque semaine » : les fiches `kind: rendez-vous`
-   * seulement (getWeeklyRituals). Le trail et le vélo en sont exclus PAR LEUR
+   * Les rendez-vous de la semaine (getWeeklyRituals) : ils ne servent plus
+   * qu'au créneau des pôles ci-dessous. La section « Ce qui revient chaque
+   * semaine » a quitté l'accueil le 2026-12-26 (client) : les sorties ont leur
+   * page, /rituels, et les prochaines dates sont déjà en haut de l'accueil.
+   *
+   * Seulement les fiches `kind: rendez-vous`. Le trail et le vélo en sont exclus PAR LEUR
    * FICHIER — `kind: type` dans content/rituels/trail.md et velo.md —, pas par
    * une liste de noms ici : ils n'ont pas de jour fixe à afficher (décision du
    * 2026-12-23, création de /rituels).
    *
    * LE JOUR OÙ LE TRAIL (ou le vélo) AURA UN CRÉNEAU FIXE : dans son fichier,
    * passer `kind: type` → `kind: rendez-vous`, et remplir `day:` (avec le nom
-   * du jour : « Samedi ») et `time:`. Il apparaîtra alors seul ici, et son
-   * créneau dans « Les pôles » ci-dessous. ATTENTION, effet de bord voulu mais
+   * du jour : « Samedi ») et `time:`. Son créneau apparaîtra alors dans
+   * « Les pôles » ci-dessous. ATTENTION, effet de bord voulu mais
    * à connaître : chaque sortie trail datée de ce jour-là affichera alors la
    * fiche à la place de ses infos du tableur (findRitualForEvent,
    * lib/rituals/content.ts) — vérifier que la fiche dit bien tout.
@@ -119,7 +124,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       <Section surface="nuit" relief={{ position: "35% 40%", zoom: 1, opacity: 0.13 }} className={styles.heroSection}>
         <div className={styles.hero}>
           <div className={styles.heroText}>
-            <p className={`${styles.eyebrow} ${styles.heroEyebrow}`}>{CLUB.city} · depuis 2026</p>
+            <p className={`${styles.eyebrow} ${styles.heroEyebrow}`}>Social club · {CLUB.city} · depuis 2026</p>
             <h1 className={styles.heroTitle}>
               <span>On vient pour le sport.</span>
               <span className={styles.heroEmphasis}>On reste pour l&rsquo;ambiance.</span>
@@ -132,7 +137,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
               ))}
             </div>
             <p className={`${styles.lead} ${styles.heroLead}`}>
-              Toutes les allures, tous les niveaux — et un after à chaque fois, au bar ou sur la plage.
+              Toutes les allures, tous les niveaux, et un after à chaque fois, au bar ou sur la plage.
             </p>
             <div className={styles.heroCta}>
               <Button href={`/club/${CLUB.slug}/planning`}>Voir le planning</Button>
@@ -147,7 +152,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
             ratio="4/5"
             radius="card"
             caption="photo — groupe au départ, format portrait 4:5"
-            src="/photos/hero-club.jpg"
+            src="/photos/accueil/hero-club.jpg"
             alt="Le groupe du club Hybride Toulon au départ d'une sortie"
           />
         </div>
@@ -250,35 +255,6 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
           </p>
         </Section>
       ) : null}
-
-      {/* Agenda : les rendez-vous de la semaine, puis le planning complet. */}
-      <Section
-        surface="nuit"
-        id="le-club"
-        labelledBy="agenda-titre"
-       
-      >
-        <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>Agenda</p>
-          <h2 id="agenda-titre">Ce qui revient chaque semaine</h2>
-        </div>
-        <div className={styles.ritualsList}>
-          {rituals.map((ritual) => (
-            <RitualRow
-              key={ritual.frontmatter.slug}
-              href={`/club/${CLUB.slug}/rituels/${ritual.frontmatter.slug}`}
-              title={ritual.frontmatter.title}
-              day={ritual.frontmatter.day}
-              activity={ritual.frontmatter.activity}
-              photoSrc={ritual.frontmatter.photo ? `/photos/${ritual.frontmatter.photo}` : null}
-              photoAlt={ritual.frontmatter.photoAlt}
-            />
-          ))}
-        </div>
-        <div className={styles.sectionCta}>
-          <Button href={`/club/${CLUB.slug}/planning`}>Tout l&rsquo;agenda</Button>
-        </div>
-      </Section>
 
       {/* Shop : texte et photo, sans aplat (2026-12-23 : moins de couleur). */}
       <Section surface="nuit" labelledBy="shop-titre">

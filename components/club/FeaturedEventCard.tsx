@@ -83,7 +83,7 @@ export function FeaturedEventCard({
   // Running ») et le titre disent déjà qui organise.
   const lockup = partner ? (
     <span className={styles.lockup} aria-hidden="true">
-      <Image src="/photos/logo-hybride-mark.png" alt="" width={144} height={200} unoptimized className={styles.hybrideMark} />
+      <Image src="/photos/logos/logo-hybride-mark.png" alt="" width={144} height={200} unoptimized className={styles.hybrideMark} />
       <span className={styles.times}>×</span>
       <PartnerLogo logo={partner.logo} size="lockup" />
     </span>

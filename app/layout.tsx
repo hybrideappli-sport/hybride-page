@@ -19,7 +19,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Hybride",
-  description: "Le club de sport Hybride à Toulon : sorties chaque semaine, toutes les allures.",
+  description: "Hybride, le social club sportif de Toulon : des sorties chaque semaine, des afters et des soirées entre membres.",
   /*
    * Installation sur l'écran d'accueil iOS (app/manifest.ts fait le reste ailleurs).
    * Safari ne lit `display: standalone` du manifeste que depuis iOS 15.4 ; ce bloc

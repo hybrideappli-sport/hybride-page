@@ -20,10 +20,9 @@
  * rendu seulement — réparti par séries, puis mélangé à chaque visite (voir
  * ShopCarousel).
  *
- * LES PHOTOS DU STADE VIVENT DANS public/photos/, PAS DANS shop/ : elles
- * servent aussi la page du rituel piste, dont le format de référence est un nom
- * de fichier à plat (voir `photo` dans lib/rituals/content.ts). Les référencer
- * ici par leur chemin complet évite d'en garder deux copies.
+ * LES PHOTOS DU STADE VIVENT DANS public/photos/disciplines/piste/, PAS DANS
+ * shop/ : elles servent aussi la fiche de la piste. Les référencer ici par
+ * leur chemin complet évite d'en garder deux copies.
  */
 
 /**
@@ -157,27 +156,27 @@ export const SHOP_PHOTOS: ShopPhoto[] = [
     series: "empreinte-logo",
   },
   {
-    src: "/photos/stade-duo-face.jpg",
+    src: "/photos/disciplines/piste/stade-duo-face.jpg",
     alt: "Deux membres du club sur la piste du stade, tee-shirt noir floqué Hybride Club Toulon et tee-shirt bleu au logo H",
     series: "stade-debout",
   },
   {
-    src: "/photos/stade-dos-collines.jpg",
+    src: "/photos/disciplines/piste/stade-dos-collines.jpg",
     alt: "Deux membres du club de dos sur la piste, floquage Hybride dans le dos, collines à l’horizon",
     series: "stade-debout",
   },
   {
-    src: "/photos/stade-tee-lavande.jpg",
+    src: "/photos/disciplines/piste/stade-tee-lavande.jpg",
     alt: "Un tee-shirt lavande du club posé à plat sur la piste d’athlétisme",
     series: "stade-tee-lavande",
   },
   {
-    src: "/photos/stade-assises.jpg",
+    src: "/photos/disciplines/piste/stade-assises.jpg",
     alt: "Deux membres du club assises sur la piste, tee-shirt noir et tee-shirt crème floqué Hot Girls Run",
     series: "stade-au-sol",
   },
   {
-    src: "/photos/stade-etirements.jpg",
+    src: "/photos/disciplines/piste/stade-etirements.jpg",
     alt: "Deux membres du club en étirements sur la piste, tee-shirt noir et tee-shirt crème floqué Hot Girls Run",
     series: "stade-au-sol",
   },

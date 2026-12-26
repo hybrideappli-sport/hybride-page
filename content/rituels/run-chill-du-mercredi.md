@@ -14,8 +14,8 @@ registration: Le dimanche à 18h, pour la semaine suivante
 meetingPoint: Sur le lieu de l'after, sauf exception annoncée sur WhatsApp
 mapsUrl:
 coach:
-photo: mercredi-hero.jpg
-photoAlt: Le groupe du club court avec le drapeau Hybride le long de la promenade du Mourillon, au coucher du soleil
+photo: disciplines/social-run/fiche.jpg
+photoAlt: Un coureur arrive avec le drapeau Hybride entre deux haies de membres du club qui l'applaudissent bras levés
 meetingPhoto:
 meetingPhotoAlt:
 routeImage:
@@ -48,12 +48,12 @@ Six kilomètres, c'est accessible à quelqu'un qui court un peu. Si tu débutes,
 
 ## En images
 
-![Le groupe accueille à bout de bras un coureur arrivant avec le drapeau Hybride](mercredi-2.jpg)
+![Le groupe accueille à bout de bras un coureur arrivant avec le drapeau Hybride](disciplines/social-run/mercredi-2.jpg)
 
-![Le porteur du drapeau Hybride en tête du groupe, sur le chemin de la sortie](mercredi-4.jpg)
+![Le porteur du drapeau Hybride en tête du groupe, sur le chemin de la sortie](disciplines/social-run/mercredi-4.jpg)
 
-![Le groupe s'étire au bord de l'eau après la sortie, coucher de soleil sur la baie](mercredi-3.jpg)
+![Le groupe s'étire au bord de l'eau après la sortie, coucher de soleil sur la baie](disciplines/social-run/mercredi-3.jpg)
 
-![Deux bières qui trinquent après la sortie](mercredi-1.jpg)
+![Deux bières qui trinquent après la sortie](disciplines/social-run/mercredi-1.jpg)
 
-![Le groupe réuni autour d'une table, after dans un bar du Mourillon](mercredi-5.jpg)
+![Le groupe réuni autour d'une table, after dans un bar du Mourillon](disciplines/social-run/mercredi-5.jpg)

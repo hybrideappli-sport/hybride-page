@@ -29,13 +29,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const ritual = getRitualBySlug(ritualSlug);
   if (!ritual) return {};
 
-  const { title, day, time, level, meetingPoint, metaDescription } = ritual.frontmatter;
+  const { title, day, time, level, meetingPoint, metaDescription, photo, photoAlt } = ritual.frontmatter;
   const phrases = [`${day}, ${time}.`, level ? `${level}.` : null, meetingPoint ? `Rendez-vous : ${meetingPoint}.` : null];
 
   return clubMetadata({
     title: `${title} — ${CLUB.name}`,
     description: metaDescription ?? phrases.filter(Boolean).join(" "),
     path: `/club/${CLUB.slug}/rituels/${ritualSlug}`,
+    // La photo de la fiche en aperçu de lien (WhatsApp, réseaux) : elle n'est
+    // plus affichée en haut de la page, mais c'est elle qu'on veut voir sur la
+    // carte d'un lien partagé. Sans photo, l'aperçu général du club.
+    image: photo ? { url: `/photos/${photo}`, alt: photoAlt } : undefined,
   });
 }
 
@@ -99,6 +103,7 @@ export default async function RitualPage({ params }: { params: Promise<{ slug: s
         clubSlug={CLUB.slug}
         registration={registration}
         showSchedule
+        showPhoto={false}
         heading={
           <>
             {/* Fiche sans activité (les soirées) : pas de pastille. */}

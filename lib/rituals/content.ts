@@ -74,9 +74,8 @@ export interface RitualFrontmatter {
   meetingPoint: string;
   mapsUrl: string | null;
   coach: string | null;
-  /** Nom de fichier sous public/photos/ (pas de sous-dossier — même convention à plat que le
-      reste du site, préfixée par rituel : piste-hero.jpg, run-chill-hero.jpg…). Vignette de
-      liste ET photo d'en-tête de page. */
+  /** Chemin sous public/photos/, rangé par discipline depuis le 2026-12-25 :
+      disciplines/piste/fiche.jpg. Vignette de liste ET photo d'en-tête de page. */
   photo: string | null;
   photoAlt: string;
   /**

@@ -1,6 +1,6 @@
 # Ta première sortie avec nous
 
-Une sortie te tente ? Voilà comment ça se passe, de l'inscription jusqu'à l'after.
+Une sortie te tente ? Voilà comment ça se passe, de l'inscription jusqu'à l'after, là où on fait vraiment connaissance.
 
 ## Pour ta première séance, pas besoin d'adhérer
 

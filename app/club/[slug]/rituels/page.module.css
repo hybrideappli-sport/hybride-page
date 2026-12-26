@@ -136,3 +136,71 @@
   font-weight: 700;
   color: var(--hy-text-1);
 }
+
+/* Téléphone (2026-12-26, retour du client : « les fiches sont trop grosses »).
+   Une carte pleine largeur avec une photo 16:10 faisait ~400px de haut : à
+   peine plus d'une sortie par écran. Sous 600px, la carte passe en ligne —
+   vignette à gauche, texte à droite. Titres à 24px : plancher de la police
+   de titre, comme partout ailleurs. */
+@media (max-width: 599px) {
+  .list {
+    grid-template-columns: 1fr;
+    gap: var(--hy-space-3);
+  }
+
+  .card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .media {
+    flex: 0 0 112px;
+    position: relative;
+  }
+
+  /* La vignette remplit la hauteur de la carte, quel que soit son texte.
+     `.media > div` l'emporte sur le ratio 16:10 de PhotoSlot. */
+  .media > div,
+  .typo {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .typo {
+    align-items: flex-end;
+    padding: var(--hy-space-2);
+    /* Décoratif (aria-hidden) : plus petit que les titres, pour que
+       « Communauté » tienne sur la vignette, coupé à la syllabe au besoin. */
+    font-size: 18px;
+    hyphens: auto;
+  }
+
+  .body {
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+    padding: var(--hy-space-3);
+  }
+
+  .cardTitle {
+    margin-top: 2px;
+    font-size: 24px;
+  }
+
+  .when,
+  .price {
+    font-size: 15px;
+  }
+
+  .meta,
+  .audience {
+    font-size: 13px;
+  }
+
+  /* Toute la carte est le lien : la ligne « Voir la fiche → » coûtait ~30px
+     par carte sans rien apprendre de plus. */
+  .more {
+    display: none;
+  }
+}

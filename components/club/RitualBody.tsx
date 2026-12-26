@@ -29,6 +29,11 @@ import styles from "./RitualBody.module.css";
  *   colonne unique (même composition que la page club). Sur une page de sortie
  *   c'est l'inverse : la date de l'occurrence doit être la première chose lue,
  *   pas une image qui la repousse sous le pli.
+ * - `showPhoto` (2026-12-26) : la photo d'en-tête (ou sa carte typographique).
+ *   Retirée de la page du rituel à la demande du client : on y tombe sur le
+ *   titre puis les informations pratiques. La photo du frontmatter y sert
+ *   encore d'image d'aperçu de lien (generateMetadata) et de vignette dans
+ *   /rituels. Gardée sur la page d'une sortie.
  * - `meetingPoint` : le point de rendez-vous de l'occurrence, souvent plus précis
  *   que celui du rituel (« Parking du Yacht club, plage du Mourillon » contre
  *   « Le Mourillon »). Absent, on retombe sur celui du rituel.
@@ -48,6 +53,7 @@ export function RitualBody({
   heading,
   showSchedule = false,
   photoFirstOnMobile = true,
+  showPhoto = true,
   meetingPoint,
   registration,
   clubSlug,
@@ -56,6 +62,7 @@ export function RitualBody({
   heading: ReactNode;
   showSchedule?: boolean;
   photoFirstOnMobile?: boolean;
+  showPhoto?: boolean;
   meetingPoint?: string;
   registration?: ReactNode;
   clubSlug: string;
@@ -90,7 +97,7 @@ export function RitualBody({
 
   return (
     <>
-      <div className={`${styles.hero} ${photoFirstOnMobile ? "" : styles.heroTextFirst}`}>
+      <div className={`${styles.hero} ${photoFirstOnMobile ? "" : styles.heroTextFirst} ${showPhoto ? "" : styles.heroNoPhoto}`}>
         <div className={styles.heroText}>
           {heading}
 
@@ -113,7 +120,7 @@ export function RitualBody({
         {/* Sans photo : carte typographique aux couleurs de l'activité, jamais un
             cadre gris « photo à venir » — qui se lirait comme une image cassée
             plutôt que comme un choix (2026-08-28, soirées Hybride). */}
-        {photoSrc ? (
+        {!showPhoto ? null : photoSrc ? (
           <PhotoSlot ratio="4/5" radius="card" bordered src={photoSrc} alt={frontmatter.photoAlt} />
         ) : (
           <div className={styles.typoCard} style={activityStyle(frontmatter.activity)} aria-hidden="true">

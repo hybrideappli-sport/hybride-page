@@ -13,7 +13,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Les sorties du club — Hybride Club Toulon",
-  description: "Les sorties récurrentes du club à Toulon : le social run du mercredi, la piste du lundi, le trail, le vélo, le pilates, Danse Fit et Pink Rox. Horaires, lieux, inscriptions.",
+  description: "Les sorties récurrentes du social club Hybride à Toulon : le social run du mercredi, la piste du lundi, le trail, le vélo, le pilates, Danse Fit et Pink Rox. Horaires, lieux, inscriptions.",
   path: "/club/toulon/rituels",
 });
 
@@ -46,7 +46,7 @@ export default async function RitualsIndexPage({ params }: { params: Promise<{ s
         <p className={styles.eyebrow}>Les sorties</p>
         <h1 className={styles.title}>Ce qui revient, chaque semaine ou presque</h1>
         <p className={styles.lead}>
-          Les rendez-vous fixes et les sorties qui reviennent. Les dates exactes sont dans{" "}
+          Les rendez-vous fixes du social club et les sorties qui reviennent. Les dates exactes sont dans{" "}
           <Link href={`/club/${CLUB.slug}/planning`}>le planning</Link>.
         </p>
       </div>

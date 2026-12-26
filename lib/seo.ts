@@ -20,10 +20,16 @@ export const SITE_URL = "https://www.hybride-club.fr";
 
 /**
  * Image d'aperçu de lien, 1200×630 (le ratio 1,91:1 attendu par WhatsApp et
- * Facebook). Recadrée depuis `public/photos/mercredi-hero.jpg`. Pour la
+ * Facebook). Recadrée depuis l'ancienne photo d'en-tête du social run (retirée du dépôt le 2026-12-25). Pour la
  * changer, il suffit de remplacer le fichier par une autre image aux mêmes
  * dimensions — aucun code à toucher.
  */
+/**
+ * Image d'aperçu. Dimensions facultatives : la photo d'une fiche de sortie
+ * (portrait, 2026-12-26) est servie telle quelle, les plateformes la recadrent.
+ */
+type OgImage = { url: string; width?: number; height?: number; alt?: string };
+
 const OG_IMAGE = {
   url: "/og/hybride-club-toulon.jpg",
   width: 1200,
@@ -56,7 +62,7 @@ export function clubMetadata({
    * fiche du sweat, dont le lien circule en stories et sur WhatsApp : l'aperçu
    * doit montrer le sweat, pas le groupe du mercredi.
    */
-  image?: typeof OG_IMAGE;
+  image?: OgImage;
 }): Metadata {
   return {
     title,
@@ -71,6 +77,9 @@ export function clubMetadata({
       description,
       images: [image],
     },
+    // Grande image aussi sur X / Twitter. Sans ce bloc, la carte y retombe sur
+    // le petit format « summary ».
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

@@ -41,7 +41,7 @@ export function ClubFooter({
         <Relief position="60% 85%" opacity={0.08} />
       </div>
       <p>
-        <strong>{clubName}</strong> — association loi 1901, {legalCity}.
+        <strong>{clubName}</strong>, social club sportif, association loi 1901, {legalCity}.
       </p>
       <SocialLinks stravaUrl={stravaUrl} instagramUrl={instagramUrl} />
 

@@ -24,8 +24,11 @@ import {
  *   PROGRAMME l'actu : invisible — page comprise — avant ce jour à 0h, Paris.
  * - Titre, Texte : obligatoires. Un retour à la ligne dans la cellule = un
  *   paragraphe. Texte brut : ni HTML ni mise en forme.
- * - Photo : chemin d'un fichier de public/photos/ (« mercredi-1.jpg »,
- *   « shop/duo-rochers.jpg »). Pas d'URL externe — décision du 2026-12-09 :
+ * - Photo : chemin d'un fichier de public/photos/ (« actus/roqfestival.jpg »,
+ *   « shop/duo-rochers.jpg »). Le nom seul suffit s'il est unique
+ *   (« roqfestival.jpg ») : il est cherché dans les sous-dossiers — les
+ *   photos ont été rangées par dossier le 2026-12-25, et les lignes déjà
+ *   saisies ne cassent pas. Pas d'URL externe — décision du 2026-12-09 :
  *   liens Instagram/Facebook signés qui expirent, partages Drive qui ne sont
  *   pas des images, IP des visiteurs envoyée à un tiers, quota d'optimisation
  *   Vercel. Fichier inconnu = actu sans photo, signalée dans les logs.
@@ -102,6 +105,15 @@ function parsePhoto(raw: string, warn: (msg: string) => void): string | null {
   const name = raw.trim().replace(/^\/?(?:public\/)?photos\//, "");
   if (!name) return null;
   if (KNOWN_PHOTOS.has(name)) return `/photos/${name}`;
+  // Nom seul (« roqfestival.jpg ») : retrouvé dans un sous-dossier s'il n'y en a qu'un.
+  if (!name.includes("/")) {
+    const matches = [...KNOWN_PHOTOS].filter((p) => p.endsWith(`/${name}`));
+    if (matches.length === 1) return `/photos/${matches[0]}`;
+    if (matches.length > 1) {
+      warn(`photo « ${name} » présente dans plusieurs dossiers (${matches.join(", ")}) : écrire le chemin complet, actu publiée sans photo`);
+      return null;
+    }
+  }
   warn(`photo « ${name} » introuvable dans public/photos/, actu publiée sans photo`);
   return null;
 }

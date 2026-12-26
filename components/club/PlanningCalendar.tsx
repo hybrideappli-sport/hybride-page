@@ -87,7 +87,7 @@ export function PlanningCalendar({ events, monthKey, clubSlug }: { events: Agend
           </p>
           <p>
             En attendant, les rituels du lundi et du mercredi restent fixes.{" "}
-            <Link href={`/club/${clubSlug}#le-club`}>Voir les rituels</Link>
+            <Link href={`/club/${clubSlug}/rituels`}>Voir les sorties</Link>
           </p>
         </div>
       ) : null}

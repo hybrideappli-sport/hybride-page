@@ -11,7 +11,7 @@ registration: Le dimanche à 18h, pour la semaine suivante
 meetingPoint: Piste du stade Léo Lagrange, Toulon
 mapsUrl: https://www.google.com/maps?q=43.1277111,5.9738709
 coach: Un coach du club, deux ans d'expérience en athlétisme avant de monter Hybride.
-photo: piste-general.jpg
+photo: disciplines/piste/fiche.jpg
 photoAlt: Trois membres du club courant sur la piste du stade, de nuit, sous les projecteurs
 meetingPhoto:
 meetingPhotoAlt:
@@ -37,12 +37,12 @@ Tous niveaux. Quelqu'un qui commence fait sa séance, quelqu'un qui prépare un 
 
 ## En images
 
-![Deux membres du club debout sur la piste, tee-shirts bleu et noir au logo H, gradins en arrière-plan](stade-duo-debout.jpg)
+![Deux membres du club debout sur la piste, tee-shirts bleu et noir au logo H, gradins en arrière-plan](disciplines/piste/stade-duo-debout.jpg)
 
-![Deux membres du club de dos sur la piste, floquage Hybride dans le dos, collines à l'horizon](stade-dos-collines.jpg)
+![Deux membres du club de dos sur la piste, floquage Hybride dans le dos, collines à l'horizon](disciplines/piste/stade-dos-collines.jpg)
 
-![Deux membres du club en étirements sur la piste, tee-shirt noir et tee-shirt crème floqué Hot Girls Run](stade-etirements.jpg)
+![Deux membres du club en étirements sur la piste, tee-shirt noir et tee-shirt crème floqué Hot Girls Run](disciplines/piste/stade-etirements.jpg)
 
-![Deux membres du club assises sur la piste, tee-shirt noir et tee-shirt crème floqué Hot Girls Run](stade-assises.jpg)
+![Deux membres du club assises sur la piste, tee-shirt noir et tee-shirt crème floqué Hot Girls Run](disciplines/piste/stade-assises.jpg)
 
-![Un tee-shirt lavande du club posé à plat sur la piste d'athlétisme](stade-tee-lavande.jpg)
+![Un tee-shirt lavande du club posé à plat sur la piste d'athlétisme](disciplines/piste/stade-tee-lavande.jpg)

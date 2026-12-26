@@ -8,8 +8,8 @@ import { rootMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
 export const metadata = rootMetadata({
-  title: "Hybride — le club de sport à Toulon et l'app d'entraînement",
-  description: "Deux façons de s'entraîner : le club de sport Hybride à Toulon, avec des sorties chaque semaine et toutes les allures, et un coach dans ta poche.",
+  title: "Hybride — le social club sportif de Toulon et l'app d'entraînement",
+  description: "Deux façons de s'entraîner : le social club sportif Hybride à Toulon, avec des sorties chaque semaine, des afters et des soirées, et un coach dans ta poche.",
   path: "/",
 });
 
@@ -44,15 +44,15 @@ export default function MarketingHomePage() {
           kicker="Le club · Toulon"
           title={
             <>
-              Le club
+              Le social
               <br />
-              de sport
+              club
             </>
           }
-          description="Des sorties chaque semaine à Toulon et ses alentours. Toutes les allures, tout le monde."
+          description="Du sport chaque semaine à Toulon et ses alentours, des afters et des soirées entre membres. Toutes les allures, tout le monde."
           goLabel="Voir le club →"
           photoCaption="photo plein cadre — groupe au départ · portrait 4:5"
-          photoSrc="/photos/porte-club.jpg"
+          photoSrc="/photos/accueil/porte-club.jpg"
           photoAlt="Groupe de coureurs du club Hybride Toulon portant le drapeau du club le long du bord de mer"
         />
         <Door
@@ -67,7 +67,7 @@ export default function MarketingHomePage() {
           description="Un coach IA qui construit ton plan d’entraînement et de nutrition, tous sports confondus, et l’ajuste à ce que tu vis vraiment."
           goLabel="Bientôt disponible"
           photoCaption="visuel plein cadre — écrans de l'app · portrait 4:5"
-          photoSrc="/photos/porte-app.png"
+          photoSrc="/photos/accueil/porte-app.png"
           photoAlt="Plusieurs écrans de l'application Hybride disposés en diagonale sur fond violet"
         />
       </div>

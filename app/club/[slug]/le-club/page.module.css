@@ -1,231 +1,113 @@
+/* « Le club » (refonte du 2026-12-25) — une page de lecture, sur le modèle de
+   « Première fois ? » : une colonne, des sections séparées par des filets.
+   Plus d'icônes d'en-tête : décoratives à côté d'un titre qui se lit seul. */
+
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 var(--hy-space-4);
 }
 
-/* padding-top a 0 : le lien « Retour au club » juste au-dessus porte
-   désormais la respiration entre la barre de navigation et le titre. Cumuler
-   les deux ajouterait 40px de vide avant le contenu principal. */
-.hero {
-  padding: 0 0 var(--hy-space-4);
-  max-width: 62ch;
-}
-
-/* Icônes décoratives, une par discipline (US couleur+vie, 2026-08-21) : petite
-   rangée discrète au-dessus du titre, plutôt qu'en fond ou collées au texte —
-   cette page n'a pas de photo dans son hero (contrairement au hub /club/[slug]),
-   c'est l'endroit le plus "vide" de la page club. Opacité réduite + violet de
-   l'accent : un repère décoratif, pas un second système de couleur. */
-.heroIcons {
-  display: flex;
-  gap: var(--hy-space-3);
-  margin-bottom: var(--hy-space-3);
-  color: var(--hy-violet);
-  opacity: 0.55;
-}
-
-.icon {
-  width: 26px;
-  height: 26px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .iconFloat {
-    animation: hy-icon-float 4s ease-in-out infinite;
-  }
-
-  .iconFloatSlow {
-    animation: hy-icon-float 6.5s ease-in-out infinite;
-    animation-delay: 0.6s;
-  }
-
-  .iconRock {
-    animation: hy-icon-rock 5s ease-in-out infinite;
-    animation-delay: 0.3s;
-  }
-
-  .iconSpin {
-    animation: hy-icon-spin 22s linear infinite;
-  }
-}
-
-@keyframes hy-icon-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-@keyframes hy-icon-rock {
-  0%,
-  100% {
-    transform: rotate(-6deg);
-  }
-  50% {
-    transform: rotate(6deg);
-  }
-}
-
-@keyframes hy-icon-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.eyebrow {
-  font-family: var(--hy-font-sans);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--hy-text-3);
-  margin: 0 0 var(--hy-space-2);
-}
-
-.title {
-  margin: 0;
-}
-
-.about {
-  display: flex;
-  flex-direction: column;
-  gap: var(--hy-space-3);
-  max-width: 62ch;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--hy-text-2);
+.content {
+  max-width: 64ch;
   padding-bottom: var(--hy-space-6);
 }
 
-.about a {
+.eyebrow {
+  margin: 0 0 var(--hy-space-2);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hy-accent);
+}
+
+.title {
+  margin: 0 0 var(--hy-space-4);
+}
+
+.title span {
+  display: block;
+}
+
+/* Seconde ligne du titre : violet italique, comme l'accroche de l'accueil. */
+.titleEmphasis {
+  color: var(--hy-violet);
+  font-style: italic;
+}
+
+.heading {
+  margin: var(--hy-space-6) 0 var(--hy-space-3);
+  padding-top: var(--hy-space-4);
+  border-top: 1px solid var(--hy-line);
+  font-size: clamp(26px, 3vw, 32px);
+}
+
+.paragraph {
+  margin: 0 0 var(--hy-space-3);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--hy-text-2);
+}
+
+.link {
   color: var(--hy-violet);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 4px;
 }
 
-.about a:hover {
-  filter: brightness(1.2);
-}
-
-/* Une pastille par activité, couleurs pilotées par la taxonomie de Tag.tsx
-   (refonte du 2026-08-28). */
+/* Une pastille par activité, couleurs de la taxonomie (Tag.tsx). */
 .activities {
   display: flex;
   flex-wrap: wrap;
   gap: var(--hy-space-2);
-}
-
-.join {
-  padding: var(--hy-space-5) 0 var(--hy-space-6);
-  border-top: 1px solid var(--hy-line);
-}
-
-.joinTitle {
   margin: 0 0 var(--hy-space-4);
 }
 
-.joinList {
+.follow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--hy-space-4);
-  max-width: 62ch;
+  gap: var(--hy-space-3);
 }
 
-.joinItem {
+.followItem {
   padding-bottom: var(--hy-space-3);
   border-bottom: 1px solid var(--hy-line);
 }
 
-.joinItem:last-child {
+.followItem:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.joinLabel {
-  font-family: var(--hy-font-sans);
+.followLabel {
+  margin: 0 0 6px;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--hy-text-3);
-  margin: 0 0 6px;
 }
 
-.joinText {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--hy-text-2);
-  margin: 0;
-}
-
-.joinText a {
-  color: var(--hy-text-2);
-}
-
-.joinText a:hover {
-  color: var(--hy-violet);
-}
-
-/* Lien sortant : soulignement + "↗" dans le texte plutôt qu'une icône de marque
-   (Strava/Instagram n'ont pas d'icône neutre dans lucide, cf. SocialLink.tsx —
-   ici, texte nommé en toutes lettres, décision explicite du 2026-08-21). */
+/* Lien sortant : soulignement + « ↗ » dans le texte, violet des liens — pas
+   de couleur ni d'icône de marque (charte, refonte 2026-12). */
 .outLink {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font-size: 17px;
   font-weight: 600;
-}
-
-.outLink:hover {
-  filter: brightness(1.2);
-}
-
-/* Liens sortants (Strava, Instagram, HelloAsso, WhatsApp) : depuis la refonte
-   2026-12, plus de couleurs de marque tierces — la charte n'en admet que six.
-   Ils prennent le violet des liens. .outLink.x (deux classes) : .joinText a a
-   une spécificité plus élevée qu'une seule classe. */
-.outLink.strava,
-.outLink.instagram,
-.outLink.helloasso,
-.whatsappLabel {
   color: var(--hy-violet);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:focus-visible,
+.outLink:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
 }
 
 .outboundNote {
+  margin: var(--hy-space-4) 0 0;
   font-size: 13px;
   color: var(--hy-text-3);
-  margin-top: var(--hy-space-4);
-}
-
-.help {
-  padding: var(--hy-space-5) 0 var(--hy-space-6);
-  border-top: 1px solid var(--hy-line);
-}
-
-.prose {
-  display: flex;
-  flex-direction: column;
-  gap: var(--hy-space-3);
-  max-width: 62ch;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--hy-text-2);
-}
-
-.prose p {
-  margin: 0;
-}
-
-/* Lien merch : il se démarquait par un dégradé animé hors charte. Depuis la
-   refonte, un soulignement épais dans la couleur des liens suffit. */
-.joinText a.merchLink {
-  font-weight: 600;
-  color: var(--hy-violet);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
 }

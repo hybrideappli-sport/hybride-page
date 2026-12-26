@@ -37,6 +37,13 @@
   }
 }
 
+/* Sans photo d'en-tête (page du rituel, 2026-12-26) : une seule colonne,
+   et l'encart d'informations suit le titre sans grand vide avant le texte. */
+.heroNoPhoto {
+  grid-template-columns: minmax(0, 68ch);
+  padding-bottom: var(--hy-space-5);
+}
+
 .title {
   margin: var(--hy-space-2) 0 var(--hy-space-4);
 }

@@ -10,8 +10,8 @@ price: 15 €, pause gourmande comprise
 meetingPoint: Annoncé avec chaque séance
 mapsUrl:
 coach:
-photo:
-photoAlt:
+photo: disciplines/pilates/fiche.jpg
+photoAlt: Une salle de pilates aux machines alignées sous des arches blanches, en fin de journée
 metaDescription: Une séance de pilates par mois avec le club, suivie d'une pause gourmande. 15 €, pause gourmande comprise.
 after: Une pause gourmande, sucrée et healthy, comprise dans le prix
 afterSystematic: oui

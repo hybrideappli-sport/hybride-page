@@ -41,7 +41,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: CLUB.name,
     short_name: "Hybride",
-    description: "Le club de sport Hybride à Toulon : planning des sorties, rituels de la semaine et adhésion.",
+    description: "Hybride, le social club sportif de Toulon : planning des sorties, rituels de la semaine et adhésion.",
     lang: "fr",
     start_url: `/club/${CLUB.slug}`,
     scope: "/",
