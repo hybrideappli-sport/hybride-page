@@ -37,12 +37,8 @@ import styles from "./ClubNav.module.css";
 const ACTUS_RECENT_DAYS = 7;
 
 export function ClubNav({ clubSlug }: { clubSlug: string }) {
-  // Masqué sur la page d'adhésion elle-même : le bouton y pointerait vers la page
-  // courante, et il s'ajouterait au bouton de la page plus à la barre fixe mobile
-  // — trois fois la même action à l'écran.
   const joinHref = `/club/${clubSlug}/adherer`;
   const pathname = usePathname() ?? "";
-  const onJoinPage = pathname === joinHref;
 
   /*
    * Mise en avant du lien « Shop » jusqu'à SHOP_NAV_HIGHLIGHT_UNTIL.
@@ -161,11 +157,6 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
             </Link>
           </li>
           <li>
-            <Link className={styles.link} href={planningHref} aria-current={current(planningHref)}>
-              Planning
-            </Link>
-          </li>
-          <li>
             <Link className={styles.link} href={firstTimeHref} aria-current={current(firstTimeHref)}>
               Première fois ?
             </Link>
@@ -207,17 +198,22 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
               Le club
             </Link>
           </li>
+          {/* « Adhérer » quitte le bouton de la barre le 2026-12-26 (client) :
+              un lien du menu comme les autres. */}
+          <li>
+            <Link className={styles.link} href={joinHref} aria-current={current(joinHref)}>
+              Adhérer · 1 €
+            </Link>
+          </li>
         </ul>
 
-        {/* Bouton d'action, à toutes les tailles. Libellé court (2026-12-23) :
-            la phrase « 1 €, ça t'assure à l'année » est sur /adherer et dans le
-            bloc qui précède chaque bouton Luma, là où elle sert. Masqué sur
-            /adherer : il pointerait vers la page courante. */}
-        {onJoinPage ? null : (
-          <Button href={joinHref} size="mini" className={styles.joinCta}>
-            Adhérer · 1 €
-          </Button>
-        )}
+        {/* Bouton de la barre, à toutes les tailles : le PLANNING depuis le
+            2026-12-26 (client : « le bouton planning plus visible », et plus
+            d'« Adhérer » en haut). C'est la page la plus consultée du site. Il
+            remplace l'entrée « Planning » du menu, qui ferait doublon. */}
+        <Button href={planningHref} size="mini" className={styles.barCta} aria-current={current(planningHref)}>
+          Planning
+        </Button>
 
         <button
           type="button"

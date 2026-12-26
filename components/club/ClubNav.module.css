@@ -100,7 +100,7 @@
 
 /* Bouton d'action : jamais aligné avec les entrées — c'est une action, pas une
    rubrique. */
-.joinCta {
+.barCta {
   flex: 0 0 auto;
 }
 
