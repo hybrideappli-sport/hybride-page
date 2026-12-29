@@ -48,6 +48,11 @@ export function getContentPage(slug: string): ContentPage {
   // de liens n'en contiennent pas.
   const raw = readFileSync(path.join(process.cwd(), "content", "pages", `${slug}.md`), "utf-8")
     .replace(/'/g, "\u2019")
+    // Espaces insécables de la typographie française : dans les guillemets et
+    // avant « : ; ! ? ». Le fichier se tape avec des espaces ordinaires, et un
+    // guillemet se retrouvait seul en bout de ligne (« Le club », 2026-12-29).
+    .replace(/« +/g, "«\u00A0")
+    .replace(/ +([»:;!?])/g, "\u00A0$1")
     .replace(/\{([^{}\s]+)\}/g, (token, name: string) => VALUES[name] ?? token);
   const titleMatch = /^#\s+(.+)$/m.exec(raw);
   if (!titleMatch) throw new Error(`content/pages/${slug}.md : la première ligne doit être un titre « # … ».`);
