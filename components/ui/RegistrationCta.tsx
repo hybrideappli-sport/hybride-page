@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import styles from "./RegistrationCta.module.css";
 
-function formatCountdown(msRemaining: number): string {
+export function formatCountdown(msRemaining: number): string {
   const totalMinutes = Math.max(0, Math.round(msRemaining / 60_000));
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor((totalMinutes % (60 * 24)) / 60);

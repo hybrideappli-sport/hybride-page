@@ -6,11 +6,12 @@
 
 /* Espace réservé sous la barre d'inscription fixe : sans lui, elle masquerait la
    fin du pied de page, qu'on ne pourrait plus faire défiler pour la dégager.
-   Hauteur de la barre (bouton 44px + 2×16px de padding) plus une marge — même
-   valeur que la page d'adhésion, qui porte le même dispositif. */
+   Hauteur de la barre (ligne de condition 17px + 6px, bouton 44px, 2×16px de
+   padding : ~99px) plus une marge (2026-12-29 : la condition passe dans la
+   barre). */
 @media (max-width: 860px) {
   .wrap {
-    padding-bottom: 96px;
+    padding-bottom: 120px;
   }
 }
 
@@ -116,7 +117,7 @@
 }
 
 .cta {
-  /* Cible du bandeau fixe « S'inscrire ↓ » : ne pas finir sous la nav collante. */
+  /* Cible d'ancre du bloc d'inscription : ne pas finir sous la nav collante. */
   scroll-margin-top: var(--hy-sticky-offset);
   padding-bottom: var(--hy-space-5);
 }

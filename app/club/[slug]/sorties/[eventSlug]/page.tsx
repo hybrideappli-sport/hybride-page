@@ -183,7 +183,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         </>
       )}
 
-      <StickyRegisterCta lumaUrl={event.lumaUrl} startsAtIso={event.startsAtIso} watchId={REAL_CTA_ID} />
+      <StickyRegisterCta lumaUrl={event.lumaUrl} opensAtIso={event.opensAtIso} startsAtIso={event.startsAtIso} watchId={REAL_CTA_ID} />
 
       <ClubFooter
         clubSlug={CLUB.slug}
