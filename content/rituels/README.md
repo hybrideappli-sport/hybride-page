@@ -24,7 +24,7 @@ Les photos sont rangées par dossier dans `public/photos/` (depuis le 2026-12-25
 
 | Dossier | Ce qu'il contient |
 |---|---|
-| `disciplines/piste/`, `disciplines/social-run/`, `disciplines/pilates/`, `disciplines/trail/`, `disciplines/velo/`, `disciplines/soirees/` | Les photos d'une fiche. `fiche.jpg` est la photo d'en-tête |
+| `disciplines/piste/`, `disciplines/social-run/`, `disciplines/pilates/`, `disciplines/trail/`, `disciplines/velo/`, `disciplines/soirees/`, `disciplines/danse-fit-pink-rox/` | Les photos d'une fiche. `fiche.jpg` est la photo d'en-tête |
 | `actus/` | Les photos des actus (colonne « Photo » du tableur) |
 | `accueil/` | Le grand visuel de `/club/toulon` et les deux portes de la page d'accueil du site |
 | `logos/` | Les logos Hybride |

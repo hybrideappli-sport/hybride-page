@@ -203,19 +203,24 @@ export function RitualBody({
       {registration ? <div className={styles.registration}>{registration}</div> : null}
 
       <div className={styles.body}>
-        {blocks.map((block, i) => {
+        {groupImages(blocks).map((block, i) => {
+          // Photos qui se suivent dans le texte : une grille (2026-12-29). Une
+          // par ligne en pleine largeur, sept photos du pilates faisaient plus
+          // de 2 000 px à faire défiler sur téléphone.
+          if (Array.isArray(block)) {
+            return (
+              <div key={i} className={styles.gallery}>
+                {block.map((img) => (
+                  <PhotoSlot key={img.src} ratio="1/1" radius="card" src={`/photos/${img.src}`} alt={img.alt} />
+                ))}
+              </div>
+            );
+          }
           if (block.type === "heading") {
             return (
               <h2 key={i} className={styles.blockHeading}>
                 {block.text}
               </h2>
-            );
-          }
-          if (block.type === "image") {
-            return (
-              <div key={i} className={styles.galleryPhoto}>
-                <PhotoSlot ratio="1/1" radius="card" src={`/photos/${block.src}`} alt={block.alt} />
-              </div>
             );
           }
           return (
@@ -235,4 +240,21 @@ export function RitualBody({
       </div>
     </>
   );
+}
+
+type ImageBlock = Extract<RitualContent["blocks"][number], { type: "image" }>;
+
+/** Les photos consécutives du texte, réunies en un seul groupe. */
+function groupImages(blocks: RitualContent["blocks"]): (Exclude<RitualContent["blocks"][number], ImageBlock> | ImageBlock[])[] {
+  const out: (Exclude<RitualContent["blocks"][number], ImageBlock> | ImageBlock[])[] = [];
+  for (const block of blocks) {
+    if (block.type === "image") {
+      const last = out[out.length - 1];
+      if (Array.isArray(last)) last.push(block);
+      else out.push([block]);
+    } else {
+      out.push(block);
+    }
+  }
+  return out;
 }

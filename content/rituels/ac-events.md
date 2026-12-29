@@ -15,8 +15,8 @@ capacity: [À COMPLÉTER]
 meetingPoint: Annoncé avec chaque séance
 mapsUrl:
 coach:
-photo:
-photoAlt:
+photo: disciplines/danse-fit-pink-rox/fiche.jpg
+photoAlt: Une séance de danse en salle, sous des lumières bleues, des silhouettes en mouvement
 metaDescription: Une fois par mois, un événement inter-communautaire avec AC Events, réservé aux femmes : Danse Fit et Pink Rox, en alternance.
 ---
 
