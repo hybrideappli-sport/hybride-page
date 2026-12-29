@@ -247,8 +247,7 @@
   color: var(--hy-text-1);
 }
 
-.poleSlot a:focus-visible,
-.actusAll a:focus-visible {
+.poleSlot a:focus-visible {
   outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
   outline-offset: var(--hy-focus-ring-offset);
 }
@@ -258,27 +257,6 @@
     grid-template-columns: repeat(2, 1fr);
     column-gap: var(--hy-space-4);
   }
-}
-
-/* Actus ------------------------------------------------------------------ */
-
-.actusGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: var(--hy-space-4);
-}
-
-.actusAll {
-  margin: var(--hy-space-4) 0 0;
-}
-
-.actusAll a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 500;
-  color: var(--hy-violet);
-  text-decoration: none;
 }
 
 /* Shop : texte et photo, sans aplat --------------------------------------- */

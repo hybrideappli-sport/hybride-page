@@ -8,8 +8,6 @@ import { Button } from "@/components/ui/Button";
 import { SWEAT_PREORDER_UNTIL } from "@/lib/club/sweat-preorder";
 import { SHOP_NAV_HIGHLIGHT_UNTIL } from "@/lib/config";
 import { deadlinePassed } from "@/lib/countdown";
-import { useRecent } from "@/lib/use-recent";
-import { useLatestActuIso } from "./LatestActuContext";
 import styles from "./ClubNav.module.css";
 
 /**
@@ -33,9 +31,6 @@ import styles from "./ClubNav.module.css";
  * Le bouton d'adhésion reste un bouton plein, distinct des entrées : c'est une
  * action, pas une rubrique.
  */
-/** Fenêtre de la pastille « nouveautés » d'Actus, en jours. */
-const ACTUS_RECENT_DAYS = 7;
-
 export function ClubNav({ clubSlug }: { clubSlug: string }) {
   const joinHref = `/club/${clubSlug}/adherer`;
   const pathname = usePathname() ?? "";
@@ -72,14 +67,6 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
    * minuit le 16. Plafonnée : au-delà de ~24,8 jours, setTimeout se déclenche
    * immédiatement (délai stocké sur 32 bits).
    */
-  /*
-   * Pastille « nouveautés » sur « Actus » (2026-12-15) : une actu publiée
-   * dans les 7 derniers jours (ou programmée). `false` au rendu serveur et au
-   * premier rendu client — la pastille n'apparaît qu'après le montage, comme
-   * le badge « Nouveau » du Shop. Voir lib/use-recent.ts.
-   */
-  const actusRecent = useRecent(useLatestActuIso(), ACTUS_RECENT_DAYS);
-
   const [preorderOpen, setPreorderOpen] = useState(true);
   useEffect(() => {
     const check = () => setPreorderOpen(!deadlinePassed(SWEAT_PREORDER_UNTIL));
@@ -99,7 +86,6 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
   const sortiesHref = `/club/${clubSlug}/rituels`;
   const planningHref = `/club/${clubSlug}/planning`;
   const firstTimeHref = `/club/${clubSlug}/premiere-fois`;
-  const actusHref = `/club/${clubSlug}/actus`;
   const partenairesHref = `/club/${clubSlug}/partenaires`;
   const shopHref = `/club/${clubSlug}/shop`;
   const clubHref = `/club/${clubSlug}/le-club`;
@@ -159,19 +145,6 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
           <li>
             <Link className={styles.link} href={firstTimeHref} aria-current={current(firstTimeHref)}>
               Première fois ?
-            </Link>
-          </li>
-          <li>
-            <Link className={styles.link} href={actusHref} aria-current={current(actusHref)}>
-              Actus
-              {actusRecent ? (
-                <>
-                  {/* Le point ne doit pas être la seule information : le lien
-                      s'annonce « Actus, nouveautés ». */}
-                  <span className={styles.srOnly}>, nouveautés</span>
-                  <span className={styles.newDot} aria-hidden="true" />
-                </>
-              ) : null}
             </Link>
           </li>
           <li>

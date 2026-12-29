@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 
-import { getAllActus, isLive } from "@/lib/actus/source";
 import { getAgendaEvents } from "@/lib/agenda/source";
 import { CLUB, COMMERCIAL_LEGAL_PAGES_PUBLISHED } from "@/lib/config";
 import { getAllRituals } from "@/lib/rituals/content";
@@ -33,7 +32,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     `${club}/shop`,
     `${club}/shop/sweat-edition-limitee`,
     `${club}/partenaires`,
-    `${club}/actus`,
     `${club}/mentions-legales`,
     `${club}/politique-de-confidentialite`,
 
@@ -68,7 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
      * régénéré au rythme du cache du tableur, pas à minuit pile : une actu
      * peut y survivre quelques minutes à sa fin, sans conséquence.
      */
-    ...(await getAllActus()).filter((a) => isLive(a, new Date())).map((a) => `${club}/actus/${a.slug}`),
   ];
 
   return paths.map((url) => ({ url }));

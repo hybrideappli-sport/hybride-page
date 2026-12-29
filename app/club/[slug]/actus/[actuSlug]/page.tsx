@@ -37,7 +37,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: `/club/${CLUB.slug}/actus/${actu.slug}`,
   });
   // Terminée : la page répond toujours (liens déjà partagés), mais sort de Google.
-  return isEnded(actu, now) ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+  // Hors de Google dans tous les cas depuis le 2026-12-29 : les actus n'ont plus
+  // d'accès sur le site, la page ne sert qu'aux liens déjà partagés.
+  return { ...metadata, robots: { index: false, follow: true } };
 }
 
 /**

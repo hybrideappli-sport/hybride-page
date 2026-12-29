@@ -8,11 +8,9 @@ import { Section } from "@/components/ui/Section";
 import { ACTIVITIES_SORTED, activityLabel, DISCIPLINES, Tag, tagVariant, type Activity } from "@/components/ui/Tag";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
-import { ActuCard } from "@/components/club/ActuCard";
 import { PartnerBand } from "@/components/club/PartnerBand";
 import { SweatPreorderOnly } from "@/components/club/SweatPreorderOnly";
 import { SweatPromo } from "@/components/club/SweatPromo";
-import { getAllActus, isLive } from "@/lib/actus/source";
 import { getAgendaEvents } from "@/lib/agenda/source";
 import { MEMBER_COUNT } from "@/lib/club/figures";
 import { PARTNERS } from "@/lib/club/partners";
@@ -36,9 +34,6 @@ const STATS = [
   { figure: "1 €", label: "l’adhésion" },
 ] as const;
 
-
-/** Actus sur l'accueil ; la suite est sur /club/[slug]/actus. */
-const HOME_ACTUS_MAX = 3;
 
 /** Nombre en toutes lettres pour le surtitre (« Huit sports »), en chiffres au-delà de douze. */
 function sportsWord(n: number): string {
@@ -90,7 +85,6 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
   // en cache 5 minutes, la page ne le relit pas à chaque visite.
   await connection();
   const now = new Date();
-  const actus = (await getAllActus()).filter((a) => isLive(a, now)).slice(0, HOME_ACTUS_MAX);
 
   // Les trois prochaines sorties datées, toutes activités confondues.
   const upcoming = (await getAgendaEvents())
@@ -236,25 +230,6 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
           ))}
         </ul>
       </Section>
-
-      {/* Actus (2026-12-09), onglet « Actus » du tableur. Aucune en cours : la
-          section n'existe pas — jamais de bloc vide ni de « rien pour l'instant ». */}
-      {actus.length > 0 ? (
-        <Section surface="nuit" labelledBy="actus-titre">
-          <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>Actus</p>
-            <h2 id="actus-titre">Les nouvelles du club</h2>
-          </div>
-          <div className={styles.actusGrid}>
-            {actus.map((actu) => (
-              <ActuCard key={actu.slug} actu={actu} href={`/club/${CLUB.slug}/actus/${actu.slug}`} />
-            ))}
-          </div>
-          <p className={styles.actusAll}>
-            <Link href={`/club/${CLUB.slug}/actus`}>Toutes les actus →</Link>
-          </p>
-        </Section>
-      ) : null}
 
       {/* Shop : texte et photo, sans aplat (2026-12-23 : moins de couleur). */}
       <Section surface="nuit" labelledBy="shop-titre">

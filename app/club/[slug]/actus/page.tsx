@@ -11,11 +11,17 @@ import { CLUB } from "@/lib/config";
 import { clubMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata = clubMetadata({
-  title: "Actus — Hybride Club Toulon",
-  description: "Les nouvelles du social club Hybride à Toulon : concours, annonces, événements à venir.",
-  path: "/club/toulon/actus",
-});
+/* Plus aucun lien vers les actus depuis le 2026-12-29 (client : « ça ne sert à
+   rien ») : nav, accueil et plan du site les ont perdues. La page répond encore
+   pour les liens déjà partagés, mais sort de Google. */
+export const metadata = {
+  ...clubMetadata({
+    title: "Actus — Hybride Club Toulon",
+    description: "Les nouvelles du social club Hybride à Toulon : concours, annonces, événements à venir.",
+    path: "/club/toulon/actus",
+  }),
+  robots: { index: false, follow: true },
+};
 
 /**
  * Toutes les actus en cours (2026-12-09), alimentées par l'onglet « Actus » du
