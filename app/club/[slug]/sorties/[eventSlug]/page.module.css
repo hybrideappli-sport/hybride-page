@@ -6,12 +6,11 @@
 
 /* Espace réservé sous la barre d'inscription fixe : sans lui, elle masquerait la
    fin du pied de page, qu'on ne pourrait plus faire défiler pour la dégager.
-   Hauteur de la barre (ligne de condition 17px + 6px, bouton 44px, 2×16px de
-   padding : ~99px) plus une marge (2026-12-29 : la condition passe dans la
-   barre). */
+   Hauteur de la barre (bouton 51px mesurés + 2×16px de padding : ~84px) plus
+   une marge. */
 @media (max-width: 860px) {
   .wrap {
-    padding-bottom: 120px;
+    padding-bottom: 104px;
   }
 }
 

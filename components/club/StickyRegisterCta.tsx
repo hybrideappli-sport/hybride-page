@@ -15,11 +15,12 @@ import styles from "./StickyRegisterCta.module.css";
  * UN CLIC, UN ONGLET D'INSCRIPTION (2026-12-29). Du 23 au 29 décembre, le
  * bandeau faisait descendre jusqu'au bloc d'inscription, pour qu'on lise la
  * condition d'adhésion avant le bouton : deux gestes au lieu d'un. Le message
- * des événements Luma porte désormais cette condition en première ligne ; le
- * bandeau l'affiche lui-même, en texte, au-dessus du bouton. Le bloc complet
- * reste dans la page : le bandeau est un raccourci, pas un remplacement.
+ * des événements Luma porte désormais cette condition en première ligne. La
+ * ligne « Adhésion 1 €/an » au-dessus du bouton a été retirée le même jour
+ * (client). Le bloc complet, condition comprise, reste dans la page : le
+ * bandeau est un raccourci, pas un remplacement.
  *
- * Trois états, comme RegistrationCta, la condition toujours affichée :
+ * Trois états, comme RegistrationCta :
  * - avant l'ouverture des inscriptions : le compte à rebours, sans lien ;
  * - ouverture passée, avec une URL : le bouton, en nouvel onglet ;
  * - ouverture passée, sans URL : « Inscriptions bientôt disponibles ».
@@ -87,8 +88,6 @@ export function StickyRegisterCta({
 
   return (
     <div className={`${styles.bar} ${realCtaVisible ? styles.barHidden : ""}`}>
-      {/* Du texte, pas un lien : elle informe, elle ne détourne pas du geste. */}
-      <p className={styles.condition}>Adhésion 1 €/an — c&rsquo;est l&rsquo;assurance</p>
       {action}
     </div>
   );

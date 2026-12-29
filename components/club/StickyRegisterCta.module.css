@@ -43,15 +43,6 @@
     pointer-events: none;
   }
 
-  /* Condition d'adhésion, au-dessus de l'action : une ligne, discrète. */
-  .condition {
-    margin: 0 0 6px;
-    font-size: 13px;
-    line-height: 1.3;
-    text-align: center;
-    color: var(--hy-text-2);
-  }
-
   .button {
     width: 100%;
     justify-content: center;
