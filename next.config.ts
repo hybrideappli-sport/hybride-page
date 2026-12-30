@@ -81,6 +81,17 @@ const nextConfig: NextConfig = {
         destination: "/club/toulon",
         permanent: false,
       },
+      /*
+       * Adresses de sortie cassées par un changement de titre dans le tableur
+       * (l'adresse est la date + le titre). En attendant une solution durable
+       * (2026-12-30). Temporaires (307) : si le titre change encore, une 308
+       * mémorisée par les navigateurs pointerait vers une adresse morte.
+       */
+      {
+        source: "/club/toulon/sorties/2027-01-17-pilates",
+        destination: "/club/toulon/sorties/2027-01-17-pilates-and-cookies",
+        permanent: false,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "hybride-page\\.vercel\\.app" }],
