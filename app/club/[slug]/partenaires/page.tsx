@@ -4,6 +4,7 @@ import { BackToClub } from "@/components/club/BackToClub";
 import { ClubFooter } from "@/components/club/ClubFooter";
 import { ClubNav } from "@/components/club/ClubNav";
 import { PartnerList } from "@/components/club/PartnerList";
+import { PartnershipForm } from "@/components/club/PartnershipForm";
 import { PARTNER_CATEGORIES, PARTNERS } from "@/lib/club/partners";
 import { CLUB } from "@/lib/config";
 import { clubMetadata } from "@/lib/seo";
@@ -69,6 +70,23 @@ export default async function ClubPartnersPage({ params }: { params: Promise<{ s
 
       {PARTNERS.some((partner) => partner.locations.length > 0) ? (
         <p className={styles.outboundNote}>↗ Ces liens ouvrent un autre site, dans un nouvel onglet.</p>
+      ) : null}
+
+      {/* Partenariat (2026-12-30) : la rubrique des marques qui veulent rejoindre
+          la liste. Questionnaire et message, reçus par le club par e-mail (voir
+          lib/club/partnership-action.ts). */}
+      {CLUB.contactEmail ? (
+        <section className={styles.partnership} aria-labelledby="partenariat-titre">
+          <p className={styles.eyebrow}>Partenariat</p>
+          <h2 id="partenariat-titre" className={styles.partnershipTitle}>
+            Proposer un partenariat
+          </h2>
+          <p className={styles.lead}>
+            Vous êtes une marque, une boutique ou un lieu, et vous voulez travailler avec le club ? Cochez ce qui vous correspond et
+            laissez-nous un message : on vous répond par e-mail.
+          </p>
+          <PartnershipForm clubSlug={CLUB.slug} />
+        </section>
       ) : null}
 
       <ClubFooter

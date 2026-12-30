@@ -9,7 +9,7 @@ import styles from "../page.module.css";
 
 export const metadata = clubMetadata({
   title: "Politique de confidentialité — Hybride Club Toulon",
-  description: "Ce site ne collecte aucune donnée personnelle : ni compte, ni formulaire, ni inscription en ligne. Ce qui part chez Luma et HelloAsso, et vos droits.",
+  description: "Ce que ce site collecte (le seul formulaire de partenariat), ce qui part chez Luma, HelloAsso et Resend, et vos droits.",
   path: "/club/toulon/politique-de-confidentialite",
 });
 
@@ -37,10 +37,15 @@ export default async function ClubPrivacyPage({ params }: { params: Promise<{ sl
 
         <h2>Ce que ce site collecte lui-même</h2>
         <p>
-          Rien. Ce site ne propose ni compte, ni formulaire, ni inscription en ligne : c&rsquo;est une vitrine et un agenda en lecture seule.
-          L&rsquo;inscription aux sorties se fait sur Luma, l&rsquo;adhésion, les dons et les achats sur HelloAsso — voir ci-dessous. Aucune
-          donnée d&rsquo;identité, de contact ou de paiement ne transite par ce site avant d&rsquo;arriver chez l&rsquo;un de ces deux
-          prestataires.
+          Ce site ne propose ni compte ni inscription en ligne. L&rsquo;inscription aux sorties se fait sur Luma, l&rsquo;adhésion, les dons
+          et les achats sur HelloAsso — voir ci-dessous.
+        </p>
+        <p>
+          Un seul formulaire : « Proposer un partenariat », sur la page Partenaires, destiné aux marques et aux commerces. Il recueille le
+          nom de la marque, le nom et l&rsquo;adresse e-mail de la personne qui écrit, son téléphone si elle le donne, ses réponses au
+          questionnaire et son message. Ces informations servent uniquement à répondre à la proposition. Le site ne les enregistre pas :
+          elles sont envoyées au club par e-mail, via le prestataire Resend, et le club les conserve dans sa messagerie jusqu&rsquo;à trois
+          ans après le dernier échange.
         </p>
 
         <h2>Destinataires externes</h2>
@@ -55,6 +60,11 @@ export default async function ClubPrivacyPage({ params }: { params: Promise<{ sl
             <strong>HelloAsso</strong> (adhésion à l&rsquo;association, don et boutique merch) — même principe : lien sortant uniquement, vos
             données (paiement, coordonnées) sont collectées et traitées directement par HelloAsso, pour le compte de l&rsquo;association, selon
             sa propre politique de confidentialité.
+          </li>
+          <li>
+            <strong>Resend</strong> (envoi des e-mails du formulaire de partenariat) — le contenu de la demande transite par Resend pour être
+            remis à la messagerie du club. Resend, société américaine, conserve ses journaux d&rsquo;envoi et les données de compte aux
+            États-Unis.
           </li>
         </ul>
 

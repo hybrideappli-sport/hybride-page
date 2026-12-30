@@ -54,3 +54,20 @@
   color: var(--hy-text-3);
   margin: 0 0 var(--hy-space-5);
 }
+
+/* Rubrique « Partenariat » : après les listes, séparée par un filet. */
+.partnership {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hy-space-3);
+  padding: var(--hy-space-5) 0 var(--hy-space-6);
+  border-top: 1px solid var(--hy-line);
+}
+
+.partnershipTitle {
+  margin: 0;
+}
+
+.partnership .eyebrow {
+  margin: 0;
+}

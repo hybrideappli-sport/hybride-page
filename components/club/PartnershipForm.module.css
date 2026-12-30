@@ -1,0 +1,139 @@
+/* Formulaire « Proposer un partenariat » : des pastilles à cocher, puis les champs. */
+
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hy-space-4);
+  max-width: 62ch;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hy-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--hy-space-2);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hy-text-1);
+}
+
+.hint {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--hy-text-3);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hy-space-2);
+}
+
+/* Une pastille par réponse : toute la pastille est cliquable, la case reste
+   visible pour qu'on voie d'un coup d'œil ce qui est coché. */
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--hy-line-2);
+  border-radius: var(--hy-radius-pill);
+  font-size: 15px;
+  color: var(--hy-text-1);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--hy-violet);
+  background: color-mix(in srgb, var(--hy-violet) 16%, transparent);
+}
+
+.choice input {
+  accent-color: var(--hy-violet);
+  margin: 0;
+}
+
+.choice:has(input:focus-visible) {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
+.field {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--hy-line-2);
+  border-radius: var(--hy-radius);
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--hy-text-1);
+}
+
+.field:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
+.error {
+  margin: 0;
+  font-weight: 700;
+  color: var(--hy-accent);
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--hy-text-3);
+}
+
+.quiz > :global(a),
+.quiz > button {
+  align-self: flex-start;
+}
+
+.field[aria-invalid="true"] {
+  border-color: var(--hy-accent);
+}
+
+.fieldError {
+  margin: 0;
+  font-size: 14px;
+  color: var(--hy-accent);
+}
+
+.noteLink {
+  color: var(--hy-violet);
+}
+
+/* Piège à robots : hors de l'écran, pas `display: none` (certains robots le repèrent). */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.sent {
+  padding: var(--hy-space-4);
+  border: 1px solid var(--hy-violet);
+  border-radius: var(--hy-radius);
+  max-width: 62ch;
+}
+
+.sentTitle {
+  margin: 0 0 var(--hy-space-2);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--hy-text-1);
+}
