@@ -1,5 +1,7 @@
 import "server-only";
 
+import { getAgendaEvents } from "@/lib/agenda/source";
+
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -71,8 +73,51 @@ async function readCsv(): Promise<string | null> {
   return response.text();
 }
 
-/** L'annonce active, ou `null` (onglet absent, aucune ligne active, tableur injoignable). */
+/**
+ * POP-UP RATTACHÉ À UNE SORTIE DU PLANNING (2026-12-30, client : « fais
+ * autrement, un petit pop-up »). Utilisé quand l'onglet « Annonce » n'a
+ * aucune ligne active — ou n'est pas publié. Le texte est écrit ici ; le LIEN
+ * est celui de la sortie dans le tableur (colonne « URL Luma »), et le pop-up
+ * disparaît au début de la sortie. Changer le lien au planning suffit.
+ *
+ * Pour l'arrêter avant : vider ce tableau. Pour une autre sortie : changer
+ * `eventSlug` (l'adresse de sa page, /club/toulon/sorties/…) et l'`id`.
+ */
+const EVENT_ANNONCES: { id: string; eventSlug: string; title: string; text: string; buttonLabel: string }[] = [
+  {
+    id: "roq-recensement-2027",
+    eventSlug: "2027-06-05-roq-festival",
+    title: "ROQ Festival, le 5 juin",
+    text: "Tu viens courir avec le club à La Roquebrussanne ? Dis-le-nous pour qu\u2019on s\u2019organise.",
+    buttonLabel: "Je participe",
+  },
+];
+
+async function eventAnnonce(): Promise<Annonce | null> {
+  if (EVENT_ANNONCES.length === 0) return null;
+  const events = await getAgendaEvents();
+  for (const a of EVENT_ANNONCES) {
+    const event = events.find((e) => e.slug === a.eventSlug);
+    if (!event) continue;
+    return {
+      id: a.id,
+      title: a.title,
+      text: a.text,
+      // Sans lien d'inscription au planning : vers la page de la sortie.
+      button: { label: a.buttonLabel, href: event.lumaUrl ?? `/club/toulon/sorties/${event.slug}` },
+      endsAtIso: event.startsAtIso,
+    };
+  }
+  return null;
+}
+
+/** L'annonce de l'onglet, sinon celle d'une sortie (EVENT_ANNONCES), sinon `null`. */
 export async function getActiveAnnonce(): Promise<Annonce | null> {
+  return (await getSheetAnnonce()) ?? (await eventAnnonce().catch(() => null));
+}
+
+/** L'annonce de l'onglet « Annonce », ou `null` (onglet absent, aucune ligne active, tableur injoignable). */
+async function getSheetAnnonce(): Promise<Annonce | null> {
   try {
     const csv = await readCsv();
     if (csv === null) return null;
