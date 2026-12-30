@@ -46,7 +46,7 @@ const HOME_UPCOMING_MAX = 3;
 
 export const metadata = clubMetadata({
   title: "Hybride Club Toulon — social club sportif",
-  description: "Social club sportif à Toulon : piste le lundi, social run le mercredi, trail, vélo, pilates. Des afters et des soirées entre membres. Première séance découverte, puis 1 € pour l'année.",
+  description: "Social club sportif à Toulon : piste le lundi, social run le mercredi, trail, vélo, pilates. Des afters et des soirées entre membres. Adhésion obligatoire : 1 € pour l'année.",
   path: "/club/toulon",
 });
 
@@ -271,9 +271,8 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
             La deuxième, si.
           </h2>
           <p className={styles.lead}>
-            La première séance est une découverte : tu viens, tu suis le groupe à ton rythme, et tu restes boire un coup si tu veux.
-            Sans adhésion, tu n&rsquo;es pas couvert par l&rsquo;assurance du club. Ensuite, l&rsquo;adhésion est obligatoire : 1 €, ça
-            t&rsquo;assure à l&rsquo;année.
+            Tu viens, tu suis le groupe à ton rythme, et tu restes boire un coup si tu veux. L&rsquo;adhésion au club est obligatoire
+            pour participer : 1 €, ça t&rsquo;assure à l&rsquo;année.
           </p>
           <p className={styles.joinSupport}>
             L&rsquo;euro suffit. Si tu veux soutenir le club au-delà, tu peux ajouter un don libre au moment de l&rsquo;adhésion.

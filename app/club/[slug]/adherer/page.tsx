@@ -12,7 +12,7 @@ import styles from "./page.module.css";
 
 export const metadata = clubMetadata({
   title: "Adhérer au club — 1 € pour l'année — Hybride Club Toulon",
-  description: "La première séance est une découverte, sans adhésion, mais sans l'assurance du club. Si tu reviens, l'adhésion devient obligatoire : 1 €, ça t'assure à l'année, sur HelloAsso.",
+  description: "L'adhésion au club est obligatoire pour participer : 1 €, ça t'assure à l'année. Elle se fait sur HelloAsso.",
   path: "/club/toulon/adherer",
 });
 
@@ -20,7 +20,9 @@ export const metadata = clubMetadata({
 const REAL_CTA_ID = "adherer-cta";
 
 /**
- * Adhésion obligatoire après la séance découverte (2026-08-27) : le site
+ * Adhésion obligatoire pour participer, dès la première sortie (2026-12-30 ;
+ * avant, une séance découverte sans adhésion était annoncée). Depuis le
+ * 2026-08-27, le site
  * affirmait jusqu'ici que toutes les sorties étaient gratuites sans exception,
  * ce qui est devenu faux.
  *
@@ -47,11 +49,9 @@ export default async function ClubMembershipPage({ params }: { params: Promise<{
       <div className={styles.hero}>
         <Relief position="75% 25%" opacity={0.08} />
         <p className={styles.eyebrow}>Adhérer</p>
-        <h1 className={styles.title}>Une séance pour voir, puis 1 € pour l&rsquo;année</h1>
+        <h1 className={styles.title}>1 € pour l&rsquo;année, et tu es assuré</h1>
         <p className={styles.lead}>
-          La première fois, tu viens en découverte : rien à payer, rien à signer. Mais tant que tu n&rsquo;es pas adhérent,
-          l&rsquo;assurance du club ne te couvre pas. Si tu reviens, l&rsquo;adhésion devient obligatoire : 1 €, ça t&rsquo;assure à
-          l&rsquo;année.
+          L&rsquo;adhésion au club est obligatoire pour participer. 1 €, ça t&rsquo;assure à l&rsquo;année.
         </p>
       </div>
 
