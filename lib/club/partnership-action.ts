@@ -15,7 +15,8 @@ import {
  *
  * RIEN N'EST ENREGISTRÉ PAR LE SITE : la demande est mise en forme puis
  * envoyée par Resend (sous-traitant e-mail du club, ADR-009) à l'adresse
- * PARTNERSHIP_TO, avec l'e-mail de la marque en « Répondre à ». Le club la
+ * l'adresse de contact du club (CLUB.contactEmail), ou PARTNERSHIP_TO si elle
+ * est définie, avec l'e-mail de la marque en « Répondre à ». Le club la
  * conserve dans sa boîte : 3 ans après le dernier échange (politique de
  * confidentialité).
  *
@@ -23,8 +24,8 @@ import {
  * - RESEND_API_KEY : clé API Resend du domaine hybride-club.fr ;
  * - RESEND_FROM : expéditeur vérifié dans Resend, ex. « Hybride Club Toulon
  *   <partenariats@hybride-club.fr> » ;
- * - PARTNERSHIP_TO : la boîte du club qui reçoit les demandes.
- * Une seule manque : le formulaire répond qu'il est indisponible et renvoie
+ * - PARTNERSHIP_TO (facultatif) : une autre boîte que l'adresse de contact.
+ * Une clé manque : le formulaire répond qu'il est indisponible et renvoie
  * vers l'adresse de contact, sans rien perdre en silence.
  *
  * Texte brut uniquement : aucune saisie n'est interprétée comme du HTML.
@@ -66,14 +67,14 @@ export async function sendPartnershipRequest(_prev: PartnershipState, formData: 
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM;
-  const to = process.env.PARTNERSHIP_TO;
+  const to = process.env.PARTNERSHIP_TO || CLUB.contactEmail;
   const unavailable: PartnershipState = {
     status: "error",
     message: `Le formulaire est indisponible pour le moment. Écrivez-nous à ${CLUB.contactEmail}.`,
     values,
   };
   if (!apiKey || !from || !to) {
-    console.error("[partenariat] RESEND_API_KEY, RESEND_FROM ou PARTNERSHIP_TO manquant : demande non envoyée");
+    console.error("[partenariat] RESEND_API_KEY ou RESEND_FROM manquant : demande non envoyée");
     return unavailable;
   }
 

@@ -44,8 +44,8 @@ Le mercredi, on finit par un after. Tu n'es pas obligé de rester, et tu peux no
 
 ## Si tu as moins de 18 ans
 
-Il nous faut une autorisation parentale sur papier avant ta première sortie. Écris-nous à contact@hybride-club.fr et on te l'envoie.
+Il nous faut une autorisation parentale sur papier avant ta première sortie. Écris-nous à hybride.appli@gmail.com et on te l'envoie.
 
 ## Une autre question ?
 
-Écris-nous à contact@hybride-club.fr, on te répond.
+Écris-nous à hybride.appli@gmail.com, on te répond.

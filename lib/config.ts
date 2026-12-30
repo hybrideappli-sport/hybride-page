@@ -31,8 +31,13 @@ export const CLUB = {
   declaration: "préfecture du Var, le 8 juin 2026",
   /** Seule personne physique nommée sur le site — obligation légale (responsable de publication). */
   publicationDirector: "Ambre Perret, présidente de l'association",
-  /** Redirection OVH vers une boîte réelle pas encore créée côté association — PRD §8. */
-  contactEmail: "contact@hybride-club.fr",
+  /**
+   * Adresse de contact du club, partout sur le site (mentions légales,
+   * confidentialité, pied de page, Première fois ?) et destinataire par défaut
+   * du formulaire de partenariat. Choisie par le client le 2026-12-30, à la
+   * place de contact@hybride-club.fr dont la redirection n'a jamais existé.
+   */
+  contactEmail: "hybride.appli@gmail.com",
   helloAssoUrl: "https://www.helloasso.com/associations/hybride-club-toulon",
   stravaUrl: "https://www.strava.com/clubs/2132843",
   instagramUrl: "https://www.instagram.com/hybrideclubtoulon/",

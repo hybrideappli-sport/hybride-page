@@ -93,7 +93,7 @@ export default function MarketingHomePage() {
       <div className={styles.soon}>
         <strong>Un club Hybride ailleurs qu&rsquo;à Toulon ?</strong>
         <span>
-          Si tu veux en monter un, <a href="mailto:contact@hybride-club.fr">écris-nous</a>.
+          Si tu veux en monter un, <a href={`mailto:${CLUB.contactEmail}`}>écris-nous</a>.
         </span>
       </div>
 
