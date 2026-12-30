@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 
+import { AnnonceBanner } from "@/components/club/AnnonceBanner";
 import { PageRelief } from "@/components/club/PageRelief";
 import { PwaInstallBanner } from "@/components/club/PwaInstallBanner";
 import { SweatPreorderBanner } from "@/components/club/SweatPreorderBanner";
 import { getSweatPreorderPhase, SWEAT_BANNER_EARLY_HIDE_SCRIPT } from "@/lib/club/sweat-preorder";
+import { getActiveAnnonce } from "@/lib/annonce/source";
 import { CLUB } from "@/lib/config";
 
 /**
@@ -46,6 +48,11 @@ import { CLUB } from "@/lib/config";
 const INSTALL_PROMPT_CATCHER = `window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hybrideInstallPrompt=e;});`;
 
 export default async function ClubLayout({ children }: { children: ReactNode }) {
+  // Bandeau d'annonce : l'onglet « Annonce » du tableur, relu au rythme du
+  // cache (5 min), sans `connection()` — la date de fin se juge dans le
+  // navigateur (AnnonceBanner).
+  const annonce = await getActiveAnnonce();
+
   return (
     <>
       {/* Précommande du sweat (2026-11-24) : le script AVANT le bandeau, pour
@@ -57,6 +64,7 @@ export default async function ClubLayout({ children }: { children: ReactNode }) 
       {children}
       <script dangerouslySetInnerHTML={{ __html: INSTALL_PROMPT_CATCHER }} />
       <PwaInstallBanner />
+      <AnnonceBanner annonce={annonce} />
     </>
   );
 }

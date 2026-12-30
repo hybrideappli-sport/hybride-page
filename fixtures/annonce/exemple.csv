@@ -1,0 +1,3 @@
+id,actif,titre,texte,libelle_bouton,lien,date_fin
+test-ancienne,NON,Ancienne annonce,Ne doit pas s'afficher.,Voir,https://example.com,
+pilates-janvier,OUI,Pilates and cookies le 17 janvier,"45 minutes de pilates au studio Isla, puis cookie et smoothie. 15 places.",Je m'inscris,https://www.helloasso.com/associations/hybride-club-toulon/evenements/pilate-and-cookie-smoothie,2027-01-17

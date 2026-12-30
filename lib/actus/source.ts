@@ -5,6 +5,8 @@ import {
   getPublishedTabs,
   isPublishedStatus,
   isTab,
+  nextDay,
+  normalizeDate,
   parisWallClockToIso,
   REVALIDATE_SECONDS,
   sheetCsvUrl,
@@ -60,29 +62,6 @@ const DEFAULT_LINK_LABEL = "En savoir plus";
 
 /** Liste figée au build par next.config.ts (`env.ACTUS_PHOTOS`). */
 const KNOWN_PHOTOS: ReadonlySet<string> = new Set(JSON.parse(process.env.ACTUS_PHOTOS ?? "[]") as string[]);
-
-/**
- * « 2026-12-09 » ou « 09/12/2026 » → « 2026-12-09 ». Tolérance sur la forme
- * seulement : Sheets réécrit une date tapée selon le format de la cellule, et
- * l'onglet est neuf. Une date impossible (31/02) reste rejetée.
- */
-function normalizeDate(raw: string): string | null {
-  const v = raw.trim();
-  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v);
-  const fr = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);
-  const parts = iso ? [iso[1], iso[2], iso[3]] : fr ? [fr[3], fr[2], fr[1]] : null;
-  if (!parts) return null;
-  const [y, m, d] = parts;
-  const date = new Date(Date.UTC(+y, +m - 1, +d));
-  if (date.getUTCMonth() !== +m - 1 || date.getUTCDate() !== +d) return null;
-  return date.toISOString().slice(0, 10);
-}
-
-/** Jour suivant, sur le calendrier seul (« 2026-12-31 » → « 2027-01-01 »). */
-function nextDay(isoDate: string): string {
-  const [y, m, d] = isoDate.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
-}
 
 function parseLink(rawHref: string, rawLabel: string, warn: (msg: string) => void): Actu["link"] {
   const href = rawHref.trim();

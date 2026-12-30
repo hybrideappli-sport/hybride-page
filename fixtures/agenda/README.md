@@ -19,3 +19,11 @@ Les dates sont fixes : à décaler quand elles seront passées.
 Ignoré en production (`NODE_ENV=production`, donc `next build`, `next start`
 et tous les déploiements Vercel) : voir `readFixture` dans
 lib/agenda/source.ts.
+
+## Annonce de test (bandeau en bas d'écran)
+
+`fixtures/annonce/exemple.csv`, mêmes colonnes que l'onglet « Annonce » du tableur :
+
+    ANNONCE_FIXTURE=fixtures/annonce/exemple.csv pnpm dev
+
+Pour revoir une annonce déjà fermée : vider la clé `annonce-<id>` du stockage local du navigateur, ou changer son `id`.

@@ -40,6 +40,9 @@ export const REVALIDATE_SECONDS = 300;
  */
 export const ACTUS_TAB_NAME = "Actus";
 
+/** Onglet du bandeau d'annonce (2026-12-30, lib/annonce/source.ts). Même règle que les actus. */
+export const ANNONCE_TAB_NAME = "Annonce";
+
 export const isTab = (tabName: string, expected: string) =>
   tabName.trim().normalize("NFC").toLowerCase() === expected.normalize("NFC").toLowerCase();
 
@@ -234,3 +237,26 @@ export async function getPublishedTabs(logTag: string): Promise<{ name: string; 
     return fallback;
   }
 }
+
+/**
+ * « 2026-12-09 » ou « 09/12/2026 » → « 2026-12-09 ». Tolérance sur la forme
+ * seulement : Sheets réécrit une date tapée selon le format de la cellule. Une date impossible (31/02) reste rejetée.
+ */
+export function normalizeDate(raw: string): string | null {
+  const v = raw.trim();
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v);
+  const fr = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);
+  const parts = iso ? [iso[1], iso[2], iso[3]] : fr ? [fr[3], fr[2], fr[1]] : null;
+  if (!parts) return null;
+  const [y, m, d] = parts;
+  const date = new Date(Date.UTC(+y, +m - 1, +d));
+  if (date.getUTCMonth() !== +m - 1 || date.getUTCDate() !== +d) return null;
+  return date.toISOString().slice(0, 10);
+}
+
+/** Jour suivant, sur le calendrier seul (« 2026-12-31 » → « 2027-01-01 »). */
+export function nextDay(isoDate: string): string {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+}
+

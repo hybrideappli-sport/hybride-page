@@ -1,0 +1,109 @@
+/* Bandeau d'annonce : carte compacte en bas à droite, polices et couleurs du site. */
+
+.card {
+  position: fixed;
+  right: var(--hy-space-4);
+  bottom: var(--hy-space-4);
+  z-index: 30;
+  width: min(360px, calc(100vw - 2 * var(--hy-space-4)));
+  padding: 16px;
+  padding-right: 44px;
+  border: 1px solid color-mix(in srgb, var(--hy-violet) 35%, transparent);
+  border-radius: var(--hy-radius-card);
+  background: var(--hy-bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  color: var(--hy-text-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: annonce-in 400ms var(--hy-ease) both;
+  }
+}
+
+@keyframes annonce-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  margin: 0 0 6px;
+  font-family: var(--hy-font-display);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--hy-font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--hy-text-2);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 8px 18px;
+  border-radius: var(--hy-radius-pill);
+  background: var(--hy-btn-bg);
+  color: var(--hy-btn-fg);
+  font-family: var(--hy-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--hy-btn-bg-hover);
+}
+
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--hy-text-2);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--hy-text-1);
+}
+
+.button:focus-visible,
+.close:focus-visible {
+  outline: var(--hy-focus-ring-width) solid var(--hy-focus-ring-color);
+  outline-offset: var(--hy-focus-ring-offset);
+}
+
+/* Téléphone : pleine largeur, marges de 16px, au-dessus de la zone sûre. */
+@media (max-width: 860px) {
+  .card {
+    left: 16px;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: auto;
+  }
+
+  .onStickyPage {
+    display: none;
+  }
+}

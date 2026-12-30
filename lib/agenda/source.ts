@@ -6,6 +6,7 @@ import path from "node:path";
 import { activityLabel, type Activity } from "@/components/ui/Tag";
 import {
   ACTUS_TAB_NAME,
+  ANNONCE_TAB_NAME,
   getPublishedTabs,
   isPublishedStatus,
   isTab,
@@ -366,9 +367,10 @@ export async function getAgendaEvents(): Promise<AgendaEvent[]> {
   const fixture = readFixture();
   if (fixture) return fixture;
   try {
-    // L'onglet des actus n'est pas un mois : ses lignes seraient toutes
-    // écartées pour « activité manquante », en noyant les vrais avertissements.
-    const tabs = (await getPublishedTabs("agenda")).filter((tab) => !isTab(tab.name, ACTUS_TAB_NAME));
+    // Les onglets des actus et de l'annonce ne sont pas des mois : leurs lignes
+    // seraient toutes écartées pour « activité manquante », en noyant les vrais
+    // avertissements.
+    const tabs = (await getPublishedTabs("agenda")).filter((tab) => !isTab(tab.name, ACTUS_TAB_NAME) && !isTab(tab.name, ANNONCE_TAB_NAME));
     const perTab = await Promise.all(
       tabs.map(async (tab) => {
         const response = await fetch(sheetCsvUrl(tab.gid), { next: { revalidate: REVALIDATE_SECONDS } });
