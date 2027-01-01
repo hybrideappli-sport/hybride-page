@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -113,9 +114,18 @@ export function ClubNav({ clubSlug }: { clubSlug: string }) {
         {/* Vers le club, plus vers « / » : l'accueil y redirige de toute façon
             depuis le retrait de l'application (2026-11-03, next.config.ts). */}
         <Link href={`/club/${clubSlug}`} className={styles.brand}>
-          {/* Pas de logo pour l'instant : il va changer (2026-12-23), le nom
-              seul en attendant le nouveau fichier. */}
-          Hybride
+          {/* Logo 2027 (2027-01-01), tel que dessiné : le H, puis « HYBRIDE »
+              et « club Toulon » en dessous, en Bright Retro — une image du logo
+              (public/photos/logos/), jamais retapée dans une police. */}
+          <Image
+            src="/photos/logos/logo-hybride-2027-complet-clair.png"
+            alt="Hybride club Toulon"
+            width={1307}
+            height={1381}
+            priority
+            unoptimized
+            className={styles.brandLogo}
+          />
         </Link>
 
         {/*

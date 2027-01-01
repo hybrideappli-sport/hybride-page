@@ -41,6 +41,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   font-family: var(--hy-font-display);
   font-weight: 400;
@@ -90,6 +91,15 @@
   height: 2px;
   border-radius: 2px;
   background: var(--hy-violet);
+}
+
+/* Logo 2027 complet (H, « HYBRIDE », « club Toulon »), dans ses proportions.
+   60px : « club Toulon » reste lisible sur téléphone, et la barre collante
+   tient sous les 96px de --hy-sticky-offset (globals.css). */
+.brandLogo {
+  height: 60px;
+  width: auto;
+  flex: 0 0 auto;
 }
 
 .brand:focus-visible,
